@@ -2185,3 +2185,184 @@ setInterval(flameUpdate, 1500);
 </body>
 </html>
 
+<script>
+(function () {
+  var E = [
+    ["Home","الرئيسية","Accueil","Inicio"],
+    ["Profile","الملف الشخصي","Profil","Perfil"],
+    ["Goals","الأهداف","Objectifs","Metas"],
+    ["Careers","المهن","Métiers","Carreras"],
+    ["Sport Videos","فيديوهات رياضية","Vidéos de sport","Videos de deporte"],
+    ["Videos","فيديوهات","Vidéos","Videos"],
+    ["Training","التدريب","Entraînement","Entrenamiento"],
+    ["Nutrition","التغذية","Nutrition","Nutrición"],
+    ["Sleep","النوم","Sommeil","Sueño"],
+    ["Skills","المهارات","Compétences","Habilidades"],
+    ["Money","المال","Argent","Dinero"],
+    ["Explore","استكشف","Explorer","Explorar"],
+    ["News","الأخبار","Actualités","Noticias"],
+    ["Daily Review","المراجعة اليومية","Bilan du jour","Repaso diario"],
+    ["Review","المراجعة","Bilan","Repaso"],
+    ["Notes","الملاحظات","Notes","Notas"],
+    ["Focus and Timers","التركيز والمؤقتات","Concentration et minuteurs","Enfoque y temporizadores"],
+    ["Focus","التركيز","Concentration","Enfoque"],
+    ["Routine","الروتين","Routine","Rutina"],
+    ["Timers","المؤقتات","Minuteurs","Temporizadores"],
+    ["Tutors","المعلّمون","Tuteurs","Tutores"],
+    ["Calendar","التقويم","Calendrier","Calendario"],
+    ["Shop","المتجر","Boutique","Tienda"],
+    ["Who you are","من أنت","Qui tu es","Quién eres"],
+    ["Write what you want","اكتب ما تريد","Écris ce que tu veux","Escribe lo que quieres"],
+    ["Tap a job, watch videos","اختر مهنة وشاهد فيديوهات","Choisis un métier, regarde des vidéos","Elige un trabajo y mira videos"],
+    ["Tap a sport, watch","اختر رياضة وشاهد","Choisis un sport, regarde","Elige un deporte y mira"],
+    ["Tap and log","اضغط وسجّل","Touche et note","Toca y registra"],
+    ["Tap your meals","اضغط على وجباتك","Touche tes repas","Toca tus comidas"],
+    ["Tap your hours","اضغط على ساعاتك","Touche tes heures","Toca tus horas"],
+    ["Tap and watch","اضغط وشاهد","Touche et regarde","Toca y mira"],
+    ["Tap and save","اضغط وادّخر","Touche et économise","Toca y ahorra"],
+    ["Tap a city","اختر مدينة","Choisis une ville","Elige una ciudad"],
+    ["Tap a topic","اختر موضوعاً","Choisis un sujet","Elige un tema"],
+    ["Reflect on your day","فكّر في يومك","Repense à ta journée","Piensa en tu día"],
+    ["Save anything","احفظ أي شيء","Garde ce que tu veux","Guarda lo que quieras"],
+    ["Pick your ringtone","اختر نغمتك","Choisis ta sonnerie","Elige tu tono"],
+    ["Tell the app about yourself.","عرّف التطبيق بنفسك.","Parle de toi à l'appli.","Cuéntale a la app sobre ti."],
+    ["Full name","الاسم الكامل","Nom complet","Nombre completo"],
+    ["Age","العمر","Âge","Edad"],
+    ["Country","البلد","Pays","País"],
+    ["What do you study or do?","ماذا تدرس أو تعمل؟","Que étudies-tu ou que fais-tu ?","¿Qué estudias o haces?"],
+    ["Favourite sport","الرياضة المفضلة","Sport préféré","Deporte favorito"],
+    ["About me","نبذة عني","À propos de moi","Sobre mí"],
+    ["Save profile","حفظ الملف","Enregistrer le profil","Guardar perfil"],
+    ["My goal","هدفي","Mon objectif","Mi meta"],
+    ["By when","حتى متى","Pour quand","Para cuándo"],
+    ["Add goal","إضافة هدف","Ajouter l'objectif","Añadir meta"],
+    ["Write your own goals. Tick them off when you finish.","اكتب أهدافك. ضع علامة عليها عند الانتهاء.","Écris tes propres objectifs. Coche-les quand c'est fini.","Escribe tus propias metas. Márcalas cuando termines."],
+    ["This week","هذا الأسبوع","Cette semaine","Esta semana"],
+    ["sessions in the last 7 days","حصص في آخر 7 أيام","séances ces 7 derniers jours","sesiones en los últimos 7 días"],
+    ["Log a session","سجّل حصة","Note une séance","Registra una sesión"],
+    ["Exercise","التمرين","Exercice","Ejercicio"],
+    ["How long","كم المدة","Combien de temps","Cuánto tiempo"],
+    ["How did it feel","كيف شعرت","Comment c'était","Cómo te sentiste"],
+    ["Save session","حفظ الحصة","Enregistrer la séance","Guardar sesión"],
+    ["Tap what you did today. No typing.","اضغط على ما فعلته اليوم. بدون كتابة.","Touche ce que tu as fait aujourd'hui. Sans écrire.","Toca lo que hiciste hoy. Sin escribir."],
+    ["day streak","أيام متتالية","jours d'affilée","días seguidos"],
+    ["Welcome","أهلاً","Bienvenue","Bienvenido"],
+    ["Welcome back","أهلاً بعودتك","Bon retour","Bienvenido de nuevo"],
+    ["Hear your coach","استمع إلى مدربك","Écoute ton coach","Escucha a tu entrenador"],
+    ["Start","ابدأ","Démarrer","Empezar"],
+    ["Stop","إيقاف","Arrêter","Parar"],
+    ["What are you working on?","على ماذا تعمل؟","Sur quoi travailles-tu ?","¿En qué estás trabajando?"],
+    ["Wake up time","وقت الاستيقاظ","Heure du réveil","Hora de despertar"],
+    ["Bedtime","وقت النوم","Heure du coucher","Hora de dormir"],
+    ["Set your wake up and bedtime. The app will speak when it is time.","حدد وقت استيقاظك ونومك. سيتحدث التطبيق عندما يحين الوقت.","Règle ton réveil et ton coucher. L'appli parlera au bon moment.","Elige tu hora de despertar y de dormir. La app hablará cuando llegue el momento."],
+    ["Work in two halves with a break in between.","اعمل على شوطين مع استراحة بينهما.","Travaille en deux mi-temps avec une pause entre les deux.","Trabaja en dos tiempos con un descanso en medio."],
+    ["First half","الشوط الأول","Première mi-temps","Primer tiempo"],
+    ["Half time","استراحة","Mi-temps","Descanso"],
+    ["Second half","الشوط الثاني","Seconde mi-temps","Segundo tiempo"],
+    ["Full time","نهاية الوقت","Fin du temps","Tiempo completo"],
+    ["Continue","متابعة","Continuer","Continuar"],
+    ["Next","التالي","Suivant","Siguiente"],
+    ["Enter your name to begin","أدخل اسمك للبدء","Entre ton nom pour commencer","Escribe tu nombre para empezar"],
+    ["Welcome. First, what is your name?","أهلاً بك. أولاً، ما اسمك؟","Bienvenue. D'abord, comment t'appelles-tu ?","Bienvenido. Primero, ¿cómo te llamas?"],
+    ["How old are you?","كم عمرك؟","Quel âge as-tu ?","¿Cuántos años tienes?"],
+    ["Build your avatar. Tap to choose.","صمم شخصيتك. اضغط للاختيار.","Crée ton avatar. Touche pour choisir.","Crea tu avatar. Toca para elegir."],
+    ["Colour","اللون","Couleur","Color"],
+    ["Face","الوجه","Visage","Cara"],
+    ["Pick your pet. It grows with your streak.","اختر حيوانك الأليف. ينمو مع تتابع أيامك.","Choisis ton animal. Il grandit avec ta série.","Elige tu mascota. Crece con tu racha."],
+    ["Name your pet","اسم حيوانك الأليف","Nom de ton animal","Nombre de tu mascota"],
+    ["Optional: one big goal for this year. You can skip this.","اختياري: هدف كبير لهذه السنة. يمكنك التخطي.","Facultatif : un grand objectif pour cette année. Tu peux passer.","Opcional: una gran meta para este año. Puedes omitirla."],
+    ["Add","إضافة","Ajouter","Añadir"],
+    ["Save","حفظ","Enregistrer","Guardar"],
+    ["Reset day","إعادة ضبط اليوم","Réinitialiser le jour","Reiniciar el día"],
+    ["Fruit","فاكهة","Fruits","Fruta"],
+    ["Vegetables","خضروات","Légumes","Verduras"],
+    ["Water","ماء","Eau","Agua"],
+    ["Breakfast","الفطور","Petit-déjeuner","Desayuno"],
+    ["Your name","اسمك","Ton nom","Tu nombre"],
+    ["Your age","عمرك","Ton âge","Tu edad"],
+    ["Pet name","اسم الحيوان","Nom de l'animal","Nombre de la mascota"],
+    ["Write your goal","اكتب هدفك","Écris ton objectif","Escribe tu meta"],
+    ["Write a goal in your own words","اكتب هدفاً بكلماتك","Écris un objectif avec tes mots","Escribe una meta con tus palabras"],
+    ["For example: End of the month","مثال: نهاية الشهر","Par exemple : fin du mois","Por ejemplo: fin de mes"],
+    ["For example: Maths homework","مثال: واجب الرياضيات","Par exemple : devoirs de maths","Por ejemplo: tarea de matemáticas"],
+    ["Where you live","أين تسكن","Où tu habites","Dónde vives"],
+    ["For example: Student","مثال: طالب","Par exemple : élève","Por ejemplo: estudiante"],
+    ["Write a few lines about yourself and your dreams...","اكتب بضعة أسطر عن نفسك وأحلامك...","Écris quelques lignes sur toi et tes rêves...","Escribe unas líneas sobre ti y tus sueños..."]
+  ];
+
+  var D = { ar: {}, fr: {}, es: {} };
+  E.forEach(function (r) { D.ar[r[0]] = r[1]; D.fr[r[0]] = r[2]; D.es[r[0]] = r[3]; });
+
+  var cur = 'en', busy = false;
+  var orig = new WeakMap(), shown = new WeakMap(), oph = new WeakMap(), sph = new WeakMap();
+
+  function lookup(k) { var d = D[cur]; return d && d[k] ? d[k] : null; }
+
+  function doText(n) {
+    var p = n.parentNode;
+    if (!p) return;
+    var tag = p.nodeName;
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') return;
+    if (tag === 'OPTION' && p.parentNode && p.parentNode.id === 'lang') return;
+    var v = n.nodeValue;
+    if (!(shown.has(n) && shown.get(n) === v)) orig.set(n, v);
+    var o = orig.get(n);
+    if (o === undefined) return;
+    var t = o.trim();
+    if (!t) return;
+    var r = cur === 'en' ? null : lookup(t);
+    var out = r ? o.replace(t, function () { return r; }) : o;
+    if (n.nodeValue !== out) { busy = true; n.nodeValue = out; busy = false; }
+    shown.set(n, out);
+  }
+
+  function doPh(e) {
+    var v = e.getAttribute('placeholder');
+    if (v === null) return;
+    if (!(sph.has(e) && sph.get(e) === v)) oph.set(e, v);
+    var o = oph.get(e);
+    var r = cur === 'en' ? null : lookup(o.trim());
+    var out = r || o;
+    if (v !== out) { busy = true; e.setAttribute('placeholder', out); busy = false; }
+    sph.set(e, out);
+  }
+
+  function walk(root) {
+    if (root.nodeType === 3) { doText(root); return; }
+    if (root.nodeType !== 1) return;
+    if (root.hasAttribute('placeholder')) doPh(root);
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var list = [], x;
+    while ((x = w.nextNode())) list.push(x);
+    list.forEach(doText);
+    var ph = root.querySelectorAll('[placeholder]');
+    for (var i = 0; i < ph.length; i++) doPh(ph[i]);
+  }
+
+  var mo = new MutationObserver(function (ms) {
+    if (busy) return;
+    ms.forEach(function (m) {
+      if (m.type === 'characterData') doText(m.target);
+      else m.addedNodes.forEach(walk);
+    });
+  });
+  mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+
+  var old = window.setLang;
+  window.setLang = function (l) {
+    try { if (typeof old === 'function') old(l); } catch (e) {}
+    cur = l;
+    try { window.lang = l; } catch (e) {}
+    document.documentElement.lang = l;
+    document.body.dir = (l === 'ar') ? 'rtl' : 'ltr';
+    var s = document.getElementById('lang');
+    if (s && s.value !== l) s.value = l;
+    walk(document.body);
+    try { localStorage.setItem('apex_lang', l); } catch (e) {}
+  };
+
+  var saved = null;
+  try { saved = localStorage.getItem('apex_lang'); } catch (e) {}
+  if (saved && saved !== 'en') window.setLang(saved);
+})();
+</script>
