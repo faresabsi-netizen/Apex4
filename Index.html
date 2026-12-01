@@ -3093,3 +3093,96 @@ setInterval(flameUpdate, 1500);
   var tm=null; new MutationObserver(function(){ clearTimeout(tm); tm=setTimeout(run,250); }).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+<!-- APEX TOUR AUDIO PATCH: paste at the very bottom of index.html, below the polish patch -->
+<style>
+  #apxTourSnd { background:#ffffff1a; color:#fff; border:0; border-radius:20px; padding:8px 14px; font-size:14px; font-weight:800; margin-right:8px; }
+  #apxTour .top .rt { display:flex; align-items:center; }
+</style>
+<script>
+(function(){
+  function safe(f){ try{ return f(); }catch(e){ return null; } }
+  var $=function(i){return document.getElementById(i);};
+  var tour=$('apxTour'); if(!tour) return;
+
+  // ---------- music: soft uplifting loop made in the browser (no files) ----------
+  var BPM=96, BEAT=60/BPM;
+  var PROG=[ [57,60,64], [53,57,60], [48,52,55], [55,59,62] ];   // Am  F  C  G
+  var BASS=[45,41,36,43];
+  function hz(m){ return 440*Math.pow(2,(m-69)/12); }
+  function tone(ctx,dest,type,freq,t,dur,vol){
+    var o=ctx.createOscillator(), g=ctx.createGain();
+    o.type=type; o.frequency.value=freq;
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(vol,t+0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g); g.connect(dest); o.start(t); o.stop(t+dur+0.05);
+  }
+  function scheduleBar(ctx,dest,t,bar){
+    var c=PROG[bar%4], b=BASS[bar%4];
+    tone(ctx,dest,'sine',hz(b),t,BEAT*3.6,0.30);                          // bass
+    c.forEach(function(n){ tone(ctx,dest,'triangle',hz(n),t,BEAT*3.8,0.07); });   // pad
+    for(var i=0;i<8;i++){                                                   // arpeggio
+      var n=c[i%3]+(i>=3&&i<6?12:0);
+      tone(ctx,dest,'triangle',hz(n+12),t+i*BEAT/2,BEAT*0.9,0.09);
+    }
+    tone(ctx,dest,'sine',hz(b),t+BEAT*2,BEAT*0.3,0.25);                     // soft pulse
+  }
+  window.__apxScheduleBar=scheduleBar;   // (used for testing)
+
+  var ctx=null, master=null, bar=0, nextT=0, sched=null, on=true, running=false;
+  function startAudio(){
+    if(running) return;
+    safe(function(){
+      var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+      ctx=ctx||new AC(); if(ctx.state==='suspended') ctx.resume();
+      master=ctx.createGain(); master.gain.value= on?0.55:0;
+      var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2400;
+      master.connect(lp); lp.connect(ctx.destination);
+      bar=0; nextT=ctx.currentTime+0.1; running=true;
+      sched=setInterval(function(){
+        while(nextT < ctx.currentTime+1.5){ scheduleBar(ctx,master,nextT,bar); nextT+=BEAT*4; bar++; }
+      },300);
+    });
+  }
+  function stopAudio(){
+    running=false; clearInterval(sched);
+    safe(function(){ if(master){ master.gain.setTargetAtTime(0,ctx.currentTime,0.15); var m=master; setTimeout(function(){ try{ m.disconnect(); }catch(e){} },900); } });
+    safe(function(){ speechSynthesis.cancel(); });
+  }
+  function chime(){
+    if(!on||!ctx||!running) return;
+    var t=ctx.currentTime+0.02;
+    tone(ctx,master,'sine',hz(84),t,0.35,0.12); tone(ctx,master,'sine',hz(88),t+0.09,0.4,0.10);
+  }
+
+  // ---------- sound button ----------
+  var skip=$('apxTourSkip');
+  if(skip && !$('apxTourSnd')){
+    var rt=document.createElement('div'); rt.className='rt'; skip.parentNode.insertBefore(rt,skip); 
+    var sb=document.createElement('button'); sb.id='apxTourSnd'; sb.type='button'; sb.textContent='Sound: On';
+    sb.onclick=function(){ on=!on; sb.textContent=on?'Sound: On':'Sound: Off'; if(master) master.gain.setTargetAtTime(on?0.55:0,ctx.currentTime,0.1); if(!on) safe(function(){ speechSynthesis.cancel(); }); };
+    rt.appendChild(sb); rt.appendChild(skip);
+  }
+
+  // ---------- start when the intro button is tapped ----------
+  document.addEventListener('click',function(e){
+    var t=e.target; if(t && t.closest && t.closest('#apxTourBtn, #apxTourBtn2')) startAudio();
+  },true);
+
+  // ---------- on every scene: chime + friendly voice line ----------
+  var lastKey='';
+  new MutationObserver(function(){
+    if(!tour.classList.contains('show')) return;
+    var h=safe(function(){ return $('apxTourScene').querySelector('h2').textContent; })||'';
+    var p=safe(function(){ return $('apxTourScene').querySelector('p').textContent; })||'';
+    if(!h || h===lastKey) return; lastKey=h;
+    chime();
+    if(on && running) safe(function(){ speak(h+'. '+p); });
+  }).observe($('apxTourScene'),{childList:true});
+
+  // ---------- stop when the intro closes ----------
+  new MutationObserver(function(){
+    if(!tour.classList.contains('show')){ lastKey=''; if(running) stopAudio(); }
+  }).observe(tour,{attributes:true,attributeFilter:['class']});
+})();
+</script>
