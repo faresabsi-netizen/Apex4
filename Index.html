@@ -2366,7 +2366,7 @@ setInterval(flameUpdate, 1500);
   if (saved && saved !== 'en') window.setLang(saved);
 })();
 </script>
-<!-- APEX LANGUAGE PATCH V2: paste at the very bottom of index.html, after the last </script> -->
+<!-- APEX LANGUAGE PATCH V3: paste at the very bottom of index.html, after the last </script> -->
 <style>
   .goog-te-banner-frame, iframe.skiptranslate, #goog-gt-tt, .goog-tooltip, .goog-te-balloon-frame { display:none !important; }
   body { top:0 !important; }
@@ -2387,9 +2387,11 @@ setInterval(flameUpdate, 1500);
   #apxQuiz .q { font-size:19px; margin:10px 0 14px; }
   #apxQuiz button { display:block; width:100%; text-align:left; background:#14181f; color:#e8edf3; border:1px solid #262d3a; border-radius:12px; padding:14px; margin-bottom:8px; font-size:17px; }
   #apxQuiz button.good { border-color:#2fbf71; } #apxQuiz button.bad { border-color:#d11b3c; }
+  #apxToast { position:fixed; left:12px; right:12px; bottom:70px; z-index:100000; background:#d11b3c; color:#fff; border-radius:12px; padding:12px 14px; font:600 15px -apple-system,Helvetica,Arial,sans-serif; display:none; }
 </style>
 
 <div id="gt_el"></div>
+<div id="apxToast" class="notranslate" translate="no"></div>
 <button id="apxLangBtn" class="notranslate" translate="no">🌐 Language</button>
 
 <div id="apxLangPanel" class="notranslate" translate="no">
@@ -2455,14 +2457,30 @@ setInterval(flameUpdate, 1500);
   s.src='https://translate.google.com/translate_a/element.js?cb=apxGtInit';
   s.async=true; document.head.appendChild(s);
 
-  function setLanguage(code){
+  function toast(t,ms){ var e=$('apxToast'); e.textContent=t; e.style.display='block'; clearTimeout(toast.t); toast.t=setTimeout(function(){e.style.display='none';}, ms||3500); }
+  function setCookie(code){
     var host=location.hostname;
     var val = code==='en' ? '' : '/en/'+code;
     var exp = code==='en' ? 'Thu, 01 Jan 1970 00:00:00 GMT' : 'Fri, 31 Dec 2099 00:00:00 GMT';
     document.cookie='googtrans='+val+'; path=/; expires='+exp;
     document.cookie='googtrans='+val+'; path=/; domain='+host+'; expires='+exp;
+  }
+  function setLanguage(code){
+    var n=nameOf(code);
     try { localStorage.setItem('apex_lang2', code); } catch(e){}
-    location.reload();   // widget translates the whole app on load
+    setCookie(code);
+    cur=code; updateBtn();
+    document.documentElement.setAttribute('dir', RTL[code] ? 'rtl' : 'ltr');
+    closePanel();
+    toast('Switching to '+n[2]+' ...', 6000);
+    var combo=document.querySelector('select.goog-te-combo');
+    if(combo){
+      combo.value = code==='en' ? '' : code;
+      combo.dispatchEvent(new Event('change'));
+      setTimeout(function(){ if(code==='en') location.reload(); }, 400);
+    } else {
+      setTimeout(function(){ location.reload(); }, 500);
+    }
   }
   window.setLang = function(){ openPanel(); };  // the app's own old selector now opens this list
 
@@ -2477,15 +2495,16 @@ setInterval(flameUpdate, 1500);
   }
   function openPanel(){ $('apxQuiz').style.display='none'; $('apxLangList').style.display='block'; $('apxLangSearch').style.display='block'; render(''); $('apxLangPanel').classList.add('open'); }
   function closePanel(){ $('apxLangPanel').classList.remove('open'); }
-  $('apxLangBtn').onclick=openPanel;
-  $('apxLangClose').onclick=closePanel;
   $('apxLangSearch').oninput=function(){ render(this.value); };
-  $('apxLangList').onclick=function(e){
-    var b=e.target.closest('button'); if(!b) return;
-    var c=b.getAttribute('data-c');
-    if(c===cur){ closePanel(); return; }
-    setLanguage(c);
-  };
+  document.addEventListener('click', function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    if(t.closest('#apxLangBtn')){ e.stopPropagation(); openPanel(); return; }
+    if(t.closest('#apxLangClose')){ e.stopPropagation(); closePanel(); return; }
+    var b=t.closest('#apxLangList button');
+    if(b){ e.stopPropagation(); e.preventDefault(); var c=b.getAttribute('data-c'); if(c===cur){ closePanel(); } else { setLanguage(c); } }
+  }, true);
+  // if the translator never loads, say so
+  setTimeout(function(){ if(cur!=='en' && !document.querySelector('select.goog-te-combo') && !document.documentElement.className.match(/translated/)){ toast('The translator did not load. Check your internet and refresh.', 6000); } }, 7000);
 
   // ---- short test (shown after a language is chosen; the page is translated, so the test is too) ----
   var Q=[
