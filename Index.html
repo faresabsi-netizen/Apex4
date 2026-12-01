@@ -3097,6 +3097,7 @@ setInterval(flameUpdate, 1500);
 <style>
   #apxTourSnd { background:#ffffff1a; color:#fff; border:0; border-radius:20px; padding:8px 14px; font-size:14px; font-weight:800; margin-right:8px; }
   #apxTour .top .rt { display:flex; align-items:center; }
+  #apxTour.snd .bars i.now b { transition-duration: 8.6s !important; }
 </style>
 <script>
 (function(){
@@ -3138,7 +3139,7 @@ setInterval(flameUpdate, 1500);
       master=ctx.createGain(); master.gain.value= on?0.55:0;
       var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2400;
       master.connect(lp); lp.connect(ctx.destination);
-      bar=0; nextT=ctx.currentTime+0.1; running=true;
+      bar=0; nextT=ctx.currentTime+0.1; running=true; syncCls();
       sched=setInterval(function(){
         while(nextT < ctx.currentTime+1.5){ scheduleBar(ctx,master,nextT,bar); nextT+=BEAT*4; bar++; }
       },300);
@@ -3155,12 +3156,21 @@ setInterval(flameUpdate, 1500);
     tone(ctx,master,'sine',hz(84),t,0.35,0.12); tone(ctx,master,'sine',hz(88),t+0.09,0.4,0.10);
   }
 
+  // ---------- with sound on, give every scene longer so the voice can finish ----------
+  var realST=window.setTimeout;
+  window.setTimeout=function(fn,ms){
+    var a=[].slice.call(arguments,2);
+    if(ms===4300 && on && running && tour.classList.contains('show')) ms=8600;
+    return realST.apply(window,[fn,ms].concat(a));
+  };
+  function syncCls(){ tour.classList.toggle('snd', !!(on&&running)); }
+
   // ---------- sound button ----------
   var skip=$('apxTourSkip');
   if(skip && !$('apxTourSnd')){
     var rt=document.createElement('div'); rt.className='rt'; skip.parentNode.insertBefore(rt,skip); 
     var sb=document.createElement('button'); sb.id='apxTourSnd'; sb.type='button'; sb.textContent='Sound: On';
-    sb.onclick=function(){ on=!on; sb.textContent=on?'Sound: On':'Sound: Off'; if(master) master.gain.setTargetAtTime(on?0.55:0,ctx.currentTime,0.1); if(!on) safe(function(){ speechSynthesis.cancel(); }); };
+    sb.onclick=function(){ on=!on; syncCls(); sb.textContent=on?'Sound: On':'Sound: Off'; if(master) master.gain.setTargetAtTime(on?0.55:0,ctx.currentTime,0.1); if(!on) safe(function(){ speechSynthesis.cancel(); }); };
     rt.appendChild(sb); rt.appendChild(skip);
   }
 
