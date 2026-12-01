@@ -2756,3 +2756,130 @@ setInterval(flameUpdate, 1500);
   },1000);
 })();
 </script>
+<!-- APEX UPGRADE 2 PATCH: paste at the very bottom of index.html, below the upgrade patch -->
+<style>
+  /* ===== Adult colour palette: midnight blue, plum, steel, gold, crimson ===== */
+  body { background: linear-gradient(165deg, #0d1b33 0%, #14193a 45%, #231433 100%) fixed !important; color: #e6ebf5 !important; }
+  header, nav { background: #0a1427 !important; border-color: #2b3f63 !important; }
+  header h1 { color: #f1f4fb !important; }
+  h2 { color: #f4f6fb !important; }
+  .sub, .muted, label, li small, .tile small, .big small { color: #9fb0cc !important; }
+  .card, .tile, .slide, .quote, .petCard, #streakSheet .sheet, #setup .box { background: linear-gradient(180deg, #172946 0%, #131f3a 100%) !important; border-color: #2f4670 !important; color: #e6ebf5 !important; border-radius: 12px !important; }
+  .note { background: #162540 !important; border-color: #2f4670 !important; border-left: 4px solid #d4a64a !important; border-radius: 10px !important; color: #e6ebf5 !important; }
+  .card h3, .slide h3 { color: #e0b552 !important; }
+  .chip, button.alt { background: #1b2d4d !important; color: #e6ebf5 !important; border: 1px solid #38548a !important; border-bottom: 4px solid #0b1528 !important; border-radius: 10px !important; }
+  .chip.on, button.alt.on { background: linear-gradient(90deg,#c8323f,#e0583f) !important; border-color: #e0583f !important; color:#fff !important; }
+  input[type=text], input[type=time], input[type=number], input[type=url], textarea { background: #0f1c35 !important; border: 1px solid #38548a !important; color: #fff !important; border-radius: 10px !important; }
+  .big { border-radius: 14px !important; border: 1px solid #2f4670 !important; border-bottom: 5px solid #0b1528 !important; color:#f1f4fb !important; }
+  .big:nth-of-type(5n+1) { background: linear-gradient(135deg,#1d3a6b,#162b52) !important; }
+  .big:nth-of-type(5n+2) { background: linear-gradient(135deg,#1c4a52,#15383f) !important; }
+  .big:nth-of-type(5n+3) { background: linear-gradient(135deg,#4a2a5e,#341d45) !important; }
+  .big:nth-of-type(5n+4) { background: linear-gradient(135deg,#5a4217,#413010) !important; }
+  .big:nth-of-type(5n+5) { background: linear-gradient(135deg,#5a1d2e,#411523) !important; }
+  .big.gold, button.main { background: linear-gradient(90deg,#c8323f,#e0583f) !important; border-bottom: 5px solid #7a1c25 !important; border-radius: 12px !important; }
+  .tile { border-left: 4px solid #d4a64a !important; }
+  .tile:nth-of-type(3n+2) { border-left-color: #3d8fd0 !important; }
+  .tile:nth-of-type(3n+3) { border-left-color: #2fb39a !important; }
+  .badge { background: #14233f !important; border: 1px solid #38548a !important; }
+  nav button { color: #9fb0cc !important; } nav button.on { color: #e0b552 !important; border-bottom-color: #e0b552 !important; }
+  #apxWel { background: radial-gradient(900px 600px at 10% 0%, #6a1a35 0%, rgba(106,26,53,0) 60%), radial-gradient(900px 700px at 100% 100%, #1f4a7a 0%, rgba(31,74,122,0) 60%), linear-gradient(160deg,#0d1b33,#1d1236) !important; }
+  #apxDesign { background: linear-gradient(165deg,#0d1b33,#231433) !important; }
+  #apxLangPanel { background: linear-gradient(165deg,rgba(13,27,51,.98),rgba(35,20,51,.98)) !important; }
+  #setup3 { background: radial-gradient(900px 600px at 10% 0%, #5a1a38 0%, rgba(90,26,56,0) 60%), linear-gradient(165deg,#0d1b33,#231433) !important; }
+  #setup3 > div { background: linear-gradient(180deg,#172946,#131f3a) !important; border-color:#2f4670 !important; }
+  .apxIco { display:inline-block; margin-right:8px; font-style:normal; }
+  .big .apxIco, .tile .apxIco { display:block; font-size:30px; margin:0 0 6px; }
+  .apxEntry { text-align:center; margin:0 0 18px; }
+  .apxEntry .tg { font-size:19px; font-weight:800; color:#f1f4fb; line-height:1.3; margin-bottom:12px; }
+  .apxEntry .row { display:flex; gap:8px; justify-content:center; }
+  .apxEntry .row span { flex:1; background:#1b2d4d; border:1px solid #38548a; border-radius:12px; padding:10px 4px; font-size:12px; font-weight:800; color:#cfd9ee; }
+  .apxEntry .row b { display:block; font-size:24px; margin-bottom:2px; }
+  #apxHello { position:fixed; inset:0; z-index:100005; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:30px; background:radial-gradient(800px 600px at 50% 20%, #6a1a35 0%, rgba(106,26,53,0) 65%), linear-gradient(160deg,#0d1b33,#231433); color:#fff; opacity:0; transition:opacity .5s; font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif; }
+  #apxHello.show { display:flex; } #apxHello.in { opacity:1; }
+  #apxHello .w { font-size:22px; letter-spacing:.3em; text-transform:uppercase; color:#e0b552; font-weight:800; margin-bottom:10px; }
+  #apxHello .n { font-size:46px; font-weight:900; line-height:1.1; background:linear-gradient(90deg,#fff,#ffb3c1 60%,#ffd479); -webkit-background-clip:text; background-clip:text; color:transparent; word-break:break-word; }
+  #apxHello .s { margin-top:16px; color:#b8c6e0; font-size:17px; font-weight:600; }
+</style>
+
+<div id="apxHello"><div class="w" id="apxHelloW">Welcome</div><div class="n notranslate" translate="no" id="apxHelloN"></div><div class="s">Your journey starts now.</div></div>
+
+<script>
+(function(){
+  function safe(f){ try{ return f(); }catch(e){ return null; } }
+  var $=function(i){return document.getElementById(i);};
+
+  // ================= NEW ADULT PET ART =================
+  var uid=0;
+  function defs(c1,c2){ var i='g'+(++uid); return ['<defs><linearGradient id="'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient></defs>', 'url(#'+i+')']; }
+  function eyes(col,y){ y=y||50; return '<polygon points="26,'+y+' 43,'+(y+3)+' 41,'+(y+9)+' 28,'+(y+6)+'" fill="'+col+'"/><polygon points="74,'+y+' 57,'+(y+3)+' 59,'+(y+9)+' 72,'+(y+6)+'" fill="'+col+'"/><circle cx="35" cy="'+(y+5)+'" r="9" fill="'+col+'" opacity=".22"/><circle cx="65" cy="'+(y+5)+'" r="9" fill="'+col+'" opacity=".22"/><rect x="33" y="'+(y+2)+'" width="3" height="6" fill="#06080c"/><rect x="64" y="'+(y+2)+'" width="3" height="6" fill="#06080c"/>'; }
+  function nose(){ return '<polygon points="44,66 56,66 50,73" fill="#0a0c10"/>'; }
+  function svg(inner){ return '<svg viewBox="0 0 100 100">'+inner+'</svg>'; }
+
+  function wolf(){ var d=defs('#c3ccd9','#566176'); return svg(d[0]+'<polygon points="14,6 40,30 18,46" fill="#3a4354"/><polygon points="86,6 60,30 82,46" fill="#3a4354"/><polygon points="50,94 20,68 16,40 34,36 50,28 66,36 84,40 80,68" fill="'+d[1]+'"/><polygon points="50,94 32,70 42,60 50,64 58,60 68,70" fill="#e8edf5"/><polygon points="50,28 44,44 56,44" fill="#3a4354"/>'+eyes('#ffb62e',46)+nose()+'<path d="M24 62 L36 68 M76 62 L64 68" stroke="#3a4354" stroke-width="2"/>'); }
+  function lion(){ var d=defs('#e3b36a','#b9803a'); return svg('<polygon points="50,2 62,14 78,8 80,26 94,32 88,48 98,62 84,70 84,88 66,84 50,98 34,84 16,88 16,70 2,62 12,48 6,32 20,26 22,8 38,14" fill="#6e3d16"/><polygon points="50,90 24,70 22,40 40,28 50,32 60,28 78,40 76,70" fill="'+d[1]+'"/><polygon points="50,90 36,72 44,62 56,62 64,72" fill="#f3dcae"/>'+eyes('#ffcf4a',46)+nose()+'<path d="M50 40 L50 52" stroke="#8a5a22" stroke-width="2"/>'); }
+  function falcon(){ var d=defs('#5d7fb0','#1e2f52'); return svg(d[0]+'<polygon points="50,4 74,16 88,44 82,72 62,90 50,94 38,90 18,72 12,44 26,16" fill="'+d[1]+'"/><polygon points="50,60 66,80 50,92 34,80" fill="#eef2f8"/><polygon points="38,46 50,38 62,46 50,52" fill="#0f1830"/><polygon points="40,50 60,50 52,86 48,86" fill="#f0b73a"/><polygon points="40,50 60,50 52,62 48,62" fill="#c98a16"/><polygon points="22,40 42,46 40,54 24,50" fill="#ffd35a"/><polygon points="78,40 58,46 60,54 76,50" fill="#ffd35a"/><circle cx="32" cy="47" r="3" fill="#06080c"/><circle cx="68" cy="47" r="3" fill="#06080c"/><path d="M18 36 L40 42 M82 36 L60 42" stroke="#0f1830" stroke-width="3"/>'); }
+  function tiger(){ var d=defs('#f1923a','#c25f12'); return svg('<polygon points="14,10 40,30 18,46" fill="#a94d0c"/><polygon points="86,10 60,30 82,46" fill="#a94d0c"/><polygon points="50,94 20,70 14,42 34,34 50,30 66,34 86,42 80,70" fill="'+d[1]+'"/><polygon points="50,94 32,72 42,62 58,62 68,72" fill="#f7efe0"/><path d="M50 30 L50 44 M40 32 L43 42 M60 32 L57 42 M14 50 L28 54 M86 50 L72 54 M18 64 L30 62 M82 64 L70 62" stroke="#14110d" stroke-width="3.5" stroke-linecap="round"/>'+eyes('#d8ff5a',48)+nose()); }
+  function shark(){ var d=defs('#7f98ba','#2c3f5e'); return svg('<polygon points="50,2 66,36 34,36" fill="#2c3f5e"/><polygon points="50,94 12,70 8,46 30,34 70,34 92,46 88,70" fill="'+d[1]+'"/><polygon points="50,94 20,70 30,64 70,64 80,70" fill="#e9eef6"/><polygon points="22,70 30,70 26,82 M30,70 38,70 34,82" fill="#fff"/><path d="M20 70 L26 80 L32 70 L38 80 L44 70 L50 80 L56 70 L62 80 L68 70 L74 80 L80 70" fill="#fff" stroke="#fff" stroke-width="1"/><circle cx="30" cy="50" r="6" fill="#06080c"/><circle cx="70" cy="50" r="6" fill="#06080c"/><circle cx="28" cy="48" r="1.8" fill="#9fd0ff"/><circle cx="68" cy="48" r="1.8" fill="#9fd0ff"/><path d="M14 56 L24 60 M86 56 L76 60" stroke="#1a2740" stroke-width="2"/>'); }
+  function panther(){ var d=defs('#3a3f56','#12141f'); return svg('<polygon points="14,6 40,30 18,46" fill="#0b0d14"/><polygon points="86,6 60,30 82,46" fill="#0b0d14"/><polygon points="50,94 20,68 16,40 34,36 50,30 66,36 84,40 80,68" fill="'+d[1]+'"/><polygon points="50,94 34,72 44,62 56,62 66,72" fill="#232738"/><path d="M30 38 L44 42 M70 38 L56 42" stroke="#4b5170" stroke-width="2"/>'+eyes('#ffd44a',46)+'<polygon points="44,66 56,66 50,72" fill="#c07a8a"/>'); }
+  function dragon(){ var d=defs('#3fa57c','#17503f'); return svg('<path d="M20 4 Q10 24 30 38 L34 22Z" fill="#d9c9a0"/><path d="M80 4 Q90 24 70 38 L66 22Z" fill="#d9c9a0"/><polygon points="50,2 56,16 44,16" fill="#0f3a2c"/><polygon points="50,94 22,70 14,44 30,34 50,28 70,34 86,44 78,70" fill="'+d[1]+'"/><polygon points="50,94 34,74 42,64 58,64 66,74" fill="#7fd1a8"/><path d="M30 52 l4 4 l4 -4 M62 52 l4 4 l4 -4 M44 40 l6 5 l6 -5" stroke="#0f3a2c" stroke-width="1.8" fill="none"/>'+eyes('#ff3b3b',46)+'<circle cx="46" cy="68" r="2" fill="#0a2a20"/><circle cx="54" cy="68" r="2" fill="#0a2a20"/>'); }
+  function robot(){ return svg('<line x1="50" y1="2" x2="50" y2="16" stroke="#8aa0b8" stroke-width="3"/><circle cx="50" cy="5" r="4" fill="#e0583f"/><polygon points="22,18 78,18 90,34 90,76 76,92 24,92 10,76 10,34" fill="#4b5668"/><polygon points="22,18 78,18 90,34 10,34" fill="#6b7a90"/><rect x="18" y="40" width="64" height="24" rx="6" fill="#090d14"/><rect x="24" y="46" width="22" height="12" rx="3" fill="#3fe0ff"/><rect x="54" y="46" width="22" height="12" rx="3" fill="#3fe0ff"/><rect x="24" y="46" width="22" height="12" rx="3" fill="#3fe0ff" opacity=".35" transform="scale(1.04) translate(-1,-2)"/><rect x="34" y="74" width="32" height="8" rx="2" fill="#1b2230"/><path d="M40 74 V82 M46 74 V82 M52 74 V82 M58 74 V82" stroke="#6b7a90" stroke-width="1.5"/><circle cx="16" cy="56" r="3" fill="#2f394a"/><circle cx="84" cy="56" r="3" fill="#2f394a"/>'); }
+  function fox(){ var d=defs('#f08a3c','#c4601a'); return svg('<polygon points="12,4 40,30 14,46" fill="#c4601a"/><polygon points="88,4 60,30 86,46" fill="#c4601a"/><polygon points="12,4 24,18 14,22" fill="#14110d"/><polygon points="88,4 76,18 86,22" fill="#14110d"/><polygon points="50,94 16,66 12,42 34,36 50,32 66,36 88,42 84,66" fill="'+d[1]+'"/><polygon points="50,94 20,66 40,60 50,66 60,60 80,66" fill="#fbf1e3"/>'+eyes('#ffd24a',46)+'<polygon points="45,70 55,70 50,76" fill="#14110d"/><path d="M26 58 L38 62 M74 58 L62 62" stroke="#14110d" stroke-width="2"/>'); }
+
+  safe(function(){
+    petArt.wolf=wolf(); petArt.lion=lion(); petArt.falcon=falcon(); petArt.tiger=tiger(); petArt.shark=shark();
+    petArt.panther=panther(); petArt.dragon=dragon(); petArt.robot=robot(); petArt.fox=fox();
+    safe(function(){ renderBadge(); }); safe(function(){ renderStreak(); });
+  });
+
+  // ================= ICONS / PICTURES =================
+  var ICO={'check in':'✅','habits':'🔥','calendar':'📅','surprise chest':'🎁','languages':'🌍','careers':'💼','skills':'🧠','study planner':'📝','training':'🏋️','nutrition':'🥗','sleep':'😴','sport videos':'🎬','sport':'🏆','explore':'🧭','news':'📰','focus and timers':'⏱️','goals':'🎯','profile':'👤','daily review':'📓','notes':'🗒️','my streak':'🔥','money':'💰','shop':'🛒','xp shop':'🛒','home':'🏠',
+    'drink water':'💧','move your body':'🏃','study for 30 minutes':'📚','read for 10 minutes':'📖','eat a fruit or vegetable':'🥦','sleep on time':'🌙',
+    'football':'⚽','basketball':'🏀','tennis':'🎾','boxing':'🥊','swimming':'🏊','running':'🏃','cricket':'🏏','gym':'🏋️',
+    'footballer':'⚽','coach':'📋','physio':'🩺','sports analyst':'📊','commentator':'🎙️','doctor':'🩺','engineer':'⚙️','software developer':'💻','pilot':'✈️','business owner':'🏢','architect':'📐','content creator':'🎥',
+    'drills':'🎯','best moments':'⭐','fitness':'💪','beginners':'🌱','shooting':'🥅','sprints':'⚡','dribbling':'👟',
+    'discipline':'🛡️','focus':'🎯','confidence':'🦁','mindset':'🧠'};
+  function labelOf(e){
+    var n=e.firstChild; while(n && !(n.nodeType===3 && n.nodeValue.trim())) n=n.nextSibling;
+    return n ? n.nodeValue.trim() : '';
+  }
+  function decorate(){
+    safe(function(){
+      var els=document.querySelectorAll('.big, .tile, .chip, h2, nav button, .slide h3');
+      for(var i=0;i<els.length;i++){
+        var e=els[i]; if(e.getAttribute('data-ico')) continue;
+        var key=labelOf(e).toLowerCase().replace(/\s*-\s*.*$/,'');
+        if(!key){ continue; }
+        var ic=ICO[key]; e.setAttribute('data-ico','1');
+        if(ic){ var s=document.createElement('span'); s.className='apxIco notranslate'; s.setAttribute('translate','no'); s.textContent=ic; e.insertBefore(s,e.firstChild); }
+      }
+    });
+  }
+  decorate();
+  var t=null; new MutationObserver(function(){ clearTimeout(t); t=setTimeout(decorate,300); }).observe(document.body,{childList:true,subtree:true});
+
+  // ================= ENTRY: more than the word "Apex" =================
+  safe(function(){
+    var a=$('s3a'); if(!a || a.querySelector('.apxEntry')) return;
+    var d=document.createElement('div'); d.className='apxEntry';
+    d.innerHTML='<div class="tg">Build the habits. Learn the world. Level up every day.</div><div class="row"><span><b>🔥</b>Streaks</span><span><b>🌍</b>100+ languages</span><span><b>🏆</b>XP and rewards</span></div>';
+    a.insertBefore(d,a.firstChild);
+  });
+
+  // ================= WELCOME BY NAME (screen + voice) =================
+  function hello(name){
+    $('apxHelloN').textContent=name;
+    var h=$('apxHello'); h.classList.add('show'); setTimeout(function(){ h.classList.add('in'); },30);
+    safe(function(){ speak('Welcome, '+name+'. Let us build something great.'); });
+    function close(){ h.classList.remove('in'); setTimeout(function(){ h.classList.remove('show'); },500); }
+    h.onclick=close; setTimeout(close,3200);
+  }
+  safe(function(){
+    var orig=window.s3next;
+    window.s3next=function(n){
+      var name=safe(function(){ return $('s3name').value.trim(); });
+      orig(n);
+      if(n===2 && name && $('s3b') && $('s3b').style.display==='block') hello(name);
+    };
+  });
+})();
+</script>
