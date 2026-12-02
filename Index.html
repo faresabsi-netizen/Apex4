@@ -3196,3 +3196,286 @@ setInterval(flameUpdate, 1500);
   }).observe(tour,{attributes:true,attributeFilter:['class']});
 })();
 </script>
+<!-- APEX LEARN PATCH: paste at the very bottom of index.html, below the tour audio patch -->
+<style>
+  /* ---------- brand intro ---------- */
+  #apxBrand { position:fixed; inset:0; z-index:100020; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+    background:radial-gradient(800px 600px at 50% 30%, #5a1a38 0%, rgba(90,26,56,0) 62%), linear-gradient(160deg,#0d1b33,#231433); color:#fff; opacity:1; transition:opacity .6s; font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif; }
+  #apxBrand.show { display:flex; } #apxBrand.out { opacity:0; }
+  #apxBrand .lg { width:84px; height:84px; display:grid; grid-template-columns:1fr 1fr; gap:6px; animation:apxBpop .9s both; }
+  #apxBrand .lg i { display:block; border-radius:8px; background:#8a95a8; } #apxBrand .lg i:nth-child(1){ background:#d11b3c; } #apxBrand .lg i:nth-child(4){ background:#d4a64a; }
+  #apxBrand .nm { margin-top:22px; font-size:30px; font-weight:900; letter-spacing:.28em; animation:apxBup .9s .3s both; }
+  #apxBrand .ws { margin-top:10px; font-size:17px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:#e0b552; animation:apxBup .9s .7s both; }
+  @keyframes apxBpop { 0%{transform:scale(.2) rotate(-40deg);opacity:0} 70%{transform:scale(1.12) rotate(4deg)} 100%{transform:scale(1) rotate(0);opacity:1} }
+  @keyframes apxBup { 0%{transform:translateY(16px);opacity:0} 100%{transform:translateY(0);opacity:1} }
+
+  /* ---------- language card on the Languages screen ---------- */
+  #languages .card:has(#langChips) { display:none !important; }
+  .apxLearnCard { background:linear-gradient(135deg,#1d3a6b,#4a2a5e) !important; border:1px solid #38548a !important; border-radius:14px !important; padding:18px !important; margin-bottom:16px; }
+  .apxLearnCard h3 { margin:0 0 6px; font-size:20px; color:#fff !important; }
+  .apxLearnCard p { margin:0 0 14px; color:#cfd9ee; font-size:15px; }
+  .apxLearnCard button { width:100%; }
+
+  /* ---------- picker + lesson ---------- */
+  #apxLn { position:fixed; inset:0; z-index:100015; display:none; flex-direction:column; color:#e6ebf5; font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif; line-height:1.3;
+    background:linear-gradient(165deg,#0d1b33 0%,#14193a 50%,#231433 100%); }
+  #apxLn.open { display:flex; }
+  #apxLn .bar { display:flex; align-items:center; gap:12px; padding:14px 16px 6px; max-width:560px; width:100%; margin:0 auto; }
+  #apxLn .x { background:none; border:0; color:#9fb0cc; font-size:28px; font-weight:800; padding:0 6px; }
+  #apxLn .prog { flex:1; height:14px; border-radius:8px; background:#ffffff1f; overflow:hidden; }
+  #apxLn .prog b { display:block; height:100%; width:0; border-radius:8px; background:linear-gradient(90deg,#3fb36b,#7be0a0); transition:width .4s; }
+  #apxLn .hearts { display:flex; align-items:center; gap:4px; color:#e0583f; font-weight:900; font-size:18px; }
+  #apxLn .hearts svg { width:22px; height:22px; fill:#e0583f; }
+  #apxLn .main { flex:1; overflow:auto; padding:18px 18px 10px; max-width:560px; width:100%; margin:0 auto; }
+  #apxLn h2 { font-size:26px; margin:6px 0 16px; font-weight:900; color:#fff; letter-spacing:0; text-transform:none; }
+  #apxLn .big { text-align:center; margin:6px 0 20px; }
+  #apxLn .big .w { font-size:40px; font-weight:900; color:#fff; }
+  #apxLn .big .t { font-size:16px; color:#9fb0cc; font-weight:700; margin-top:4px; }
+  #apxLn .spk { background:#1b2d4d; border:1px solid #38548a; border-bottom:4px solid #0b1528; border-radius:14px; width:64px; height:64px; margin:0 auto 12px; display:flex; align-items:center; justify-content:center; color:#6cc0ff; }
+  #apxLn .spk svg { width:30px; height:30px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  #apxLn .opt { display:block; width:100%; text-align:left; background:#16243f; color:#e6ebf5; border:2px solid #2f4670; border-bottom:5px solid #0b1528; border-radius:14px; padding:15px 16px; margin-bottom:11px; font-size:19px; font-weight:800; }
+  #apxLn .opt small { display:block; font-size:13px; color:#9fb0cc; font-weight:700; margin-top:2px; }
+  #apxLn .opt.sel { border-color:#6cc0ff; background:#1b3358; }
+  #apxLn .opt.good { border-color:#3fb36b; background:#17402d; }
+  #apxLn .opt.bad { border-color:#d1454f; background:#4a1c25; }
+  #apxLn .lgrid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  #apxLn .lgrid .opt { margin:0; text-align:center; padding:14px 8px; }
+  #apxLn .foot { padding:12px 18px 22px; max-width:560px; width:100%; margin:0 auto; }
+  #apxLn .go { width:100%; border:0; border-radius:14px; padding:16px; font-size:18px; font-weight:900; letter-spacing:.06em; text-transform:uppercase; color:#fff; background:linear-gradient(90deg,#3fb36b,#2f9a5a); border-bottom:5px solid #1f6b3e; }
+  #apxLn .go[disabled] { background:#2a3550; color:#7f8aa0; border-bottom-color:#1b2438; }
+  #apxLn .fb { display:none; padding:16px 18px 22px; }
+  #apxLn .fb.show { display:block; }
+  #apxLn .fb.ok { background:#17402d; } #apxLn .fb.no { background:#4a1c25; }
+  #apxLn .fb .ft { font-size:22px; font-weight:900; margin-bottom:4px; } #apxLn .fb.ok .ft { color:#7be0a0; } #apxLn .fb.no .ft { color:#ff8d96; }
+  #apxLn .fb .fa { font-size:16px; font-weight:700; margin-bottom:12px; color:#e6ebf5; }
+  #apxLn .fb.no .go { background:linear-gradient(90deg,#d1454f,#b8353f); border-bottom-color:#7a1c25; }
+  #apxLn .end { text-align:center; padding-top:30px; }
+  #apxLn .end .tr { width:96px; height:96px; margin:0 auto 10px; color:#e0b552; } #apxLn .end .tr svg { width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+  #apxLn .stats { display:flex; gap:10px; margin:18px 0; } #apxLn .stats div { flex:1; background:#16243f; border:2px solid #2f4670; border-radius:14px; padding:12px 6px; }
+  #apxLn .stats b { display:block; font-size:24px; color:#e0b552; font-weight:900; } #apxLn .stats span { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:#9fb0cc; font-weight:800; }
+</style>
+
+<div id="apxBrand"><div class="lg"><i></i><i></i><i></i><i></i></div><div class="nm">APEX WORLD</div><div class="ws">Welcome</div></div>
+
+<div id="apxLn">
+  <div class="bar"><button class="x" id="apxLnX" aria-label="Close">&times;</button><div class="prog"><b id="apxLnP"></b></div><div class="hearts" id="apxLnH"></div></div>
+  <div class="main" id="apxLnM"></div>
+  <div class="fb" id="apxLnFB"><div class="ft" id="apxLnFT"></div><div class="fa" id="apxLnFA"></div><button class="go" id="apxLnC">Continue</button></div>
+  <div class="foot" id="apxLnF"><button class="go" id="apxLnGo" disabled>Check</button></div>
+</div>
+
+<script>
+(function(){
+  function safe(f){ try{ return f(); }catch(e){ return null; } }
+  var $=function(i){return document.getElementById(i);};
+
+  // ================= 1. friendlier, more reliable voice =================
+  var PREFER=['Aria','Jenny','Michelle','Samantha','Ava','Allison','Zira','Karen','Moira','Tessa','Natural','Google US English','Female'];
+  var AVOID=['Daniel','Fred','Alex','Ralph','Albert','Bad News','David','Mark','Male','Guy'];
+  function pickVoice(code){
+    var vs=[]; safe(function(){ vs=speechSynthesis.getVoices()||[]; }); if(!vs.length) return null;
+    var base=(code||'en').slice(0,2).toLowerCase();
+    var same=vs.filter(function(v){ return (v.lang||'').toLowerCase().indexOf(base)===0; });
+    if(!same.length) return null;
+    var best=null,bs=-99;
+    same.forEach(function(v){ var s=0,n=v.name||''; PREFER.forEach(function(p,i){ if(n.indexOf(p)>-1) s+=22-i; }); AVOID.forEach(function(p){ if(n.indexOf(p)>-1) s-=30; }); if(s>bs){bs=s;best=v;} });
+    return best;
+  }
+  safe(function(){ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=function(){ speechSynthesis.getVoices(); }; });
+  function talk(text,code,pitch,rate){
+    safe(function(){
+      var ss=speechSynthesis; ss.cancel();
+      setTimeout(function(){
+        var u=new SpeechSynthesisUtterance(text); u.lang=code||'en-US';
+        var v=pickVoice(u.lang); if(v) u.voice=v;
+        u.pitch=pitch||1.15; u.rate=rate||1.0; u.volume=1;
+        ss.speak(u);
+      },140);
+    });
+  }
+  window.speak=function(text){
+    var g=(document.cookie.match(/googtrans=\/en\/([^;]+)/)||[])[1];
+    talk(text,g||'en-US',1.15,1.0);
+  };
+
+  // ================= 2. logo intro, then the welcome screen =================
+  safe(function(){
+    if(sessionStorage.getItem('apxBrand')) return;
+    sessionStorage.setItem('apxBrand','1');
+    var b=$('apxBrand'); b.classList.add('show');
+    setTimeout(function(){ b.classList.add('out'); setTimeout(function(){ b.classList.remove('show'); },650); },2300);
+  });
+
+  // ================= 3. language lessons (Duolingo style) =================
+  var CON=['Hello','Thank you','Goodbye','Yes','No','Water','Please','Good night','Friend','Sorry'];
+  var L=[
+   {id:'es',n:'Spanish',nat:'Español',tts:'es-ES',w:['hola','gracias','adiós','sí','no','agua','por favor','buenas noches','amigo','lo siento']},
+   {id:'fr',n:'French',nat:'Français',tts:'fr-FR',w:['bonjour','merci','au revoir','oui','non','eau',"s'il vous plaît",'bonne nuit','ami','désolé']},
+   {id:'ar',n:'Arabic',nat:'العربية',tts:'ar-SA',w:['مرحبا|marhaba','شكرا|shukran','مع السلامة|ma‘a as-salama','نعم|na‘am','لا|la','ماء|maa’','من فضلك|min fadlak','تصبح على خير|tusbih ‘ala khair','صديق|sadeeq','آسف|aasif']},
+   {id:'tr',n:'Turkish',nat:'Türkçe',tts:'tr-TR',w:['merhaba','teşekkürler','hoşça kal','evet','hayır','su','lütfen','iyi geceler','arkadaş','özür dilerim']},
+   {id:'ja',n:'Japanese',nat:'日本語',tts:'ja-JP',w:['こんにちは|konnichiwa','ありがとう|arigatou','さようなら|sayounara','はい|hai','いいえ|iie','水|mizu','お願いします|onegaishimasu','おやすみなさい|oyasuminasai','友達|tomodachi','ごめんなさい|gomennasai']},
+   {id:'de',n:'German',nat:'Deutsch',tts:'de-DE',w:['hallo','danke','auf Wiedersehen','ja','nein','Wasser','bitte','gute Nacht','Freund','es tut mir leid']},
+   {id:'it',n:'Italian',nat:'Italiano',tts:'it-IT',w:['ciao','grazie','arrivederci','sì','no','acqua','per favore','buonanotte','amico','scusa']},
+   {id:'pt',n:'Portuguese',nat:'Português',tts:'pt-BR',w:['olá','obrigado','tchau','sim','não','água','por favor','boa noite','amigo','desculpa']},
+   {id:'ko',n:'Korean',nat:'한국어',tts:'ko-KR',w:['안녕하세요|annyeonghaseyo','감사합니다|gamsahamnida','안녕히 가세요|annyeonghi gaseyo','네|ne','아니요|aniyo','물|mul','부탁합니다|butakhamnida','안녕히 주무세요|annyeonghi jumuseyo','친구|chingu','미안해요|mianhaeyo']},
+   {id:'zh-CN',n:'Chinese',nat:'中文',tts:'zh-CN',w:['你好|nǐ hǎo','谢谢|xièxie','再见|zàijiàn','是|shì','不|bù','水|shuǐ','请|qǐng','晚安|wǎn’ān','朋友|péngyou','对不起|duìbuqǐ']},
+   {id:'hi',n:'Hindi',nat:'हिन्दी',tts:'hi-IN',w:['नमस्ते|namaste','धन्यवाद|dhanyavaad','अलविदा|alvida','हाँ|haan','नहीं|nahin','पानी|paani','कृपया|kripya','शुभ रात्रि|shubh raatri','दोस्त|dost','माफ़ कीजिए|maaf kijiye']},
+   {id:'ru',n:'Russian',nat:'Русский',tts:'ru-RU',w:['привет|privet','спасибо|spasibo','до свидания|do svidaniya','да|da','нет|nyet','вода|voda','пожалуйста|pozhaluysta','спокойной ночи|spokoynoy nochi','друг|drug','извините|izvinite']},
+   {id:'ur',n:'Urdu',nat:'اردو',tts:'ur-PK',w:['سلام|salaam','شکریہ|shukriya','خدا حافظ|khuda hafiz','ہاں|haan','نہیں|nahin','پانی|paani','براہ کرم|baraye meherbani','شب بخیر|shab bakhair','دوست|dost','معذرت|maazrat']},
+   {id:'id',n:'Indonesian',nat:'Bahasa Indonesia',tts:'id-ID',w:['halo','terima kasih','selamat tinggal','ya','tidak','air','tolong','selamat malam','teman','maaf']}
+  ];
+  function lang_(id){ for(var i=0;i<L.length;i++) if(L[i].id===id) return L[i]; return null; }
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function part(w){ var p=w.split('|'); return {t:p[0], r:p[1]||''}; }
+
+  var ICON_SPK='<svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+  var ICON_HEART='<svg viewBox="0 0 24 24"><path d="M20 8c0-3-5-4-8 0-3-4-8-3-8 0 0 5 8 11 8 11s8-6 8-11z"/></svg>';
+  var ICON_TROPHY='<svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>';
+
+  var st=null;   // lesson state
+  function snd(kind){
+    safe(function(){
+      if(kind==='ok'){ beep(784,0.12,'triangle',0.2); setTimeout(function(){ beep(1047,0.2,'triangle',0.2); },110); }
+      else if(kind==='no'){ beep(196,0.35,'sawtooth',0.12); }
+      else if(kind==='done'){ [523,659,784,1047].forEach(function(f,i){ setTimeout(function(){ beep(f,0.22,'triangle',0.22); },i*140); }); }
+    });
+  }
+  function hearts(){ var h=''; for(var i=0;i<3;i++) h+=(i<st.hp?ICON_HEART:'<span style="opacity:.25">'+ICON_HEART+'</span>'); $('apxLnH').innerHTML=h; }
+  function openLn(){ $('apxLn').classList.add('open'); }
+  function closeLn(){ $('apxLn').classList.remove('open'); safe(function(){ speechSynthesis.cancel(); }); st=null; }
+
+  // ---- picker ----
+  function picker(){
+    st=null; openLn();
+    $('apxLnP').style.width='0'; $('apxLnH').innerHTML='';
+    $('apxLnFB').classList.remove('show'); $('apxLnF').style.display='none';
+    var h='<h2>What do you want to learn?</h2><div class="lgrid">';
+    L.forEach(function(x){ h+='<button class="opt notranslate" translate="no" data-id="'+x.id+'">'+x.nat+'<small>'+x.n+'</small></button>'; });
+    h+='</div>';
+    $('apxLnM').innerHTML=h;
+    $('apxLnM').onclick=function(e){ var b=e.target.closest&&e.target.closest('button[data-id]'); if(b) start(b.getAttribute('data-id')); };
+  }
+
+  // ---- build questions (only the chosen language) ----
+  function build(lg){
+    var idx=shuffle([0,1,2,3,4,5,6,7,8,9]), qs=[];
+    idx.forEach(function(ci,n){
+      var type=(n%2===0)?'A':'B';
+      if(type==='A'){
+        var opts=[ci]; shuffle([0,1,2,3,4,5,6,7,8,9].filter(function(x){return x!==ci;})).slice(0,3).forEach(function(x){opts.push(x);});
+        qs.push({type:'A', ci:ci, opts:shuffle(opts)});
+      } else {
+        var o2=[ci]; shuffle([0,1,2,3,4,5,6,7,8,9].filter(function(x){return x!==ci;})).slice(0,3).forEach(function(x){o2.push(x);});
+        qs.push({type:'B', ci:ci, opts:shuffle(o2)});
+      }
+    });
+    return qs;
+  }
+  function start(id){
+    var lg=lang_(id); if(!lg) return;
+    st={lg:lg, qs:build(lg), i:0, hp:3, right:0, sel:null, done:false};
+    $('apxLnF').style.display='block'; render();
+  }
+  function render(){
+    var q=st.qs[st.i], lg=st.lg;
+    $('apxLnP').style.width=(st.i/st.qs.length*100)+'%'; hearts();
+    $('apxLnFB').classList.remove('show'); $('apxLnF').style.display='block';
+    var go=$('apxLnGo'); go.disabled=true; go.textContent='Check'; st.sel=null; st.locked=false;
+    var h='';
+    if(q.type==='A'){
+      h+='<h2>How do you say &ldquo;'+CON[q.ci]+'&rdquo;?</h2>';
+      q.opts.forEach(function(ci){ var p=part(lg.w[ci]); h+='<button class="opt notranslate" translate="no" data-c="'+ci+'">'+p.t+(p.r?'<small>'+p.r+'</small>':'')+'</button>'; });
+    } else {
+      var p=part(lg.w[q.ci]);
+      h+='<h2>What does this mean?</h2><div class="big"><button class="spk notranslate" translate="no" id="apxLnSpk" aria-label="Listen">'+ICON_SPK+'</button><div class="w notranslate" translate="no">'+p.t+'</div>'+(p.r?'<div class="t notranslate" translate="no">'+p.r+'</div>':'')+'</div>';
+      q.opts.forEach(function(ci){ h+='<button class="opt" data-c="'+ci+'">'+CON[ci]+'</button>'; });
+    }
+    $('apxLnM').innerHTML=h;
+    $('apxLnM').onclick=function(e){
+      var sp=e.target.closest&&e.target.closest('#apxLnSpk'); if(sp){ say(lg.w[q.ci]); return; }
+      var b=e.target.closest&&e.target.closest('button[data-c]'); if(!b||st.locked) return;
+      [].forEach.call($('apxLnM').querySelectorAll('.opt'),function(x){ x.classList.remove('sel'); });
+      b.classList.add('sel'); st.sel=+b.getAttribute('data-c'); go.disabled=false;
+      if(q.type==='A') say(lg.w[st.sel]);
+    };
+    if(q.type==='B') setTimeout(function(){ say(lg.w[q.ci]); },350);
+  }
+  function say(w){ talk(part(w).t, st&&st.lg?st.lg.tts:'en-US', 1.05, 0.92); }
+
+  function check(){
+    if(!st||st.sel===null||st.locked) return;
+    st.locked=true;
+    var q=st.qs[st.i], ok=(st.sel===q.ci);
+    [].forEach.call($('apxLnM').querySelectorAll('.opt'),function(x){
+      var c=+x.getAttribute('data-c');
+      if(c===q.ci) x.classList.add('good'); else if(c===st.sel) x.classList.add('bad');
+    });
+    var fb=$('apxLnFB'); fb.className='fb show '+(ok?'ok':'no');
+    var ans=(q.type==='A')?part(st.lg.w[q.ci]).t:CON[q.ci];
+    $('apxLnFT').textContent= ok ? ['Correct!','Nice!','Great job!','Perfect!'][Math.floor(Math.random()*4)] : 'Not quite';
+    $('apxLnFA').textContent= ok ? '' : 'Correct answer: '+ans;
+    $('apxLnFA').style.display= ok?'none':'block';
+    $('apxLnF').style.display='none';
+    if(ok){ st.right++; snd('ok'); } else { st.hp--; snd('no'); }
+    $('apxLnC').textContent='Continue';
+    hearts();
+  }
+  function next(){
+    if(!st) return;
+    if(st.hp<=0){ return finish(false); }
+    st.i++;
+    if(st.i>=st.qs.length) return finish(true);
+    render();
+  }
+  function finish(win){
+    var xp=win ? st.right*15+(st.right===st.qs.length?20:0) : st.right*5;
+    safe(function(){ S.xp+=xp; save(); renderLevel(); });
+    $('apxLnP').style.width=win?'100%':(st.i/st.qs.length*100)+'%';
+    $('apxLnFB').classList.remove('show'); $('apxLnF').style.display='block';
+    var go=$('apxLnGo'); go.disabled=false; go.textContent='Finish';
+    var acc=Math.round(st.right/Math.max(1,st.i+(win?0:1))*100);
+    var nm=st.lg.n;
+    $('apxLnM').innerHTML='<div class="end"><div class="tr">'+ICON_TROPHY+'</div><h2>'+(win?'Lesson complete!':'Out of hearts')+'</h2>'+
+      '<p style="color:#9fb0cc;font-weight:700;margin:0">'+(win?('You practised '+nm+'. Keep your streak going.'):'Take a breath and try '+nm+' again.')+'</p>'+
+      '<div class="stats"><div><b>+'+xp+'</b><span>XP</span></div><div><b>'+st.right+'/'+st.qs.length+'</b><span>Correct</span></div><div><b>'+(isFinite(acc)?acc:0)+'%</b><span>Accuracy</span></div></div></div>';
+    $('apxLnM').onclick=null;
+    if(win){ snd('done'); safe(function(){ confetti(); }); }
+    st.done=true; st.again=!win; st.id=st.lg.id;
+    go.textContent=win?'Finish':'Try again';
+  }
+  $('apxLnGo').onclick=function(){
+    if(st&&st.done){ if(st.again){ start(st.id); } else { picker(); } return; }
+    check();
+  };
+  $('apxLnC').onclick=next;
+  $('apxLnX').onclick=function(){ if(st && !st.done && st.i>0 && !confirmQuit()) return; closeLn(); };
+  function confirmQuit(){ return true; }
+
+  // ---- entry points ----
+  window.apxLearn=function(id){ if(id && lang_(id)){ openLn(); start(id); } else picker(); };
+  safe(function(){
+    var scr=$('languages'); if(!scr || scr.querySelector('.apxLearnCard')) return;
+    var c=document.createElement('div'); c.className='card apxLearnCard';
+    c.innerHTML='<h3>Learn a language</h3><p>Pick a language, then take a short lesson in that language only. Earn XP and keep your hearts.</p><button class="main" id="apxLearnGo">Choose a language</button>';
+    var after=scr.querySelector('.sub'); (after&&after.parentNode)?after.parentNode.insertBefore(c,after.nextSibling):scr.appendChild(c);
+    $('apxLearnGo').onclick=function(){ picker(); };
+    var old=$('langChips'); if(old&&old.parentNode) old.parentNode.style.display='none';
+  });
+
+  // ---- replace the old general test after changing the app language with a real lesson ----
+  safe(function(){
+    var panel=$('apxLangPanel'), quiz=$('apxQuiz'); if(!panel||!quiz) return;
+    new MutationObserver(function(){
+      if(panel.classList.contains('open') && quiz.style.display==='block'){
+        panel.classList.remove('open');
+        var g=(document.cookie.match(/googtrans=\/en\/([^;]+)/)||[])[1];
+        var base=g; if(g==='zh-TW') base='zh-CN';
+        setTimeout(function(){ window.apxLearn(base && lang_(base) ? base : null); },400);
+      }
+    }).observe(panel,{attributes:true,attributeFilter:['class']});
+    new MutationObserver(function(){
+      if(panel.classList.contains('open') && quiz.style.display==='block') panel.classList.remove('open');
+    }).observe(quiz,{attributes:true,attributeFilter:['style']});
+  });
+})();
+</script>
