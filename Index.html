@@ -3479,3 +3479,26 @@ setInterval(flameUpdate, 1500);
   });
 })();
 </script>
+<!-- APEX PETS FIX: paste at the very bottom of index.html, last -->
+<script>
+(function(){
+  function fix(){
+    try{
+      ['s3gallery','profGallery'].forEach(function(id){
+        var box=document.getElementById(id); if(!box) return;
+        var cards=box.querySelectorAll('.petCard');
+        for(var i=0;i<cards.length&&i<petList.length;i++){
+          var art=petArt[petList[i].id]; if(!art) continue;
+          var svg=cards[i].querySelector('svg'); if(!svg) continue;
+          if(svg.outerHTML.replace(/\s/g,'').length!==art.replace(/\s/g,'').length && svg.parentNode===cards[i]){
+            var t=document.createElement('div'); t.innerHTML=art;
+            if(t.firstChild) cards[i].replaceChild(t.firstChild,svg);
+          }
+        }
+      });
+      var g=document.getElementById('shopGrid'); if(g && g.children.length && typeof renderShop==='function' && !g.getAttribute('data-fx')){ renderShop(); g.setAttribute('data-fx','1'); }
+    }catch(e){}
+  }
+  fix(); setInterval(fix,700);
+})();
+</script>
