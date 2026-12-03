@@ -4615,9 +4615,10 @@ body:not(.apxDockOpen) #apxWalkDock, body.apxSetup #apxWalkDock { display:none !
    {id:'sunrise',name:'Sunrise',desc:'Warm, bright and peaceful',period:6000,bar:function(t,s){ var C=[[130.81,164.81,196,246.94],[174.61,220,261.63,329.63],[110,164.81,196,246.94],[196,246.94,293.66,369.99]][s%4]; C.forEach(function(f){ padn(f,t,6,0.024); }); arp(C,[3,2,1,0,1,2],t+0.3,0.95,'sine',0.04,2); }},
    {id:'stars',name:'Starlight',desc:'Sparse twinkling bells',period:7000,bar:function(t,s){ padn(146.83,t,7,0.02); var B=[880,987.77,1174.66,1318.51,1480]; for(var i=0;i<5;i++) note(B[(s*2+i*3)%5],t+0.5+i*1.3+((s+i)%3)*0.2,2.4,'sine',0.03); }}
   ];
-  function effId(){ return (vis('apxTour')||vis('apxFilm')) ? 'cinema' : trackId; }
+  function effId(){ return vis('apxFilm') ? 'calmbg' : (vis('apxTour') ? 'cinema' : trackId); }
   var gapUntil=0, wasTour=false;
   var playId=null;
+  TR.push({id:'calmbg',hide:true,name:'Tour',desc:'',period:6000,bar:function(t,s){ var d=TR.filter(function(x){ return x.id==='dream'; })[0]; if(d) d.bar(t,s); }});
   function trk(){ var id=playId||effId(); for(var i=0;i<TR.length;i++) if(TR[i].id===id) return TR[i]; return TR[0]; }
   function bar(){ if(!playing) return; trk().bar(ctx.currentTime+0.05,step); step++; }
   function start(){ if(playing||!unlocked) return; if(!mkCtx()) return; if(!bus) bus=newBus(); playId=effId(); playing=true; master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(vol,ctx.currentTime+1.5); bar(); timer=setInterval(bar,trk().period); }
@@ -4630,7 +4631,7 @@ body:not(.apxDockOpen) #apxWalkDock, body.apxSetup #apxWalkDock { display:none !
   safe(function(){
     var orig=SpeechSynthesis.prototype.speak;
     SpeechSynthesis.prototype.speak=function(u){
-      try{ if(u && /^(Welcome, |Hi, |Hi [A-Z]|Hey [A-Z])/.test(u.text||'') && !/Welcome to Apex World/.test(u.text) && !vis('apxTour')){
+      try{ if(u && /^(Welcome, |Welcome back|Hi, |Hi [A-Z]|Hey [A-Z])/.test(u.text||'') && !/Welcome to Apex World/.test(u.text) && !vis('apxTour')){
         greetHold=true; spoke=false; stop(); var pe=u.onend; u.onend=function(){ spoke=true; if(pe) pe.apply(this,arguments); }; setTimeout(function(){ greetHold=false; },40000); } }catch(e){}
       return orig.call(this,u);
     };
@@ -4638,7 +4639,10 @@ body:not(.apxDockOpen) #apxWalkDock, body.apxSetup #apxWalkDock { display:none !
   function unlock(){ unlocked=true; if(want()) start(); }
   document.addEventListener('pointerdown',unlock,true); document.addEventListener('keydown',unlock,true);
   setInterval(function(){ var tv=vis('apxTour')||vis('apxFilm'); if(tv) unlocked=true; if(wasTour&&!tv) gapUntil=Date.now()+2500; wasTour=tv; if(playing && playId!==effId()){ playId=effId(); step=0; if(ctx) killBus(true); clearInterval(timer); bar(); timer=setInterval(bar,trk().period); } if(want()){ if(unlocked) start(); if(ctx&&ctx.state==='suspended'&&unlocked) safe(function(){ ctx.resume(); }); } else stop(); },500);
-  window.apxMusic={tracks:TR.filter(function(t){ return !t.hide; }),isOn:function(){ return want(); },track:function(){ return trackId; },
+  function hold(){ greetHold=true; spoke=false; stop(); setTimeout(function(){ greetHold=false; },40000); }
+  safe(function(){ var o=window.s3finish; if(typeof o==='function'){ window.s3finish=function(){ hold(); return o.apply(this,arguments); }; } });
+  safe(function(){ if(typeof S3!=='undefined' && S3 && S3.setupDone){ greetHold=true; setTimeout(function(){ greetHold=false; },12000); } });
+  window.apxMusic={hold:hold,tracks:TR.filter(function(t){ return !t.hide; }),isOn:function(){ return want(); },track:function(){ return trackId; },
     toggle:function(){ unlocked=true; manual=!want(); safe(function(){ localStorage.setItem('apex_music_pref',manual?'on':'off'); }); if(manual) start(); else stop(); },
     setTrack:function(id){ unlocked=true; trackId=id; playId=effId(); safe(function(){ localStorage.setItem('apex_track_v4','1'); }); step=0; if(ctx&&playing) killBus(true); safe(function(){ localStorage.setItem('apex_track',id); }); manual=true; safe(function(){ localStorage.setItem('apex_music_pref','on'); }); if(playing){ clearInterval(timer); bar(); timer=setInterval(bar,trk().period); } else start(); },
     vol:function(v){ if(v===undefined) return vol; vol=Math.max(0.15,Math.min(1,v)); safe(function(){ localStorage.setItem('apex_vol',vol); }); if(ctx&&playing){ master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(vol,ctx.currentTime+0.2); } }};
