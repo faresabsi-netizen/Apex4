@@ -4479,6 +4479,21 @@ header .brand { flex:0 1 auto; min-width:0; gap:8px !important; }
 header .topRight { gap:6px !important; flex:none; margin-left:auto; } header #badgeBox { flex:none; padding:6px 8px !important; } header .brand h1 { font-size:14px !important; letter-spacing:1px !important; line-height:1.1; }
 header select { max-width:68px !important; font-size:12px !important; padding:6px 2px !important; flex:none; }
 header .badge, header #badge, header > div:last-of-type { flex:none; }
+
+#apxWalk { position:fixed; left:0; right:0; top:0; bottom:0; z-index:100030; display:none; pointer-events:none; }
+#apxWalk.show { display:block; }
+#apxWalk .wc { position:absolute; left:12px; right:12px; bottom:calc(var(--apxNavH,70px) + 14px); pointer-events:auto; background:linear-gradient(#232323,#141414); border:2px solid #d4a64a; border-radius:18px; padding:14px 16px 12px; box-shadow:0 10px 40px rgba(0,0,0,.7); color:#fff; font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif; max-width:520px; margin:0 auto; animation:apxWIn .4s ease; }
+@keyframes apxWIn { from{ transform:translateY(24px); opacity:0; } to{ transform:none; opacity:1; } }
+#apxWalk .wt { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+#apxWalk .wt b { color:#e8c45f; font-size:13px; letter-spacing:.2em; text-transform:uppercase; }
+#apxWalk .wt button { background:#ffffff1a; color:#fff; border:0; border-radius:16px; padding:6px 12px; font-size:13px; font-weight:700; }
+#apxWalk h3 { margin:0 0 4px; font-size:22px; }
+#apxWalk p { margin:0 0 10px; font-size:16px; line-height:1.4; color:#d8d8d8; }
+#apxWalk .dots { display:flex; gap:5px; } #apxWalk .dots i { flex:1; height:4px; border-radius:3px; background:#ffffff30; } #apxWalk .dots i.on { background:#e8c45f; }
+#navBar button.apxHi { box-shadow:0 0 0 3px #e8c45f, 0 0 22px #e8c45f; border-radius:14px; animation:apxHp 1s ease-in-out infinite alternate; position:relative; z-index:100031; }
+@keyframes apxHp { from{ transform:scale(1); } to{ transform:scale(1.12); } }
+#apxWalkDock { position:fixed; right:18px; bottom:226px; z-index:100000; background:linear-gradient(#f6dd8a,#d4a64a); color:#0f1520; border:0; border-radius:22px; padding:11px 18px; font:800 15px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif; box-shadow:0 4px 14px rgba(0,0,0,.5); }
+body:not(.apxDockOpen) #apxWalkDock, body.apxSetup #apxWalkDock { display:none !important; }
 </style>
 <script>
 
@@ -4533,7 +4548,7 @@ header .badge, header #badge, header > div:last-of-type { flex:none; }
     var rs=AC0.prototype.resume; AC0.prototype.resume=function(){ if(!okc(this)) return Promise.resolve(); return rs.apply(this,arguments); };
   });
   var ctx=null, master=null, bus=null, noiseBuf=null, playing=false, timer=null, step=0, unlocked=false, greetHold=false, spoke=false, manual=null, vol=0.9, trackId='calm';
-  trackId='piano'; safe(function(){ var t=localStorage.getItem('apex_track'); if(t&&localStorage.getItem('apex_track_v2')==='1') trackId=t; var v=parseFloat(localStorage.getItem('apex_vol')); if(v>0&&v<=1) vol=v; if(localStorage.getItem('apex_music_pref')==='off') manual=false; });
+  trackId='flow'; safe(function(){ var t=localStorage.getItem('apex_track'); if(t&&localStorage.getItem('apex_track_v3')==='1') trackId=t; var v=parseFloat(localStorage.getItem('apex_vol')); if(v>0&&v<=1) vol=v; if(localStorage.getItem('apex_music_pref')==='off') manual=false; });
   function mkCtx(){ if(!ctx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false; ctx=new AC(); ctx.__apx=1; master=ctx.createGain(); master.gain.value=0; var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1700; master.connect(lp); lp.connect(ctx.destination); } if(ctx.state==='suspended') ctx.resume(); return true; }
   function newBus(){ var g=ctx.createGain(); g.gain.value=1; g.connect(master); return g; }
   function killBus(fast){ var o=bus; bus=null; if(o&&ctx){ try{ o.gain.cancelScheduledValues(ctx.currentTime); o.gain.setValueAtTime(o.gain.value,ctx.currentTime); o.gain.linearRampToValueAtTime(0,ctx.currentTime+(fast?0.2:0.9)); }catch(e){} setTimeout(function(){ try{ o.disconnect(); }catch(e){} },fast?500:1500); } if(ctx) bus=newBus(); }
@@ -4543,6 +4558,8 @@ header .badge, header #badge, header > div:last-of-type { flex:none; }
   function noise(t,len,lpf,hpf,g,swell){ var sr=ctx.createBufferSource(); sr.buffer=nz(); sr.loop=true; var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=lpf; var hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=hpf; var a=ctx.createGain(); a.gain.setValueAtTime(0.0001,t); a.gain.linearRampToValueAtTime(g,t+2); a.gain.setValueAtTime(g,t+len-2); a.gain.linearRampToValueAtTime(0.0001,t+len); sr.connect(lp); lp.connect(hp); hp.connect(a); a.connect(bus); sr.start(t); sr.stop(t+len+0.1); if(swell){ var l=ctx.createOscillator(), lg=ctx.createGain(); l.frequency.value=0.11; lg.gain.value=g*0.7; l.connect(lg); lg.connect(a.gain); l.start(t); l.stop(t+len+0.1); } }
   function arp(ch,pat,t,gap,type,g,oct){ for(var i=0;i<pat.length;i++) if(pat[i]>=0) note(ch[pat[i]]*(oct||2),t+i*gap,1.7,type,g); }
   var TR=[
+   {id:'flow',name:'Calm flow',desc:'Soft, endless pads. No melody, never stops',period:5000,bar:function(t,s){ var C=[[130.81,196,261.63,329.63],[110,164.81,220,277.18],[87.31,130.81,174.61,261.63],[98,146.83,196,246.94]][s%4]; C.forEach(function(f){ padn(f,t,9,0.016); }); padn(C[0]/2,t,9,0.03); noise(t,8,700,120,0.05,true); }},
+   {id:'cinema',hide:true,name:'Intro',desc:'',period:5000,bar:function(t,s){ var C=[[130.81,196,261.63,329.63],[146.83,220,293.66,369.99],[110,164.81,220,261.63],[98,146.83,196,246.94]][s%4]; C.forEach(function(f){ padn(f,t,8.5,0.018); }); padn(C[0]/2,t,8.5,0.028); note(C[3]*2,t+1.2,3,'sine',0.014); note(C[2]*2,t+3,3,'sine',0.012); }},
    {id:'calm',name:'Calm morning',desc:'Soft guitar-style notes',period:6000,bar:function(t,s){ var C=[[146.83,185,220,277.18],[123.47,146.83,185,220],[98,123.47,146.83,185],[110,164.81,220,277.18]][s%4]; C.forEach(function(f){ padn(f,t,6,0.02); }); arp(C,[0,1,2,3,2,1,3,2],t+0.2,0.72,'triangle',0.05); }},
    {id:'dream',name:'Dreamy pads',desc:'Slow floating chords and bells',period:6000,bar:function(t,s){ var C=[[130.81,196,261.63,329.63],[98,146.83,196,246.94],[110,164.81,220,261.63],[87.31,130.81,174.61,220]][s%4]; C.forEach(function(f){ padn(f,t,6,0.03); }); var B=[392,440,523.25,587.33,659.25,783.99]; for(var i=0;i<4;i++) note(B[(s*3+i*2)%6],t+0.6+i*1.5,1.8,'sine',0.035); }},
    {id:'night',name:'Late night',desc:'Mellow lo-fi chords',period:6400,bar:function(t,s){ var C=[[110,164.81,196,261.63],[146.83,174.61,220,261.63],[98,146.83,196,246.94],[130.81,164.81,196,246.94]][s%4]; C.forEach(function(f){ padn(f,t,6.4,0.022); }); arp(C,[0,2,1,-1,3,2,-1,1],t+0.1,0.8,'triangle',0.045,1); }},
@@ -4555,29 +4572,31 @@ header .badge, header #badge, header > div:last-of-type { flex:none; }
    {id:'sunrise',name:'Sunrise',desc:'Warm, bright and peaceful',period:6000,bar:function(t,s){ var C=[[130.81,164.81,196,246.94],[174.61,220,261.63,329.63],[110,164.81,196,246.94],[196,246.94,293.66,369.99]][s%4]; C.forEach(function(f){ padn(f,t,6,0.024); }); arp(C,[3,2,1,0,1,2],t+0.3,0.95,'sine',0.04,2); }},
    {id:'stars',name:'Starlight',desc:'Sparse twinkling bells',period:7000,bar:function(t,s){ padn(146.83,t,7,0.02); var B=[880,987.77,1174.66,1318.51,1480]; for(var i=0;i<5;i++) note(B[(s*2+i*3)%5],t+0.5+i*1.3+((s+i)%3)*0.2,2.4,'sine',0.03); }}
   ];
-  function trk(){ for(var i=0;i<TR.length;i++) if(TR[i].id===trackId) return TR[i]; return TR[0]; }
+  function effId(){ return vis('apxTour') ? 'cinema' : trackId; }
+  var playId=null;
+  function trk(){ var id=playId||effId(); for(var i=0;i<TR.length;i++) if(TR[i].id===id) return TR[i]; return TR[0]; }
   function bar(){ if(!playing) return; trk().bar(ctx.currentTime+0.05,step); step++; }
-  function start(){ if(playing||!unlocked) return; if(!mkCtx()) return; if(!bus) bus=newBus(); playing=true; master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(vol,ctx.currentTime+1.5); bar(); timer=setInterval(bar,trk().period); }
+  function start(){ if(playing||!unlocked) return; if(!mkCtx()) return; if(!bus) bus=newBus(); playId=effId(); playing=true; master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(vol,ctx.currentTime+1.5); bar(); timer=setInterval(bar,trk().period); }
   function stop(){ if(!playing) return; playing=false; clearInterval(timer); if(ctx){ setTimeout(function(){ if(!playing) killBus(true); },1000); master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(0,ctx.currentTime+0.8); setTimeout(function(){ if(!playing&&ctx&&ctx.state==='running') safe(function(){ ctx.suspend(); }); },1200); } }
   function vis(id){ var e=$(id); if(!e) return false; var s=getComputedStyle(e); return s.display!=='none' && s.visibility!=='hidden' && e.getClientRects().length>0; }
   function releaseCheck(){ if(greetHold && (vis('s3b') || (spoke && !vis('setup3') && !vis('setup')))) greetHold=false; }
   function quizOpen(){ var a=$('fbQ'), b=$('apxLn'); return !!((a&&a.classList.contains('open'))||(b&&b.classList.contains('open'))); }
-  function want(){ releaseCheck(); if(quizOpen()||greetHold||vis('apxTour')) return false; return manual!==null ? manual : true; }
+  function want(){ releaseCheck(); if(quizOpen()||greetHold) return false; return manual!==null ? manual : true; }
   // no music in the intro video; music pauses while the app says your name
   safe(function(){
     var orig=SpeechSynthesis.prototype.speak;
     SpeechSynthesis.prototype.speak=function(u){
-      try{ if(u && /^(Welcome, |Hi, |Hi [A-Z]|Hey [A-Z])/.test(u.text||'') && !/^Welcome to Apex World/.test(u.text)){
+      try{ if(u && /^(Welcome, |Hi, |Hi [A-Z]|Hey [A-Z])/.test(u.text||'') && !/Welcome to Apex World/.test(u.text) && !vis('apxTour')){
         greetHold=true; spoke=false; stop(); var pe=u.onend; u.onend=function(){ spoke=true; if(pe) pe.apply(this,arguments); }; setTimeout(function(){ greetHold=false; },40000); } }catch(e){}
       return orig.call(this,u);
     };
   });
   function unlock(){ unlocked=true; if(want()) start(); }
   document.addEventListener('pointerdown',unlock,true); document.addEventListener('keydown',unlock,true);
-  setInterval(function(){ if(want()){ if(unlocked) start(); if(ctx&&ctx.state==='suspended'&&unlocked) safe(function(){ ctx.resume(); }); } else stop(); },500);
-  window.apxMusic={tracks:TR,isOn:function(){ return want(); },track:function(){ return trackId; },
+  setInterval(function(){ if(vis('apxTour')) unlocked=true; if(playing && playId!==effId()){ playId=effId(); step=0; if(ctx) killBus(true); clearInterval(timer); bar(); timer=setInterval(bar,trk().period); } if(want()){ if(unlocked) start(); if(ctx&&ctx.state==='suspended'&&unlocked) safe(function(){ ctx.resume(); }); } else stop(); },500);
+  window.apxMusic={tracks:TR.filter(function(t){ return !t.hide; }),isOn:function(){ return want(); },track:function(){ return trackId; },
     toggle:function(){ unlocked=true; manual=!want(); safe(function(){ localStorage.setItem('apex_music_pref',manual?'on':'off'); }); if(manual) start(); else stop(); },
-    setTrack:function(id){ unlocked=true; trackId=id; safe(function(){ localStorage.setItem('apex_track_v2','1'); }); step=0; if(ctx&&playing) killBus(true); safe(function(){ localStorage.setItem('apex_track',id); }); manual=true; safe(function(){ localStorage.setItem('apex_music_pref','on'); }); if(playing){ clearInterval(timer); bar(); timer=setInterval(bar,trk().period); } else start(); },
+    setTrack:function(id){ unlocked=true; trackId=id; playId=effId(); safe(function(){ localStorage.setItem('apex_track_v3','1'); }); step=0; if(ctx&&playing) killBus(true); safe(function(){ localStorage.setItem('apex_track',id); }); manual=true; safe(function(){ localStorage.setItem('apex_music_pref','on'); }); if(playing){ clearInterval(timer); bar(); timer=setInterval(bar,trk().period); } else start(); },
     vol:function(v){ if(v===undefined) return vol; vol=Math.max(0.15,Math.min(1,v)); safe(function(){ localStorage.setItem('apex_vol',vol); }); if(ctx&&playing){ master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(vol,ctx.currentTime+0.2); } }};
 })();
 
@@ -4937,7 +4956,7 @@ header .badge, header #badge, header > div:last-of-type { flex:none; }
     var prev=SpeechSynthesis.prototype.speak, talked=false;
     function vis(id){ var e=$(id); if(!e) return false; var c=getComputedStyle(e); return c.display!=='none' && c.visibility!=='hidden' && e.getClientRects().length>0; }
     var TALK='This is Apex World. Check in every day to keep your streak alive. Tick your tasks in Daily, learn languages, follow football, and ask the helper anything. Earn XP to unlock gold looks in the shop. Let us go.';
-    function appTalk(){ if(talked) return; talked=true; safe(function(){ window.speak(TALK); }); }
+    function appTalk(){ if(talked) return; talked=true; safe(function(){ var seen=false; try{ seen=localStorage.getItem('apex_walk_done')==='1'; }catch(e){} if(window.apxWalk && !seen) window.apxWalk.start(); else window.speak(TALK); }); }
     SpeechSynthesis.prototype.speak=function(u){
       try{
         var t=(u&&u.text)||'', m=/^Welcome, ([^.]+)\. Let us build something great\.?/.exec(t);
@@ -5055,6 +5074,37 @@ header .badge, header #badge, header > div:last-of-type { flex:none; }
     if(!SR){ hf.textContent='Mic: n/a'; hf.disabled=true; } else hf.onclick=function(){ want=!want; safe(function(){ localStorage.setItem('apex_hf',want?'on':'off'); }); if(!want) stopRec(); paintName(); if(want) reply('Hands-free is on. Say Hey '+ai+' and ask me anything.'); };
     var x=$('apxAskX'); hd.insertBefore(hf,x); paintName(); }
   window.apxHF={handle:handle,name:function(){ return ai; }};
+})();
+
+
+(function(){
+  function safe(f){ try{ return f(); }catch(e){ return null; } }
+  function $(i){ return document.getElementById(i); }
+  var STEPS=[
+   ['home','Home','Check in every day to keep your streak alive.'],
+   ['daily','Daily','Tick your tasks, take the daily challenge and climb the world league.'],
+   ['languages','Learn','Learn more than a hundred languages, like a game.'],
+   ['football','Sports','Follow football scores, tables and news.'],
+   ['ask','Ask AI','Ask the helper anything about the app. You can even talk to it hands free.'],
+   ['shop','Shop','Spend your XP on gold looks for your avatar.'],
+   ['profile','Profile','Your pet, your goals and your progress live here.'],
+   ['home','You are ready','That is it. Let us go.']];
+  var box=null, idx=0, timer=null, active=false, token=0;
+  function build(){ if(box) return; box=document.createElement('div'); box.id='apxWalk'; box.innerHTML='<div class="wc"><div class="wt"><b>App tour</b><button type="button" id="apxWalkSkip">Skip</button></div><h3 id="apxWalkH"></h3><p id="apxWalkP"></p><div class="dots" id="apxWalkD"></div></div>'; document.body.appendChild(box); $('apxWalkSkip').onclick=function(){ end(); }; }
+  function hi(k){ var n=$('navBar'); if(!n) return; [].forEach.call(n.querySelectorAll('button'),function(b){ b.classList.toggle('apxHi',b.id==='nav_'+k); }); }
+  function end(){ if(!active) return; active=false; token++; clearTimeout(timer); safe(function(){ speechSynthesis.cancel(); }); hi('none'); if(box) box.classList.remove('show'); safe(function(){ localStorage.setItem('apex_walk_done','1'); }); safe(function(){ show('home'); }); }
+  function step(){
+    if(!active) return; if(idx>=STEPS.length){ end(); return; }
+    var st=STEPS[idx], my=++token; safe(function(){ show(st[0]); }); hi(idx===STEPS.length-1?'none':st[0]);
+    $('apxWalkH').textContent=st[1]; $('apxWalkP').textContent=st[2];
+    var d=''; for(var i=0;i<STEPS.length;i++) d+='<i'+(i<=idx?' class="on"':'')+'></i>'; $('apxWalkD').innerHTML=d;
+    var done=false; function next(){ if(done||my!==token||!active) return; done=true; clearTimeout(timer); idx++; timer=setTimeout(step,500); }
+    timer=setTimeout(next,9000);
+    safe(function(){ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(st[1]+'. '+st[2]); u.lang='en-US'; u.onend=function(){ setTimeout(next,700); }; u.onerror=function(){ setTimeout(next,2500); }; speechSynthesis.speak(u); });
+  }
+  function start(){ build(); if(active) return; active=true; idx=0; box.classList.add('show'); setTimeout(step,300); }
+  window.apxWalk={start:start,end:end};
+  var b=document.createElement('button'); b.id='apxWalkDock'; b.type='button'; b.textContent='App tour'; b.onclick=function(){ document.body.classList.remove('apxDockOpen'); start(); }; document.body.appendChild(b);
 })();
 
 /* ===== recolour: turn every navy blue in the app into charcoal, keep the gold ===== */
