@@ -4421,7 +4421,7 @@ body.apxSetup #apxDock { display:none !important; }
 #apxMusicBtn3 svg { width:20px; height:20px; fill:none; stroke:#0f1520; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
 #apxMusicBtn3 .sl { display:none; } #apxMusicBtn3.off .sl { display:block; } #apxMusicBtn3.off { filter:saturate(.35) brightness(.8); }
 body.apxSetup #apxMusicBtn3 { display:none !important; }
-header { gap:6px !important; } header .brand h1 { letter-spacing:2px !important; font-size:17px !important; } header select { max-width:92px !important; padding-left:8px !important; padding-right:4px !important; } #apxMusicBtn3 { margin:0 !important; }
+header { gap:6px !important; } header .brand h1 { letter-spacing:2px !important; font-size:17px !important; } header select { max-width:92px !important; padding-left:8px !important; padding-right:4px !important; } #apxMusicBtn3 { margin:0 0 0 auto !important; } header .topRight { margin-left:auto !important; }
 #apxMusDock { position:fixed; right:18px; bottom:176px; z-index:100000; background:linear-gradient(#f6dd8a,#d4a64a); color:#0f1520; border:0; border-radius:22px; padding:11px 18px; font:800 15px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif; box-shadow:0 4px 14px rgba(0,0,0,.5); }
 #apxMus { position:fixed; inset:0; z-index:100001; background:#0a1220; color:#e6ebf5; display:none; flex-direction:column; font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif; }
 #apxMus.open { display:flex; }
@@ -4533,7 +4533,7 @@ header .badge, header #badge, header > div:last-of-type { flex:none; }
     var rs=AC0.prototype.resume; AC0.prototype.resume=function(){ if(!okc(this)) return Promise.resolve(); return rs.apply(this,arguments); };
   });
   var ctx=null, master=null, bus=null, noiseBuf=null, playing=false, timer=null, step=0, unlocked=false, greetHold=false, spoke=false, manual=null, vol=0.9, trackId='calm';
-  safe(function(){ var t=localStorage.getItem('apex_track'); if(t) trackId=t; var v=parseFloat(localStorage.getItem('apex_vol')); if(v>0&&v<=1) vol=v; if(localStorage.getItem('apex_music_pref')==='off') manual=false; });
+  trackId='piano'; safe(function(){ var t=localStorage.getItem('apex_track'); if(t&&localStorage.getItem('apex_track_v2')==='1') trackId=t; var v=parseFloat(localStorage.getItem('apex_vol')); if(v>0&&v<=1) vol=v; if(localStorage.getItem('apex_music_pref')==='off') manual=false; });
   function mkCtx(){ if(!ctx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false; ctx=new AC(); ctx.__apx=1; master=ctx.createGain(); master.gain.value=0; var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1700; master.connect(lp); lp.connect(ctx.destination); } if(ctx.state==='suspended') ctx.resume(); return true; }
   function newBus(){ var g=ctx.createGain(); g.gain.value=1; g.connect(master); return g; }
   function killBus(fast){ var o=bus; bus=null; if(o&&ctx){ try{ o.gain.cancelScheduledValues(ctx.currentTime); o.gain.setValueAtTime(o.gain.value,ctx.currentTime); o.gain.linearRampToValueAtTime(0,ctx.currentTime+(fast?0.2:0.9)); }catch(e){} setTimeout(function(){ try{ o.disconnect(); }catch(e){} },fast?500:1500); } if(ctx) bus=newBus(); }
@@ -4577,7 +4577,7 @@ header .badge, header #badge, header > div:last-of-type { flex:none; }
   setInterval(function(){ if(want()){ if(unlocked) start(); if(ctx&&ctx.state==='suspended'&&unlocked) safe(function(){ ctx.resume(); }); } else stop(); },500);
   window.apxMusic={tracks:TR,isOn:function(){ return want(); },track:function(){ return trackId; },
     toggle:function(){ unlocked=true; manual=!want(); safe(function(){ localStorage.setItem('apex_music_pref',manual?'on':'off'); }); if(manual) start(); else stop(); },
-    setTrack:function(id){ unlocked=true; trackId=id; step=0; if(ctx&&playing) killBus(true); safe(function(){ localStorage.setItem('apex_track',id); }); manual=true; safe(function(){ localStorage.setItem('apex_music_pref','on'); }); if(playing){ clearInterval(timer); bar(); timer=setInterval(bar,trk().period); } else start(); },
+    setTrack:function(id){ unlocked=true; trackId=id; safe(function(){ localStorage.setItem('apex_track_v2','1'); }); step=0; if(ctx&&playing) killBus(true); safe(function(){ localStorage.setItem('apex_track',id); }); manual=true; safe(function(){ localStorage.setItem('apex_music_pref','on'); }); if(playing){ clearInterval(timer); bar(); timer=setInterval(bar,trk().period); } else start(); },
     vol:function(v){ if(v===undefined) return vol; vol=Math.max(0.15,Math.min(1,v)); safe(function(){ localStorage.setItem('apex_vol',vol); }); if(ctx&&playing){ master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(vol,ctx.currentTime+0.2); } }};
 })();
 
@@ -5022,13 +5022,20 @@ header .badge, header #badge, header > div:last-of-type { flex:none; }
     setTimeout(function(){ var kids=l?l.children:[]; var last=kids[kids.length-1]; var spokenByPanel=true; safe(function(){ spokenByPanel=localStorage.getItem('apex_ask_voice')!=='off'; }); if(last&&last.classList.contains('bot')&&kids.length>n&&!spokenByPanel) talk(last.textContent); },700);
   }
   function handle(text){
+    var L=cl(); if(L!=='en'){ var q0=(text||'').trim(); if(!q0) return; msg('me',q0); if(PQ[L].test(q0.toLowerCase())){ var r0=AB[L]; msg('bot',r0); sayL(r0,LC[L]); } else { var r1={ar:'أستطيع الإجابة عن أسئلة حول التطبيق. جرّب أن تسأل: ما هو هدف هذا التطبيق؟',fr:'Je peux répondre aux questions sur l\'app. Essaie : à quoi sert cette app ?',es:'Puedo responder preguntas sobre la app. Prueba: ¿para qué sirve esta app?'}[L]; msg('bot',r1); sayL(r1,LC[L]); } return; }
     var t=(text||'').toLowerCase().replace(/[,.?!]/g,' ').trim(); if(!t) return; var w=t.split(/\s+/), k=-1;
     for(var i=0;i<w.length;i++){ var ci=['hey','hi','hello','ok','okay'].indexOf(w[i])>-1; if(ci&&isName(w[i+1])){ k=i+2; break; } if(i===0&&isName(w[0])){ k=1; break; } }
     if(k>-1){ var q=w.slice(k).join(' '); if(!q){ awaiting=Date.now()+10000; reply('Yes? I am listening.'); } else ask(q); }
     else if(awaiting>Date.now()){ awaiting=0; ask(t); }
   }
+  var LC={en:'en-US',ar:'ar-SA',fr:'fr-FR',es:'es-ES'};
+  function cl(){ var l='en'; safe(function(){ l=(document.documentElement.lang||'en').slice(0,2).toLowerCase(); }); return LC[l]?l:'en'; }
+  function lc(){ return LC[cl()]; }
+  var AB={ar:'تطبيق أبكس وورلد يساعدك على بناء عادات يومية وسلسلة أيام، وتعلم اللغات كأنها لعبة، ومتابعة كرة القدم، وتنظيم دراستك، وكسب نقاط للحصول على إطلالات ذهبية. صُمم ليساعدك على النمو كل يوم.',fr:'Apex World t\'aide à construire des habitudes quotidiennes et une série, à apprendre les langues comme un jeu, à suivre le football, à planifier tes études et à gagner de l\'XP pour des looks dorés. Il est fait pour te faire progresser chaque jour.',es:'Apex World te ayuda a crear hábitos diarios y una racha, aprender idiomas como un juego, seguir el fútbol, planificar tus estudios y ganar XP para looks dorados. Está hecho para ayudarte a crecer cada día.'};
+  var PQ={ar:/هدف|الغرض|فائدة|ما هذا|ما هو هذا|عن التطبيق|ماذا يفعل|لماذا|ما هو التطبيق/,fr:/but|sert|objectif|c'est quoi|qu'est-ce que|propos de l'app/,es:/para qu[eé]|prop[oó]sito|qu[eé] es|sirve|objetivo/};
+  function sayL(t,l){ safe(function(){ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(t); u.lang=l; speechSynthesis.speak(u); }); }
   function startRec(){
-    if(!SR||!want||rec) return; rec=new SR(); rec.lang='en-US'; rec.continuous=true; rec.interimResults=false;
+    if(!SR||!want||rec) return; rec=new SR(); rec.lang=lc(); rec.continuous=true; rec.interimResults=false;
     rec.onresult=function(e){ for(var i=e.resultIndex;i<e.results.length;i++){ if(e.results[i].isFinal) handle(e.results[i][0].transcript); } };
     rec.onend=function(){ rec=null; };
     rec.onerror=function(ev){ rec=null; if(ev&&(ev.error==='not-allowed'||ev.error==='service-not-allowed')){ want=false; safe(function(){ localStorage.setItem('apex_hf','off'); }); paintName(); } };
