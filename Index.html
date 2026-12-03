@@ -3913,3 +3913,327 @@ setInterval(flameUpdate, 1500);
   .apxEntry .row b { font-size:30px !important; line-height:1; margin-bottom:6px !important; }
   .apxEntry .row b span.apxSvg { color:#e0b552 !important; }
 </style>
+<!-- APEX MUSIC 2: paste at the very bottom of index.html, last. It replaces the old welcome music behaviour. -->
+<style> #apxMusicBtn { display:none !important; } </style>
+<script>
+(function(){
+  function safe(f){ try{ return f(); }catch(e){ return null; } }
+  function $(i){ return document.getElementById(i); }
+  // switch the older music patch off (it reads this key)
+  safe(function(){ var g=Storage.prototype.getItem; Storage.prototype.getItem=function(k){ if(k==='apex_bgm') return 'off'; return g.call(this,k); }; });
+  safe(function(){ var b=$('apxMusicBtn'); if(b) b.style.display='none'; });
+
+  var ctx=null, master=null, playing=false, timer=null, step=0, unlocked=false, greeted=false, manual=null;
+  var CH=[[110,164.81,220,261.63],[87.31,130.81,174.61,220],[130.81,196,261.63,329.63],[98,146.83,196,246.94]];
+  var BELL=[523.25,587.33,659.25,783.99,880];
+  function ensure(){ if(!ctx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false; ctx=new AC(); master=ctx.createGain(); master.gain.value=0; var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1400; master.connect(lp); lp.connect(ctx.destination); } if(ctx.state==='suspended') ctx.resume(); return true; }
+  function pad(fr,t,len){ fr.forEach(function(f){ ['sine','triangle'].forEach(function(type,k){ var o=ctx.createOscillator(), g=ctx.createGain(); o.type=type; o.frequency.value=f*(k?1.004:1); g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(k?0.018:0.03,t+2); g.gain.linearRampToValueAtTime(0.0001,t+len+1.5); o.connect(g); g.connect(master); o.start(t); o.stop(t+len+1.6); }); }); }
+  function bell(f,t){ var o=ctx.createOscillator(), g=ctx.createGain(); o.type='sine'; o.frequency.value=f; g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(0.035,t+0.03); g.gain.exponentialRampToValueAtTime(0.0001,t+1.8); o.connect(g); g.connect(master); o.start(t); o.stop(t+1.9); }
+  function bar(){ if(!playing) return; var t=ctx.currentTime+0.05; pad(CH[step%4],t,6); for(var i=0;i<4;i++) bell(BELL[(step*2+i*3)%5],t+0.6+i*1.4); step++; }
+  function start(){ if(playing||!unlocked) return; if(!ensure()) return; playing=true; master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(0.9,ctx.currentTime+1.5); bar(); timer=setInterval(bar,6000); }
+  function stop(){ if(!playing) return; playing=false; clearInterval(timer); if(ctx){ master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(0,ctx.currentTime+0.8); } }
+  function vis(id){ var e=$(id); if(!e) return false; var s=getComputedStyle(e); return s.display!=='none' && s.visibility!=='hidden' && e.getClientRects().length>0; }
+  function auto(){ return !greeted && (vis('setup3') || vis('setup') || vis('apxWel') || vis('apxTour')); }
+  function want(){ return manual!==null ? manual : auto(); }
+
+  // music stops the moment the app greets you by name
+  safe(function(){
+    var orig=SpeechSynthesis.prototype.speak;
+    SpeechSynthesis.prototype.speak=function(u){
+      try{ if(u && /^(Welcome, |Hi, |Hi [A-Z])/.test(u.text||'') && !/^Welcome to Apex World/.test(u.text)){ greeted=true; manual=null; stop(); } }catch(e){}
+      return orig.call(this,u);
+    };
+  });
+
+  var btn=document.createElement('button'); btn.id='apxMusicBtn2'; btn.className='notranslate'; btn.setAttribute('translate','no');
+  btn.style.cssText='position:fixed;left:12px;bottom:194px;z-index:99998;background:#14181f;color:#fff;border:1px solid #d4a64a;border-radius:22px;padding:10px 16px;font:700 15px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.5)';
+  document.body.appendChild(btn);
+  function label(){ btn.textContent='Music: '+(want()?'On':'Off'); }
+  btn.addEventListener('click',function(e){ e.stopPropagation(); unlocked=true; manual=!want(); if(manual) start(); else stop(); label(); });
+  function unlock(e){ if(e&&e.target&&e.target.id==='apxMusicBtn2') return; unlocked=true; if(want()) start(); }
+  document.addEventListener('pointerdown',unlock,true); document.addEventListener('keydown',unlock,true);
+  setInterval(function(){ if(want()){ if(unlocked) start(); if(ctx&&ctx.state==='suspended'&&unlocked) safe(function(){ ctx.resume(); }); } else stop(); label(); },500);
+  label();
+})();
+</script>
+<!-- APEX FOOTBALL + HELPER + LOOKS + GOLD THEME + HABITS FIX: paste at the very bottom of index.html, last -->
+<style>
+  /* ---- theme: match the gold shield logo ---- */
+  body button.main, #apxWel button, #apxTour .foot button, #apxLn .go, .apxLearnCard button.main { background:linear-gradient(135deg,#f6dd8a,#d4a64a 55%,#9a6f1c) !important; color:#0f1520 !important; border-bottom:5px solid #6b4d12 !important; box-shadow:0 6px 20px rgba(212,166,74,.28) !important; }
+  #apxLn .go[disabled] { background:#2a3550 !important; color:#7f8aa0 !important; border-bottom-color:#1b2438 !important; box-shadow:none !important; }
+  nav button.on { color:#d4a64a !important; border-bottom-color:#d4a64a !important; }
+  #apxLangBtn { border-color:#d4a64a !important; }
+  #apxWel .hi { color:#d4a64a !important; }
+  .brand { color:#f4ead0 !important; }
+
+  /* ---- football ---- */
+  #football h2 { margin-bottom:6px; }
+  .fbTabs { display:flex; gap:8px; margin:6px 0 14px; flex-wrap:wrap; }
+  .fbTabs button { border:2px solid #2f3d56; background:#15213a; color:#e6ebf5; border-radius:12px; padding:11px 14px; font-size:14px; font-weight:800; border-bottom:4px solid #0a0f18; }
+  .fbTabs button.on { background:#d4a64a; color:#0f1520; border-color:#d4a64a; border-bottom-color:#8f6b1f; }
+  .fbClub { background:#15213a; border:1px solid #2f4670; border-radius:14px; padding:14px 16px; margin-bottom:10px; }
+  .fbClub h4 { margin:0 0 2px; font-size:18px; color:#fff; }
+  .fbClub .nk { color:#d4a64a; font-weight:800; font-size:13px; margin-bottom:8px; }
+  .fbClub .rw { color:#b8c2d6; font-size:14px; line-height:1.6; }
+  .fbClub .rw b { color:#e6ebf5; }
+  .fbClub .ac { display:flex; gap:8px; margin-top:10px; }
+  .fbClub .ac button { flex:1; border:1px solid #38548a; background:#1b2d4d; color:#cfd9ee; border-radius:10px; padding:10px 6px; font-size:13px; font-weight:800; }
+  .fbInfo { background:linear-gradient(135deg,#1d3a6b,#2a2f37); border:1px solid #38548a; border-radius:14px; padding:16px; margin-bottom:12px; color:#dbe4f5; line-height:1.6; font-size:15px; }
+  .fbInfo b { color:#f0c15a; }
+  .fbQuizBtn { width:100%; margin-bottom:12px; }
+  #fbQ { position:fixed; inset:0; z-index:100016; display:none; flex-direction:column; background:linear-gradient(165deg,#0d1b33,#14193a 50%,#231433); color:#e6ebf5; font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif; }
+  #fbQ.open { display:flex; }
+  #fbQ .bar { display:flex; align-items:center; gap:12px; padding:14px 16px 6px; max-width:560px; width:100%; margin:0 auto; }
+  #fbQ .x { background:none; border:0; color:#9fb0cc; font-size:28px; font-weight:800; }
+  #fbQ .pg { flex:1; height:14px; border-radius:8px; background:#ffffff1f; overflow:hidden; } #fbQ .pg b { display:block; height:100%; width:0; background:linear-gradient(90deg,#d4a64a,#f6dd8a); transition:width .3s; }
+  #fbQ .mn { flex:1; overflow:auto; padding:18px; max-width:560px; width:100%; margin:0 auto; }
+  #fbQ h2 { font-size:24px; color:#fff; margin:6px 0 16px; text-transform:none; letter-spacing:0; }
+  #fbQ .o { display:block; width:100%; text-align:left; background:#16243f; color:#e6ebf5; border:2px solid #2f4670; border-bottom:5px solid #0b1528; border-radius:14px; padding:15px 16px; margin-bottom:11px; font-size:18px; font-weight:800; }
+  #fbQ .o.good { border-color:#3fb36b; background:#17402d; } #fbQ .o.bad { border-color:#d1454f; background:#4a1c25; }
+  #fbQ .ft { padding:12px 18px 24px; max-width:560px; width:100%; margin:0 auto; } #fbQ .ft button { width:100%; border:0; border-radius:14px; padding:16px; font-size:17px; font-weight:900; text-transform:uppercase; letter-spacing:.06em; background:linear-gradient(135deg,#f6dd8a,#d4a64a 55%,#9a6f1c); color:#0f1520; border-bottom:5px solid #6b4d12; }
+
+  /* ---- helper ---- */
+  #apxAskBtn { position:fixed; right:18px; bottom:176px; z-index:99997; background:linear-gradient(135deg,#f6dd8a,#d4a64a 55%,#9a6f1c); color:#0f1520; border:0; border-bottom:4px solid #6b4d12; border-radius:22px; padding:11px 18px; font:900 15px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif; box-shadow:0 6px 18px rgba(0,0,0,.45); }
+  #guideBubble { bottom:240px !important; }
+  #apxAsk { position:fixed; inset:0; z-index:100040; display:none; align-items:flex-end; justify-content:center; background:rgba(5,8,14,.72); font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif; }
+  #apxAsk.open { display:flex; }
+  #apxAsk .sh { width:100%; max-width:520px; height:82vh; display:flex; flex-direction:column; background:#121a2b; border:1px solid #2f4670; border-radius:20px 20px 0 0; color:#e6ebf5; }
+  #apxAsk .hd { display:flex; justify-content:space-between; align-items:center; padding:16px 18px 6px; } #apxAsk .hd b { font-size:20px; color:#fff; } #apxAsk .hd button { background:none; border:0; color:#9fb0cc; font-size:28px; font-weight:800; }
+  #apxAsk .lg { flex:1; overflow:auto; padding:8px 18px; }
+  #apxAsk .m { max-width:86%; padding:11px 14px; border-radius:16px; margin-bottom:10px; font-size:15px; line-height:1.5; }
+  #apxAsk .m.me { margin-left:auto; background:#d4a64a; color:#0f1520; font-weight:700; border-bottom-right-radius:4px; }
+  #apxAsk .m.bot { background:#1b2d4d; border:1px solid #38548a; border-bottom-left-radius:4px; }
+  #apxAsk .sg { display:flex; gap:8px; flex-wrap:wrap; padding:4px 18px 8px; } #apxAsk .sg button { border:1px solid #38548a; background:#15213a; color:#cfd9ee; border-radius:16px; padding:8px 12px; font-size:13px; font-weight:700; }
+  #apxAsk .in { display:flex; gap:8px; padding:8px 18px 22px; } #apxAsk .in input { flex:1; background:#0f1520; border:1px solid #38548a; border-radius:12px; padding:13px; color:#fff; font-size:16px; } #apxAsk .in button { border:0; border-radius:12px; padding:0 18px; font-weight:900; background:#d4a64a; color:#0f1520; }
+  /* looks row */
+  .apxLooks { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 14px; } .apxLooks button { border:2px solid #38548a; background:#1b2d4d; color:#e6ebf5; border-radius:12px; padding:10px 14px; font-size:14px; font-weight:800; } .apxLooks small { display:block; color:#d4a64a; font-size:11px; }
+
+  /* ---- new bottom bar ---- */
+  nav#navBar { display:flex !important; justify-content:space-around !important; align-items:flex-end !important; overflow:visible !important; padding:6px 6px calc(8px + env(safe-area-inset-bottom)) !important; background:linear-gradient(180deg,#101a2e,#0a0f18) !important; border-top:1px solid #d4a64a55 !important; box-shadow:0 -8px 24px rgba(0,0,0,.45); z-index:50; }
+  nav#navBar button { flex:1 1 0 !important; display:flex !important; flex-direction:column; align-items:center; gap:4px; background:none !important; border:0 !important; border-radius:0 !important; padding:8px 2px 4px !important; color:#7c8aa1 !important; font-size:11px !important; font-weight:800 !important; letter-spacing:.02em; }
+  nav#navBar button svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  nav#navBar button.on { color:#d4a64a !important; }
+  nav#navBar button.on svg { filter:drop-shadow(0 0 6px #d4a64a88); }
+  nav#navBar button#nav_football { flex:0 0 76px !important; margin-top:-26px; color:#0f1520 !important; }
+  nav#navBar button#nav_football .orb { width:58px; height:58px; border-radius:50%; background:linear-gradient(135deg,#f6dd8a,#d4a64a 55%,#9a6f1c); display:flex; align-items:center; justify-content:center; border:4px solid #0a0f18; box-shadow:0 6px 18px rgba(212,166,74,.45); }
+  nav#navBar button#nav_football .orb svg { stroke:#0f1520; width:28px; height:28px; }
+  nav#navBar button#nav_football span.lb { color:#d4a64a; }
+  body { padding-bottom:90px; }
+  .lgCard { display:flex; align-items:center; gap:14px; width:100%; text-align:left; background:linear-gradient(135deg,#1d3a6b,#2a2f37); border:1px solid #38548a; border-radius:16px; padding:18px; margin-bottom:12px; color:#fff; }
+  .lgCard svg { width:34px; height:34px; fill:none; stroke:#d4a64a; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+  .lgCard b { display:block; font-size:19px; } .lgCard small { color:#b8c2d6; font-size:13px; font-weight:600; }
+  .fbBack { background:none; border:0; color:#d4a64a; font-weight:900; font-size:15px; margin:0 0 10px; padding:6px 0; }
+  .fbVs { background:#15213a; border:1px solid #2f4670; border-radius:14px; padding:12px 16px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .fbVs b { color:#fff; font-size:15px; } .fbVs i { color:#d4a64a; font-style:normal; font-weight:900; font-size:12px; } .fbVs small { display:block; color:#9fb0cc; font-size:12px; font-weight:700; }
+  .fbRival { color:#f0c15a; font-weight:800; }
+
+  /* ---- tidy the floating buttons into one Tools button ---- */
+  #apxToolsBtn { position:fixed; left:12px; bottom:100px; z-index:99999; background:#14181f; color:#fff; border:1px solid #d4a64a; border-radius:22px; padding:10px 16px; font:800 14px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif; box-shadow:0 4px 14px rgba(0,0,0,.5); }
+  #apxMusicBtn2, #apxVoiceBtn, #apxLangBtn { display:none !important; }
+  body.apxTools #apxMusicBtn2, body.apxTools #apxVoiceBtn, body.apxTools #apxLangBtn { display:block !important; left:12px !important; }
+  body.apxTools #apxLangBtn { bottom:150px !important; } body.apxTools #apxVoiceBtn { bottom:200px !important; } body.apxTools #apxMusicBtn2 { bottom:250px !important; }
+</style>
+<div id="apxAsk"><div class="sh"><div class="hd"><b>Ask Apex</b><button id="apxAskX">&times;</button></div><div class="lg" id="apxAskLog"></div><div class="sg" id="apxAskSg"></div><div class="in"><input id="apxAskIn" placeholder="Ask about the app..." autocomplete="off"><button id="apxAskGo">Ask</button></div></div></div>
+<button id="apxToolsBtn" class="notranslate" translate="no">Tools</button>
+<button id="apxAskBtn" class="notranslate" translate="no">Ask Apex</button>
+<div id="football" class="screen"><h2>Sports</h2><p class="sub">Pick a league to see its teams and who they play against. Facts here are classics, so use the buttons for today's fixtures and news.</p><button class="main fbQuizBtn" id="fbQuizGo">Football quiz (+XP)</button><div id="fbBody"></div></div>
+<div id="fbQ"><div class="bar"><button class="x" id="fbQx">&times;</button><div class="pg"><b id="fbQp"></b></div></div><div class="mn" id="fbQm"></div><div class="ft" id="fbQf"></div></div>
+<script>
+(function(){
+  function safe(f){ try{ return f(); }catch(e){ return null; } }
+  function $(i){ return document.getElementById(i); }
+
+  // ================= habits safety net =================
+  setInterval(function(){ safe(function(){ var h=$('habits'), l=$('habitList'); if(h && l && h.classList.contains('active') && !l.children.length) renderHabits(); }); },700);
+
+  // ================= football data =================
+  var C=[
+   {lg:'Premier League',n:'Manchester United',city:'Manchester',st:'Old Trafford',nick:'The Red Devils',f:1878},
+   {lg:'Premier League',n:'Liverpool',city:'Liverpool',st:'Anfield',nick:'The Reds',f:1892},
+   {lg:'Premier League',n:'Arsenal',city:'London',st:'Emirates Stadium',nick:'The Gunners',f:1886},
+   {lg:'Premier League',n:'Chelsea',city:'London',st:'Stamford Bridge',nick:'The Blues',f:1905},
+   {lg:'Premier League',n:'Manchester City',city:'Manchester',st:'Etihad Stadium',nick:'The Citizens',f:1880},
+   {lg:'Premier League',n:'Tottenham Hotspur',city:'London',st:'Tottenham Hotspur Stadium',nick:'Spurs',f:1882},
+   {lg:'Premier League',n:'Newcastle United',city:'Newcastle',st:"St James' Park",nick:'The Magpies',f:1892},
+   {lg:'Premier League',n:'Aston Villa',city:'Birmingham',st:'Villa Park',nick:'The Villans',f:1874},
+   {lg:'Premier League',n:'West Ham United',city:'London',st:'London Stadium',nick:'The Hammers',f:1895},
+   {lg:'La Liga',n:'Real Madrid',city:'Madrid',st:'Santiago Bernabéu',nick:'Los Blancos',f:1902},
+   {lg:'La Liga',n:'FC Barcelona',city:'Barcelona',st:'Camp Nou',nick:'Blaugrana',f:1899},
+   {lg:'La Liga',n:'Atlético Madrid',city:'Madrid',st:'Metropolitano',nick:'Los Colchoneros',f:1903},
+   {lg:'La Liga',n:'Sevilla',city:'Seville',st:'Ramón Sánchez-Pizjuán',nick:'Los Nervionenses',f:1890},
+   {lg:'La Liga',n:'Valencia',city:'Valencia',st:'Mestalla',nick:'Los Che',f:1919},
+   {lg:'La Liga',n:'Real Sociedad',city:'San Sebastián',st:'Anoeta',nick:'La Real',f:1909},
+   {lg:'La Liga',n:'Athletic Club',city:'Bilbao',st:'San Mamés',nick:'Los Leones',f:1898},
+   {lg:'La Liga',n:'Villarreal',city:'Villarreal',st:'Estadio de la Cerámica',nick:'The Yellow Submarine',f:1923},
+   {lg:'La Liga',n:'Real Betis',city:'Seville',st:'Benito Villamarín',nick:'Los Verdiblancos',f:1907},
+   {lg:'Champions League',n:'Bayern Munich',city:'Munich',st:'Allianz Arena',nick:'Die Roten',f:1900},
+   {lg:'Champions League',n:'Inter Milan',city:'Milan',st:'San Siro',nick:'Nerazzurri',f:1908},
+   {lg:'Champions League',n:'AC Milan',city:'Milan',st:'San Siro',nick:'Rossoneri',f:1899},
+   {lg:'Champions League',n:'Juventus',city:'Turin',st:'Allianz Stadium',nick:'The Old Lady',f:1897},
+   {lg:'Champions League',n:'Paris Saint-Germain',city:'Paris',st:'Parc des Princes',nick:'Les Parisiens',f:1970},
+   {lg:'Champions League',n:'Borussia Dortmund',city:'Dortmund',st:'Signal Iduna Park',nick:'Die Schwarzgelben',f:1909},
+   {lg:'Champions League',n:'Ajax',city:'Amsterdam',st:'Johan Cruyff Arena',nick:'De Godenzonen',f:1900},
+   {lg:'Champions League',n:'Benfica',city:'Lisbon',st:'Estádio da Luz',nick:'As Águias',f:1904}
+  ];
+  var UCL_INFO='<div class="fbInfo"><b>The UEFA Champions League</b> is Europe\'s biggest club competition. The top clubs from leagues across Europe play for one trophy, nicknamed <b>"Big Ears"</b>.<br><br><b>Format:</b> since the 2024-25 season, 36 clubs play one big league phase with 8 matches each, then the knockout rounds lead to one final.<br><br><b>Record:</b> Real Madrid have won it more than any other club. Below are other big clubs that regularly play in it, and you will also find Real Madrid, Barcelona, Liverpool, Manchester City and more under their leagues.</div>';
+  var LG_INFO={'Premier League':'<div class="fbInfo"><b>Premier League</b> is the top division of English football, with 20 clubs. Every club plays every other club home and away, and the club with the most points wins the title.</div>','La Liga':'<div class="fbInfo"><b>La Liga</b> is the top division of Spanish football, with 20 clubs. Real Madrid and FC Barcelona are its two most famous rivals, and their match is called <b>El Clásico</b>.</div>'};
+  var RV={'Manchester United':['Liverpool','Manchester City'],'Liverpool':['Everton','Manchester United'],'Arsenal':['Tottenham Hotspur','Chelsea'],'Chelsea':['Arsenal','Tottenham Hotspur'],'Manchester City':['Manchester United','Liverpool'],'Tottenham Hotspur':['Arsenal','Chelsea'],'Newcastle United':['Sunderland'],'Aston Villa':['Birmingham City'],'West Ham United':['Millwall','Tottenham Hotspur'],'Real Madrid':['FC Barcelona','Atlético Madrid'],'FC Barcelona':['Real Madrid','Espanyol'],'Atlético Madrid':['Real Madrid'],'Sevilla':['Real Betis'],'Valencia':['Levante','Villarreal'],'Real Sociedad':['Athletic Club'],'Athletic Club':['Real Sociedad'],'Villarreal':['Valencia'],'Real Betis':['Sevilla'],'Bayern Munich':['Borussia Dortmund'],'Inter Milan':['AC Milan','Juventus'],'AC Milan':['Inter Milan'],'Juventus':['Inter Milan'],'Paris Saint-Germain':['Marseille'],'Borussia Dortmund':['Bayern Munich','Schalke 04'],'Ajax':['Feyenoord'],'Benfica':['Sporting CP','Porto']};
+  var DERBY=[
+   ['Premier League','Manchester United','Liverpool','The North West Derby'],['Premier League','Manchester United','Manchester City','The Manchester Derby'],['Premier League','Arsenal','Tottenham Hotspur','The North London Derby'],['Premier League','Liverpool','Everton','The Merseyside Derby'],['Premier League','Chelsea','Tottenham Hotspur','A London rivalry'],
+   ['La Liga','Real Madrid','FC Barcelona','El Clásico'],['La Liga','Real Madrid','Atlético Madrid','The Madrid Derby'],['La Liga','Sevilla','Real Betis','The Seville Derby'],['La Liga','Real Sociedad','Athletic Club','The Basque Derby'],
+   ['Champions League','Bayern Munich','Borussia Dortmund','Der Klassiker'],['Champions League','Inter Milan','AC Milan','The Derby della Madonnina'],['Champions League','Paris Saint-Germain','Marseille','Le Classique'],['Champions League','Juventus','Inter Milan','The Derby d\'Italia'],['Champions League','Ajax','Feyenoord','De Klassieker']];
+  var ICON_BALL='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="12,8 15.5,10.5 14.2,14.5 9.8,14.5 8.5,10.5"/><path d="M12 8V3.2M15.5 10.5l4.6-1.4M14.2 14.5l2.7 3.8M9.8 14.5l-2.7 3.8M8.5 10.5L3.9 9.1"/></svg>';
+  var LGS=[['Premier League','England. 20 clubs, every club plays each other home and away.'],['La Liga','Spain. 20 clubs, home of El Clásico.'],['Champions League','Europe. The top clubs from many countries.']];
+  var view=null;
+  function enc(s){ return encodeURIComponent(s); }
+  function renderFb(){
+    var b='';
+    if(!view){
+      LGS.forEach(function(l){ b+='<button class="lgCard" data-l="'+l[0]+'">'+ICON_BALL+'<div><b>'+l[0]+'</b><small>'+l[1]+'</small></div></button>'; });
+      $('fbBody').innerHTML=b; $('fbQuizGo').style.display=''; return;
+    }
+    $('fbQuizGo').style.display='none';
+    b='<button class="fbBack" data-back="1">&larr; All leagues</button>';
+    b+= view==='Champions League' ? UCL_INFO : LG_INFO[view];
+    b+='<div class="fbInfo" style="padding:12px 16px"><button class="main" data-fx="1" style="margin:0;width:100%;padding:14px">Today\'s fixtures and results</button></div>';
+    b+='<h3 style="margin:16px 0 8px">Big matches</h3>';
+    DERBY.filter(function(d){ return d[0]===view; }).forEach(function(d){ b+='<div class="fbVs"><div><b>'+d[1]+'</b> <i>VS</i> <b>'+d[2]+'</b><small>'+d[3]+'</small></div></div>'; });
+    b+='<h3 style="margin:16px 0 8px">Teams</h3>';
+    C.filter(function(c){ return c.lg===view; }).forEach(function(c){
+      var rv=(RV[c.n]||[]).join(', ');
+      b+='<div class="fbClub"><h4>'+c.n+'</h4><div class="nk">'+c.nick+'</div><div class="rw"><b>City:</b> '+c.city+'<br><b>Stadium:</b> '+c.st+'<br><b>Founded:</b> '+c.f+(rv?'<br><b>Big rivals:</b> <span class="fbRival">'+rv+'</span>':'')+'</div><div class="ac"><button data-n="'+c.n+'" data-a="next">Next match</button><button data-n="'+c.n+'" data-a="news">Latest news</button><button data-n="'+c.n+'" data-a="site">Official site</button></div></div>';
+    });
+    $('fbBody').innerHTML=b; window.scrollTo(0,0);
+  }
+  $('football').addEventListener('click',function(e){
+    var l=e.target.closest&&e.target.closest('[data-l]'); if(l){ view=l.getAttribute('data-l'); renderFb(); return; }
+    if(e.target.closest&&e.target.closest('[data-back]')){ view=null; renderFb(); return; }
+    if(e.target.closest&&e.target.closest('[data-fx]')){ safe(function(){ openUrl('https://www.google.com/search?q='+enc(view+' fixtures results today')); }); return; }
+    var a=e.target.closest&&e.target.closest('[data-a]'); if(a){ var n=a.getAttribute('data-n'), k=a.getAttribute('data-a'); var q=k==='news'?n+' football news':k==='next'?n+' next match':n+' official website'; safe(function(){ openUrl('https://www.google.com/search?q='+enc(q)); }); }
+  });
+  $('fbQuizGo').onclick=function(){ startQ(); };
+
+  // ================= football quiz =================
+  var qs=[], qi=0, score=0, lock=false;
+  function sh(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function beep_(k){ safe(function(){ if(k) { beep(784,0.12,'triangle',0.2); setTimeout(function(){ beep(1047,0.2,'triangle',0.2); },110); } else beep(196,0.3,'sawtooth',0.12); }); }
+  function mk(){
+    var out=[]; sh(C).slice(0,8).forEach(function(c,i){
+      var kind=i%3, q, ans, pool;
+      if(kind===0){ q='Which stadium is home to '+c.n+'?'; ans=c.st; pool=C.map(function(x){return x.st;}); }
+      else if(kind===1){ q='Which city is '+c.n+' from?'; ans=c.city; pool=C.map(function(x){return x.city;}); }
+      else { q='Which club is nicknamed "'+c.nick+'"?'; ans=c.n; pool=C.map(function(x){return x.n;}); }
+      var d=sh(pool.filter(function(x,k){ return x!==ans && pool.indexOf(x)===k; })).slice(0,3);
+      out.push({q:q,a:ans,o:sh(d.concat([ans]))});
+    }); return out;
+  }
+  function startQ(){ qs=mk(); qi=0; score=0; $('fbQ').classList.add('open'); drawQ(); }
+  function drawQ(){
+    $('fbQp').style.width=(qi/qs.length*100)+'%'; lock=false; $('fbQf').innerHTML='';
+    if(qi>=qs.length){ var xp=score*10; safe(function(){ S.xp+=xp; save(); renderLevel(); });
+      $('fbQm').innerHTML='<h2>Full time!</h2><p style="font-size:18px">You scored <b style="color:#f0c15a">'+score+' / '+qs.length+'</b> and earned <b style="color:#f0c15a">+'+xp+' XP</b>.</p>';
+      $('fbQf').innerHTML='<button id="fbQdone">Finish</button>'; $('fbQdone').onclick=function(){ $('fbQ').classList.remove('open'); };
+      if(score>=6) safe(function(){ confetti(); }); return; }
+    var q=qs[qi], h='<h2>'+q.q+'</h2>'; q.o.forEach(function(o){ h+='<button class="o" data-o="'+o.replace(/"/g,'&quot;')+'">'+o+'</button>'; });
+    $('fbQm').innerHTML=h;
+  }
+  $('fbQm').addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.o'); if(!b||lock||qi>=qs.length) return; lock=true;
+    var q=qs[qi], ok=b.getAttribute('data-o')===q.a; if(ok) score++; beep_(ok);
+    [].forEach.call($('fbQm').querySelectorAll('.o'),function(x){ if(x.getAttribute('data-o')===q.a) x.classList.add('good'); else if(x===b) x.classList.add('bad'); });
+    $('fbQf').innerHTML='<button id="fbQnx">Continue</button>'; $('fbQnx').onclick=function(){ qi++; drawQ(); };
+  });
+  $('fbQx').onclick=function(){ $('fbQ').classList.remove('open'); };
+
+  // ================= new bottom bar, Sports on its own =================
+  var IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',habits:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',languages:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',shop:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/>',profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 5-7 8-7s7 2 8 7"/>',football:'<circle cx="12" cy="12" r="9"/><polygon points="12,8 15.5,10.5 14.2,14.5 9.8,14.5 8.5,10.5"/><path d="M12 8V3.2M15.5 10.5l4.6-1.4M14.2 14.5l2.7 3.8M9.8 14.5l-2.7 3.8M8.5 10.5L3.9 9.1"/>'};
+  var LB={home:'Home',habits:'Habits',languages:'Languages',football:'Sports',shop:'Shop',profile:'Profile'};
+  safe(function(){
+    navItems.length=0; ['home','habits','languages','football','shop','profile'].forEach(function(k){ navItems.push([k,LB[k]]); });
+    window.buildNav=function(){
+      var nav=$('navBar'); nav.innerHTML='';
+      navItems.forEach(function(it){
+        var b=document.createElement('button'); b.id='nav_'+it[0];
+        var svg='<svg viewBox="0 0 24 24">'+IC[it[0]]+'</svg>';
+        b.innerHTML= it[0]==='football' ? '<span class="orb">'+svg+'</span><span class="lb">Sports</span>' : svg+'<span class="lb">'+it[1]+'</span>';
+        b.onclick=function(){ show(it[0]); }; nav.appendChild(b);
+      });
+    };
+    buildNav();
+    var cur=window.currentScreen; var b=$('nav_'+cur); if(b) b.classList.add('on');
+  });
+  safe(function(){ var o=window.show; window.show=function(n){ o(n); navItems.forEach(function(it){ var b=$('nav_'+it[0]); if(b) b.classList.toggle('on',it[0]===n); }); if(n==='football'){ view=null; renderFb(); } if(n==='habits') safe(function(){ renderHabits(); }); }; });
+
+  $('apxToolsBtn').onclick=function(){ document.body.classList.toggle('apxTools'); };
+  // ================= Ask Apex helper =================
+  var KB=[
+   [['habit','tick','habits'],'Open Habits and tap a habit to tick it for today. Every tick gives you 10 XP, and ticks reset each day. Tick at least one every day to keep your streak.'],
+   [['streak','streaks','chain'],'Your streak counts the days in a row you check in or tick a habit. Miss a day and it resets, unless you own a Streak freeze from the shop. Your pet grows as the streak grows.'],
+   [['freeze'],'A Streak freeze saves your streak if you miss a day. Buy one in the Shop with XP.'],
+   [['xp','points','level','earn'],'You earn XP by ticking habits, finishing language lessons and quizzes, logging training and sleep, and checking in. Spend XP in the Shop on looks, pets and streak freezes.'],
+   [['language','languages','learn','lesson','spanish','french','arabic'],'Open Languages and tap "Learn a language". Pick one language from the list and you get a short lesson only in that language, with hearts and XP. The Language button on the left switches the whole app into another language.'],
+   [['translate','switch language','change language'],'Tap the Language button on the left side and pick any language. The whole app changes to it.'],
+   [['shop','buy','gold','suit','watch','glasses','hair'],'The Shop sells gold suits, gold watches, chains, glasses, hats, hairstyles, pets and streak freezes. You pay with XP. After buying, open Profile to wear it.'],
+   [['avatar','character','profile','look'],'Open Profile to build your character: skin, hair, beard, outfit, glasses, hat, watch and chain. Locked items say "Shop" and are bought with XP.'],
+   [['pet','pets','dragon','panther'],'Your pet lives in the top corner and grows with your streak. You can change it in Profile. Dragon and Panther are unlocked in the Shop.'],
+   [['football','team','club','league','champions','la liga','premier'],'Open Football from the menu. You get clubs from the Champions League, La Liga and the Premier League, plus a football quiz that gives XP.'],
+   [['voice','speak','talk','accent'],'Tap the Voice button on the left to choose a voice and Light, Normal or Deep. The voices come from your own device, so the list differs per phone or laptop.'],
+   [['music','sound','audio'],'Use the Music button on the left. Music plays while you sign in, and stops when the app greets you. You can turn it back on any time.'],
+   [['sleep','bed'],'Open Sleep and tap how many hours you slept and how you felt. Your bedtime reminder uses the sleep time you set.'],
+   [['training','workout','gym','exercise'],'Open Training, tap the exercise, how long and how it felt, then save. Each log earns XP.'],
+   [['nutrition','food','meal','eat'],'Open Nutrition, tap your meal type and the foods you had, then save.'],
+   [['goal','goals'],'Open Goals, write what you want, and tap a goal when you finish it.'],
+   [['calendar','day','days'],'Open Calendar. Gold days are days you checked in. Tap a day to add a note.'],
+   [['career','careers','job'],'Open Careers, tap a job to read what it takes, then watch videos about it.'],
+   [['plan','planner','study'],'Open Study planner, tap a subject, a day and a length of time, then add it to your week.'],
+   [['timer','focus','ringtone'],'Open Focus and timers, start the clock, and choose the ringtone that plays when time is up.'],
+   [['hello','hi','hey','help'],'Hi! I can explain how Apex works. Try asking about habits, streaks, XP, languages, the shop, avatars, football or voice.']
+  ];
+  var SUG=['How do habits work?','How do I earn XP?','How do languages work?','What is in the shop?','How do I change my avatar?','What is the football section?'];
+  function say(role,t){ var d=document.createElement('div'); d.className='m '+role; d.textContent=t; $('apxAskLog').appendChild(d); $('apxAskLog').scrollTop=1e6; }
+  function answer(q){
+    var s=q.toLowerCase(), best=null, bs=0;
+    KB.forEach(function(e){ var sc=0; e[0].forEach(function(k){ if(s.indexOf(k)>-1) sc+=k.length; }); if(sc>bs){bs=sc;best=e;} });
+    return best ? best[1] : 'I am the built-in Apex helper, so I only know this app. Try asking about habits, streaks, XP, languages, the shop, your avatar, football, voice or music.';
+  }
+  function ask(q){ q=(q||'').trim(); if(!q) return; say('me',q); setTimeout(function(){ say('bot',answer(q)); },250); $('apxAskIn').value=''; }
+  function openAsk(){ $('apxAsk').classList.add('open'); if(!$('apxAskLog').children.length){ say('bot','Hi, I am the Apex helper. Ask me how anything in the app works.'); } var g=''; SUG.forEach(function(s){ g+='<button>'+s+'</button>'; }); $('apxAskSg').innerHTML=g; }
+  $('apxAskBtn').onclick=openAsk; $('apxAskX').onclick=function(){ $('apxAsk').classList.remove('open'); };
+  $('apxAskGo').onclick=function(){ ask($('apxAskIn').value); };
+  $('apxAskIn').addEventListener('keydown',function(e){ if(e.key==='Enter') ask($('apxAskIn').value); });
+  $('apxAskSg').addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('button'); if(b) ask(b.textContent); });
+  $('apxAsk').addEventListener('click',function(e){ if(e.target===$('apxAsk')) $('apxAsk').classList.remove('open'); });
+
+  // ================= starter looks + shop looks =================
+  var LOOKS=[
+   {n:'Clean',free:1,s:{hairStyle:'Short',beard:'Stubble',outStyle:'Tee',glasses:'None',hat:'None',watch:'None',chain:'None'}},
+   {n:'Casual',free:1,s:{hairStyle:'Short',beard:'Short beard',outStyle:'Polo',glasses:'None',hat:'None',watch:'None',chain:'None'}},
+   {n:'Scholar',free:1,s:{hairStyle:'Buzz',beard:'Stubble',outStyle:'Polo',glasses:'Round',hat:'None',watch:'None',chain:'None'}},
+   {n:'Executive',id:'look_exec',cost:350,s:{hairStyle:'Slick back',beard:'Short beard',outStyle:'Suit',glasses:'Gold frames',hat:'None',watch:'Classic watch',chain:'None'}},
+   {n:'Champion',id:'look_champ',cost:500,s:{hairStyle:'Side part',beard:'Goatee',outStyle:'Gold suit',glasses:'Sunglasses',hat:'None',watch:'Gold watch',chain:'Gold chain'}}
+  ];
+  safe(function(){ LOOKS.forEach(function(l){ if(l.id && !shopItems.some(function(s){return s.id===l.id;})) shopItems.push({id:l.id,name:l.n+' look',cost:l.cost,kind:'look'}); }); });
+  // brand new people start with a finished look instead of a bald blank
+  safe(function(){ if(!S3.setupDone && !S3.lookApplied && S3.hairStyle==='None' && S3.outStyle==='None'){ Object.assign(S3,LOOKS[1].s); S3.lookApplied=true; save3(); } });
+  safe(function(){
+    var orig=window.renderCharControls;
+    window.renderCharControls=function(cid,sid,refresh){
+      orig(cid,sid,refresh);
+      var box=$(cid); if(!box) return;
+      var h='<div class="apxLooks">'; LOOKS.forEach(function(l){ var ok=l.free||hasItem(l.id); h+='<button data-look="'+l.n+'" style="'+(ok?'':'opacity:.45')+'">'+l.n+' look'+(ok?'':'<small>Shop</small>')+'</button>'; }); h+='</div>';
+      var w=document.createElement('div'); w.innerHTML=h; box.insertBefore(w.firstChild,box.firstChild);
+      box.querySelector('.apxLooks').onclick=function(e){
+        var b=e.target.closest&&e.target.closest('[data-look]'); if(!b) return; e.stopPropagation();
+        var l=LOOKS.filter(function(x){return x.n===b.getAttribute('data-look');})[0];
+        if(!l.free && !hasItem(l.id)){ var m=$(cid+'_msg'); if(m) m.textContent='Unlock the '+l.n+' look in the XP shop.'; return; }
+        Object.assign(S3,l.s); save3(); if(refresh) refresh(); window.renderCharControls(cid,sid,refresh);
+      };
+    };
+  });
+  safe(function(){
+    var orig=window.renderShop;
+    window.renderShop=function(){ orig(); var cards=document.querySelectorAll('#shopGrid .petCard');
+      [].forEach.call(cards,function(c){ var b=c.querySelector('b'); if(!b) return; LOOKS.forEach(function(l){ if(l.id && b.textContent===l.n+' look'){ var st=Object.assign({skin:S3.skin,hairColor:S3.hairColor,outColor:S3.outColor},l.s); var svg=apxAv(st).replace('viewBox="0 0 200 240"','viewBox="20 20 160 220" style="height:96px"'); if(c.firstChild) c.firstChild.outerHTML='<div style="height:96px;display:flex;align-items:center;justify-content:center">'+svg+'</div>'; } }); }); };
+  });
+})();
+</script>
