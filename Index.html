@@ -4447,6 +4447,7 @@ header { gap:6px !important; } header .brand h1 { letter-spacing:2px !important;
 #daily .dyLb { display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:10px; color:#c9d4ea; font-size:15px; } #daily .dyLb .rk { width:44px; font-weight:900; color:#9fb0cc; } #daily .dyLb .nm { flex:1; } #daily .dyLb .nm small { color:#7c8aa1; font-size:12px; } #daily .dyLb .xp { font-weight:800; color:#e0b552; }
 #daily .dyLb.me { background:#2a2f1f; border:1px solid #d4a64a; color:#fff; } #daily .dyLb.dots { justify-content:center; color:#7c8aa1; padding:2px; }
 #apxAsk { inset:0 0 var(--apxNavH,72px) 0 !important; z-index:5 !important; }
+#apxMusicBtn, #apxMusicBtn2, #musicBtn { display:none !important; }
 </style>
 <script>
 
@@ -4494,9 +4495,15 @@ header { gap:6px !important; } header .brand h1 { letter-spacing:2px !important;
   safe(function(){ var g=Storage.prototype.getItem; Storage.prototype.getItem=function(k){ if(k==='apex_bgm') return 'off'; return g.call(this,k); }; });
   safe(function(){ var b=$('apxMusicBtn'); if(b) b.style.display='none'; });
 
+  safe(function(){
+    var AC0=window.AudioContext||window.webkitAudioContext; if(!AC0||AC0.prototype.__apxHook) return; AC0.prototype.__apxHook=1;
+    function okc(c){ return !!c && (c.__apx===1 || c===window.audioCtx); }
+    var cn=AudioNode.prototype.connect; AudioNode.prototype.connect=function(){ try{ var c=this.context; if(c && c.state==='running' && !okc(c) && c.destination && c.constructor && c.constructor.name!=='OfflineAudioContext'){ c.suspend(); } }catch(e){} return cn.apply(this,arguments); };
+    var rs=AC0.prototype.resume; AC0.prototype.resume=function(){ if(!okc(this)) return Promise.resolve(); return rs.apply(this,arguments); };
+  });
   var ctx=null, master=null, noiseBuf=null, playing=false, timer=null, step=0, unlocked=false, greetHold=false, spoke=false, manual=null, vol=0.9, trackId='calm';
   safe(function(){ var t=localStorage.getItem('apex_track'); if(t) trackId=t; var v=parseFloat(localStorage.getItem('apex_vol')); if(v>0&&v<=1) vol=v; if(localStorage.getItem('apex_music_pref')==='off') manual=false; });
-  function mkCtx(){ if(!ctx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false; ctx=new AC(); master=ctx.createGain(); master.gain.value=0; var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1700; master.connect(lp); lp.connect(ctx.destination); } if(ctx.state==='suspended') ctx.resume(); return true; }
+  function mkCtx(){ if(!ctx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false; ctx=new AC(); ctx.__apx=1; master=ctx.createGain(); master.gain.value=0; var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1700; master.connect(lp); lp.connect(ctx.destination); } if(ctx.state==='suspended') ctx.resume(); return true; }
   function nz(){ if(!noiseBuf){ var n=ctx.sampleRate*3, bf=ctx.createBuffer(1,n,ctx.sampleRate), d=bf.getChannelData(0); for(var i=0;i<n;i++) d[i]=Math.random()*2-1; noiseBuf=bf; } return noiseBuf; }
   function note(f,t,dur,type,g){ var o=ctx.createOscillator(), a=ctx.createGain(); o.type=type; o.frequency.value=f; a.gain.setValueAtTime(0.0001,t); a.gain.linearRampToValueAtTime(g,t+0.015); a.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.connect(a); a.connect(master); o.start(t); o.stop(t+dur+0.05); }
   function padn(f,t,len,g){ var o=ctx.createOscillator(), a=ctx.createGain(); o.type='sine'; o.frequency.value=f; a.gain.setValueAtTime(0.0001,t); a.gain.linearRampToValueAtTime(g,t+2); a.gain.linearRampToValueAtTime(0.0001,t+len+1.5); o.connect(a); a.connect(master); o.start(t); o.stop(t+len+1.6); }
@@ -4522,7 +4529,7 @@ header { gap:6px !important; } header .brand h1 { letter-spacing:2px !important;
   safe(function(){
     var orig=SpeechSynthesis.prototype.speak;
     SpeechSynthesis.prototype.speak=function(u){
-      try{ if(u && /^(Welcome, |Hi, |Hi [A-Z])/.test(u.text||'') && !/^Welcome to Apex World/.test(u.text)){
+      try{ if(u && /^(Welcome, |Hi, |Hi [A-Z]|Hey [A-Z])/.test(u.text||'') && !/^Welcome to Apex World/.test(u.text)){
         greetHold=true; spoke=false; stop(); var pe=u.onend; u.onend=function(){ spoke=true; if(pe) pe.apply(this,arguments); }; setTimeout(function(){ greetHold=false; },40000); } }catch(e){}
       return orig.call(this,u);
     };
@@ -4847,6 +4854,54 @@ header { gap:6px !important; } header .brand h1 { letter-spacing:2px !important;
   $('apxMusVol').oninput=function(){ apxMusic.vol(this.value/100); };
   $('apxMusList').addEventListener('click',function(e){ var b=e.target.closest('[data-tr]'); if(!b) return; apxMusic.setTrack(b.getAttribute('data-tr')); draw(); place(); });
   setInterval(function(){ if(p.classList.contains('open')) draw(); },1500);
+})();
+
+(function(){
+  function safe(f){ try{ return f(); }catch(e){ return null; } }
+  function $(i){ return document.getElementById(i); }
+  // ---------- avatar fixes: hoodie fits, shop previews show the real item ----------
+  var A0=window.apxAv;
+  function deco(s,svg){
+    s=s||S3; if(!svg||s.outStyle!=='Hoodie') return svg;
+    var oc=s.outColor||'#5b7aa8';
+    function sh(hex,f){ var n=parseInt(hex.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255; function c(v){ return Math.max(0,Math.min(255,Math.round(f<0?v*(1+f):v+(255-v)*f))); } return '#'+((1<<24)+(c(r)<<16)+(c(g)<<8)+c(b)).toString(16).slice(1); }
+    var dk=sh(oc,-.3), dk2=sh(oc,-.18);
+    var extra='<path d="M44 154 Q50 112 100 110 Q150 112 156 154 Q128 138 100 140 Q72 138 44 154Z" fill="'+dk+'"/>'
+      +'<path d="M30 240 Q28 176 56 160 L62 240Z M170 240 Q172 176 144 160 L138 240Z" fill="'+dk2+'" opacity=".55"/>'
+      +'<path d="M64 206 Q100 196 136 206 L146 240 L54 240Z" fill="'+dk2+'" stroke="'+dk+'" stroke-width="2"/><path d="M100 202 V240" stroke="'+dk+'" stroke-width="2"/>';
+    var k='<ellipse cx="65" cy="94"'; var i=svg.indexOf(k); if(i<0) return svg;
+    return svg.slice(0,i)+extra+svg.slice(i);
+  }
+  if(typeof A0==='function'){ window.apxAv=function(s){ return deco(s,A0(s)); }; window.charSvg=function(){ return window.apxAv(S3); }; }
+  var RC=window.renderCharControls;
+  if(typeof RC==='function'){ window.renderCharControls=function(c,st,rf){ var r=RC.apply(this,arguments); safe(function(){ var e=$(st); if(e) e.innerHTML=window.apxAv(S3); }); return r; }; }
+  var CROP={hair:'44 20 112 120',beard:'50 60 100 100',glasses:'56 60 88 56',hat:'44 14 112 90',watch:'112 170 88 70',chain:'60 130 80 80',outfit:'0 28 200 212'};
+  var NAMEFIX={hair_long:'Long',hair_spiky:'Spiky',hair_curly:'Curly',hair_side:'Side part',hair_slick:'Slick back',hair_afro:'Afro',hair_bun:'Man bun',out_hoodie:'Hoodie',out_suit:'Suit',out_jersey:'Jersey',out_goldsuit:'Gold suit',glass_sun:'Sunglasses',glass_gold:'Gold frames',hat_cap:'Cap',hat_beanie:'Beanie',watch_classic:'Classic watch',watch_gold:'Gold watch',chain_gold:'Gold chain',beard_full:'Full beard',beard_goatee:'Goatee'};
+  var R0=window.renderShop;
+  if(typeof R0==='function'){
+    window.renderShop=function(){
+      R0.apply(this,arguments);
+      safe(function(){
+        var grid=$('shopGrid'); if(!grid) return; var cards=grid.children, n=0;
+        shopItems.forEach(function(it,idx){
+          var c=cards[idx]; if(!c||!CROP[it.kind]) return;
+          var st={skin:S3.skin,hairColor:(S3.hairColor&&S3.hairColor!=='#1b1b1f'?S3.hairColor:'#4a2e1b'),outColor:S3.outColor,hairStyle:'None',beard:'None',outStyle:'Tee',glasses:'None',hat:'None',watch:'None',chain:'None'};
+          var nm=NAMEFIX[it.id]||it.name;
+          if(it.kind==='hair') st.hairStyle=nm; if(it.kind==='beard') st.beard=nm; if(it.kind==='glasses') st.glasses=nm; if(it.kind==='hat') st.hat=nm; if(it.kind==='watch') st.watch=nm; if(it.kind==='chain') st.chain='Gold chain'; if(it.kind==='outfit') st.outStyle=nm;
+          var html=window.apxAv(st).replace('viewBox="0 0 200 240"','viewBox="'+CROP[it.kind]+'" style="height:84px"');
+          var old=c.querySelector('svg'); if(old){ var t=document.createElement('div'); t.innerHTML=html; c.replaceChild(t.firstChild,old); }
+        });
+      });
+    };
+  }
+  // ---------- short friendly intro when you enter the app ----------
+  safe(function(){
+    var prev=SpeechSynthesis.prototype.speak;
+    SpeechSynthesis.prototype.speak=function(u){
+      try{ var m=u&&/^Welcome, ([^.]+)\. Let us build something great\.?/.exec(u.text||''); if(m){ u.text='Hey '+m[1]+', welcome to Apex World. This app is made to help you grow every single day. Let us go.'; } }catch(e){}
+      return prev.call(this,u);
+    };
+  });
 })();
 
 </script>
