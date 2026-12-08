@@ -4636,7 +4636,7 @@ html::after { content:''; position:fixed; inset:-20% 0 0 0; z-index:-1; pointer-
 #s3d.apx1 #apxAiNameBox, #s3d.apx1 #apxAiHead, #s3d.apx1 > button.main:not(#apxGoalsNext) { display:none !important; }
 #s3d.apx2 > p:first-child, #s3d.apx2 #apxGoalChips, #s3d.apx2 #s3goal, #s3d.apx2 #apxGoalsNext { display:none !important; }
 #apxAiHead { color:#e8c45f; font-weight:800; margin:0 0 12px; text-align:center; }
-body #apxDock, body #apxWalkDock, body #apxMusDock, body #guideBtn, body #apxSideL, body #apxSideR { display:none !important; }
+body #apxDock, body #apxWalkDock, body #apxMusDock, body #guideBtn { display:none !important; }
 #apxHelpFab { position:fixed; right:14px; bottom:calc(var(--apxNavH,70px) + 16px); z-index:100000; width:52px; height:52px; border-radius:50%; border:0; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#f6dd8a,#b8842a); box-shadow:0 4px 16px #000a,0 0 18px #d4a64a77; } #apxHelpFab svg { width:26px; height:26px; fill:none; stroke:#17120a; stroke-width:2.2; stroke-linecap:round; }
 body.apxSetup #apxHelpFab, body.apxSetup #apxHelpSheet { display:none !important; }
 #apxHelpSheet { position:fixed; right:14px; bottom:calc(var(--apxNavH,70px) + 80px); z-index:100001; display:none; flex-direction:column; gap:8px; padding:12px; width:min(300px,86vw); border-radius:16px; background:linear-gradient(#2a2110,#14100a); border:1px solid #d4a64a88; box-shadow:0 10px 40px #000c; } #apxHelpSheet.open { display:flex; }
@@ -4664,6 +4664,9 @@ body.apxSetup #apxIntroBtn3 { display:none !important; }
 #apxExtras { margin:14px 0 6px; } #apxExtras h4 { margin:0 0 8px; color:#e8c45f; letter-spacing:.12em; text-transform:uppercase; font-size:13px; }
 #apxExtras .xr { display:flex; flex-wrap:wrap; gap:8px; } #apxExtras button { border:1px solid #d4a64a55; border-radius:20px; padding:9px 14px; background:#161616; color:#eee; font-weight:800; font-size:14px; } #apxExtras button.on { background:linear-gradient(135deg,#f6dd8a,#b8842a); color:#17120a; border-color:#e8c45f; } #apxExtras button small { opacity:.75; font-weight:700; margin-left:4px; }
 @media (max-width:520px) { header .brand h1 { font-size:12px !important; letter-spacing:1px !important; } #apxMusicBtn3, #apxIntroBtn3 { width:32px !important; height:32px !important; } header { gap:4px !important; } header select { max-width:70px !important; } }
+#apxSideL, #apxSideR { width:calc((100vw - 420px)/2) !important; z-index:-1; } .apxSd { opacity:.8 !important; } .apxSd.r2 { opacity:.35 !important; }
+#setup3 > .apxEmb.in { position:absolute; inset:0; z-index:0; display:block; } #setup3 > div:not(.apxEmb) { position:relative; z-index:1; }
+#apxOpen > .apxEmb.in { position:absolute; inset:0; z-index:0; } #apxOpen > *:not(.apxEmb) { z-index:1; }
 </style>
 <script>
 
@@ -5565,7 +5568,7 @@ body.apxSetup #apxIntroBtn3 { display:none !important; }
   // embers
   function emb(cls){ var d=document.createElement('div'); d.className='apxEmb'+(cls?' '+cls:''); var h=''; for(var i=0;i<46;i++){ var side=Math.random(), x=side<.42?Math.random()*24:(side<.84?76+Math.random()*24:24+Math.random()*52), s=3+Math.random()*6; h+='<i style="--x:'+x.toFixed(1)+'%;--s:'+s.toFixed(1)+'px;--d:'+(5+Math.random()*7).toFixed(1)+'s;--dl:-'+(Math.random()*10).toFixed(1)+'s;--dx:'+((Math.random()-.5)*120).toFixed(0)+'px"></i>'; } d.innerHTML=h; return d; }
   safe(function(){ if(!document.querySelector('html > body > .apxEmb') && !document.querySelector('body > .apxEmb')) document.body.insertBefore(emb(''),document.body.firstChild); });
-  setInterval(function(){ ['apxFilm','apxTour'].forEach(function(id){ var b=$(id); if(b && !b.querySelector('.apxEmb.in')) b.insertBefore(emb('in'),b.firstChild); }); },700);
+  setInterval(function(){ ['apxFilm','apxTour','setup3','apxOpen'].forEach(function(id){ var b=$(id); if(b && !b.querySelector('.apxEmb.in')) b.insertBefore(emb('in'),b.firstChild); }); },700);
   // help button
   var fab=document.createElement('button'); fab.id='apxHelpFab'; fab.type='button'; fab.setAttribute('aria-label','Help'); fab.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.4-1 .9-1 1.700M12 17h.01"/></svg>'; document.body.appendChild(fab);
   var sh=document.createElement('div'); sh.id='apxHelpSheet'; sh.innerHTML='<button type="button" class="g" id="apxHpIntro">&#9654; Watch the intro again</button><button type="button" id="apxHpHelp">How does this app work?</button><button type="button" id="apxHpX">Close</button>'; document.body.appendChild(sh);
