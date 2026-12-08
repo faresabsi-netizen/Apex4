@@ -4667,6 +4667,15 @@ body.apxSetup #apxIntroBtn3 { display:none !important; }
 #apxSideL, #apxSideR { width:calc((100vw - 420px)/2) !important; z-index:-1; } .apxSd { opacity:.8 !important; } .apxSd.r2 { opacity:.35 !important; }
 #setup3 > .apxEmb.in { position:absolute; inset:0; z-index:0; display:block; } #setup3 > div:not(.apxEmb) { position:relative; z-index:1; }
 #apxOpen > .apxEmb.in { position:absolute; inset:0; z-index:0; } #apxOpen > *:not(.apxEmb) { z-index:1; }
+body #apxMusicBtn, body #apxMusicBtn2, body #musicBtn { display:none !important; }
+#apxPetMk { position:fixed; inset:0; z-index:100070; display:none; flex-direction:column; align-items:center; overflow-y:auto; padding:18px 16px 40px; background:radial-gradient(600px 400px at 50% -5%,#4a360d,#0000 70%),#0b0a07; color:#fff; font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif; } #apxPetMk.show { display:flex; }
+#apxPetMk .pv { width:190px; height:190px; border-radius:50%; background:radial-gradient(circle,#2a2110,#0d0b07); border:3px solid #d4a64a; box-shadow:0 0 36px #d4a64a66; display:flex; align-items:center; justify-content:center; margin:6px 0 14px; } #apxPetMk .pv svg { width:150px; height:150px; }
+#apxPetMk h3 { margin:14px 0 8px; color:#e8c45f; letter-spacing:.14em; text-transform:uppercase; font-size:13px; align-self:flex-start; } #apxPetMk .row { display:flex; flex-wrap:wrap; gap:8px; width:100%; }
+#apxPetMk .chip { border:1px solid #d4a64a55; border-radius:20px; padding:9px 14px; background:#161616; color:#eee; font-weight:800; font-size:14px; } #apxPetMk .chip.on { background:linear-gradient(135deg,#f6dd8a,#b8842a); color:#17120a; }
+#apxPetMk .sw { width:34px; height:34px; border-radius:50%; border:3px solid #333; } #apxPetMk .sw.on { border-color:#fff; box-shadow:0 0 12px #fff8; }
+#apxPetMk input { width:100%; box-sizing:border-box; padding:13px; border-radius:12px; border:1px solid #d4a64a66; background:#141414; color:#fff; font-size:17px; text-align:center; }
+#apxPetMk .sv { margin-top:18px; width:100%; border:0; border-radius:14px; padding:15px; font-weight:900; letter-spacing:.1em; color:#17120a; background:linear-gradient(135deg,#f6dd8a,#b8842a); font-size:16px; } #apxPetMk .cl { margin-top:10px; background:none; border:0; color:#aaa; font-size:15px; }
+.apxMkBtn { display:block; width:100%; margin:0 0 14px; padding:14px; border-radius:14px; border:1px dashed #e8c45f; background:linear-gradient(135deg,#2a2110,#14100a); color:#f6dd8a; font-weight:900; letter-spacing:.08em; font-size:15px; text-transform:uppercase; }
 </style>
 <script>
 
@@ -5284,7 +5293,7 @@ body.apxSetup #apxIntroBtn3 { display:none !important; }
    {m:1,t:'Tell us about you',v:'First, you enter your name and your age. It takes a few seconds.',h:function(){ return '<div class="fPh"><h4>What is your name?</h4><div class="fFld"><span class="fTy" style="--n:'+Math.max(1,Math.min(NAME.length,12))+';--d:.4s">'+NAME.slice(0,12)+'</span></div><h4>How old are you?</h4><div class="fFld"><span class="fTy" style="--n:2;--d:2.2s">21</span></div><div class="fGb fTap" style="--d:4s">Next</div></div>'; }},
    {m:1,t:'Pick your goals',v:'Then pick your goals. Study more, get fit, football, or anything you want. No typing needed.',h:function(){ var g=['Study more','Get fit','Football','Learn a language','Sleep better','Be more focused'], on=[0,2,5]; return '<div class="fPh"><h4>Pick your goals</h4><div class="fChips">'+g.map(function(x,i){ var k=on.indexOf(i); return '<span class="fChip'+(k>-1?' fOn':'')+'" style="--d:'+(0.6+Math.max(k,0)*1.1)+'s">'+x+'</span>'; }).join('')+'</div></div>'; }},
    {m:1,t:'Name your AI',v:'Next, name your own AI helper, and choose its voice. Then just say hey, and its name, and ask it anything.',h:function(){ return '<div class="fPh"><h4>Name your AI</h4><div class="fChips"><span class="fChip">Nova</span><span class="fChip fOn" style="--d:.8s">Jazz</span><span class="fChip">Atlas</span></div><h4>Voice</h4><div class="fChips"><span class="fChip">Light</span><span class="fChip">Normal</span><span class="fChip fOn" style="--d:2s">Deep</span></div><div class="fMic">&#127908; Hey Jazz...</div></div>'; }},
-   {m:1,t:'Choose your warrior pet',v:'Choose your warrior pet. It lives in the corner and grows with your streak.',h:function(){ return '<div class="fPh"><h4>Pick your pet</h4><div class="fPets"><div class="fPet">'+pet('wolf')+'</div><div class="fPet fSel" style="--d:1s">'+pet('lion')+'</div><div class="fPet">'+pet('dragon')+'</div></div></div>'; }},
+   {m:1,t:'Choose your warrior pet',v:'Choose your warrior pet. It lives in the corner and grows with your streak.',h:function(){ return '<div class="fPh"><h4>Pick your pet</h4><div class="fPets"><div class="fPet">'+pet('samurai')+'</div><div class="fPet fSel" style="--d:1.2s">'+pet('inferno')+'</div><div class="fPet">'+pet('phoenix')+'</div><div class="fPet" style="font-size:34px;color:#e8c45f;font-weight:900">+</div></div><h4 style="margin-top:14px">or make your own</h4></div>'; }},
    {k:'home',t:'Home',v:'Home. Check in every day to keep your streak alive.'},
    {k:'daily',t:'Daily',v:'Daily. Tick your tasks, take the daily challenge, and climb the world league.'},
    {k:'languages',t:'Learn',v:'Learn. More than a hundred languages, taught like a game.'},
@@ -5611,6 +5620,54 @@ body.apxSetup #apxIntroBtn3 { display:none !important; }
   if(typeof A3==='function'){ window.apxAv=function(s){ var o=A3(s); try{ var ex=(s&&s.extras)||[]; if(ex.length){ var add=''; ex.forEach(function(k){ if(D[k]) add+=D[k]; }); o=o.replace(/<\/svg>\s*$/,add+'</svg>'); } }catch(e){} return o; }; window.charSvg=function(){ return window.apxAv(S3); }; }
   var RC=window.renderCharControls;
   if(typeof RC==='function'){ window.renderCharControls=function(c,st){ var r=RC.apply(this,arguments); safe(function(){ var box=$(c); if(!box) return; var old=box.querySelector('#apxExtras'); if(old) old.remove(); var d=document.createElement('div'); d.id='apxExtras'; var h='<h4>Extras</h4><div class="xr">'; var ex=S3.extras||[]; X.forEach(function(x){ var own=!x[2]||(S3.owned&&S3.owned.indexOf(x[0])>-1); h+='<button type="button" data-x="'+x[0]+'" class="'+(ex.indexOf(x[0])>-1?'on':'')+'">'+x[1]+(own?'':'<small>'+x[2]+' XP</small>')+'</button>'; }); d.innerHTML=h+'</div>'; box.appendChild(d); d.onclick=function(e){ var b=e.target.closest('[data-x]'); if(!b) return; var k=b.getAttribute('data-x'), it=X.filter(function(x){ return x[0]===k; })[0]; S3.extras=S3.extras||[]; S3.owned=S3.owned||[]; var own=!it[2]||S3.owned.indexOf(k)>-1; if(!own){ if(S.xp<it[2]){ b.textContent='Need '+(it[2]-S.xp)+' more XP'; return; } S.xp-=it[2]; S3.owned.push(k); safe(save); } var i=S3.extras.indexOf(k); if(i>-1) S3.extras.splice(i,1); else S3.extras.push(k); safe(save3); safe(function(){ var e2=$(st); if(e2) e2.innerHTML=window.apxAv(S3); }); safe(renderBadge); window.renderCharControls(c,st); }; }); return r; }; }
+})();
+
+(function(){
+  function safe(f){ try{ return f(); }catch(e){ return null; } }
+  function $(i){ return document.getElementById(i); }
+  // remove old music-on buttons for good
+  setInterval(function(){ ['apxMusicBtn','apxMusicBtn2','musicBtn'].forEach(function(id){ var e=$(id); if(e&&e.parentNode&&id!=='musicBtn') e.parentNode.removeChild(e); }); },1000);
+  // chest gets a treasure-chest picture, different from the calendar
+  var CH='<svg viewBox="0 0 48 48"><path d="M6 20a8 8 0 0 1 8-8h20a8 8 0 0 1 8 8v4H6z"/><rect x="6" y="24" width="36" height="16" rx="3"/><path d="M6 30h36M21 24v8h6v-8"/></svg>';
+  setInterval(function(){ [].forEach.call(document.querySelectorAll('.big'),function(b){ var t=(b.textContent||'').toLowerCase(); var all=b.querySelectorAll('.apxBI'); for(var i=1;i<all.length;i++) all[i].remove(); var i0=all[0]; if(i0 && /surprise/.test(t) && i0.getAttribute('data-k')!=='chest'){ i0.innerHTML=CH; i0.setAttribute('data-k','chest'); } }); },900);
+  // ---------- pet maker ----------
+  var SH=['Cat','Wolf','Bear','Bird'], COL=['#a9b4c4','#e8943a','#5a3a22','#1f1f24','#e8e8ee','#b5651d','#7a4aa8','#2f8f5a','#c8323f','#2d6ea8'], ACC=['#dfe5ee','#f0c15a','#ffd9a8','#5a3410','#ff7a1a','#d4a64a','#9a9aa8','#8fe0b0'], EYE=['#0f1520','#f0c15a','#c8323f','#2f8f5a','#2d9be8','#ff7a1a'];
+  var FT=[['horns','Horns'],['wings','Wings'],['crown','Crown'],['helmet','Helmet'],['mask','Mask'],['fangs','Fangs'],['fire','Fire aura'],['scar','Scar']];
+  var st={shape:'Cat',c1:COL[0],c2:ACC[0],eye:EYE[1],feat:['fangs'],name:'My pet'};
+  function svg(s){
+    var o='<svg viewBox="0 0 100 100">', f=s.feat||[];
+    if(f.indexOf('fire')>-1) o+='<path d="M50 4 Q64 20 58 30 Q74 18 80 36 Q92 48 84 66 Q70 96 50 96 Q30 96 16 66 Q8 48 20 36 Q26 18 42 30 Q36 20 50 4Z" fill="#ff7a1a" opacity=".55"/>';
+    if(f.indexOf('wings')>-1) o+='<path d="M16 50 Q-4 38 4 18 Q20 26 30 44Z M84 50 Q104 38 96 18 Q80 26 70 44Z" fill="'+s.c2+'" stroke="#0f1520" stroke-width="1.5"/>';
+    if(s.shape==='Cat') o+='<polygon points="18,10 40,30 14,42" fill="'+s.c1+'"/><polygon points="82,10 60,30 86,42" fill="'+s.c1+'"/><polygon points="22,18 36,30 20,36" fill="'+s.c2+'"/><polygon points="78,18 64,30 80,36" fill="'+s.c2+'"/>';
+    if(s.shape==='Wolf') o+='<polygon points="14,6 40,30 12,42" fill="'+s.c1+'"/><polygon points="86,6 60,30 88,42" fill="'+s.c1+'"/>';
+    if(s.shape==='Bear') o+='<circle cx="22" cy="24" r="12" fill="'+s.c1+'"/><circle cx="78" cy="24" r="12" fill="'+s.c1+'"/><circle cx="22" cy="24" r="6" fill="'+s.c2+'"/><circle cx="78" cy="24" r="6" fill="'+s.c2+'"/>';
+    if(f.indexOf('horns')>-1) o+='<path d="M30 30 Q18 10 30 2 Q32 16 40 26Z M70 30 Q82 10 70 2 Q68 16 60 26Z" fill="#f0c15a" stroke="#9a6f1c" stroke-width="1.4"/>';
+    o+='<ellipse cx="50" cy="56" rx="'+(s.shape==='Bear'?36:34)+'" ry="32" fill="'+s.c1+'"/>';
+    if(s.shape==='Bird') o+='<path d="M50 8 Q80 18 84 52 Q82 84 50 92 Q18 84 16 52 Q20 18 50 8Z" fill="'+s.c1+'"/><path d="M42 58 L58 58 L50 74Z" fill="#f0a030" stroke="#9a6f1c" stroke-width="1.5"/>';
+    else o+='<ellipse cx="50" cy="68" rx="'+(s.shape==='Wolf'?20:16)+'" ry="'+(s.shape==='Wolf'?15:13)+'" fill="'+s.c2+'"/><ellipse cx="50" cy="62" rx="6" ry="4.500" fill="#1b1b1f"/><path d="M50 66 L50 72 M44 74 Q50 78 56 74" stroke="#1b1b1f" stroke-width="2" fill="none" stroke-linecap="round"/>';
+    o+='<circle cx="38" cy="48" r="6.500" fill="#fff"/><circle cx="62" cy="48" r="6.500" fill="#fff"/><circle cx="38" cy="48.500" r="4.200" fill="'+s.eye+'"/><circle cx="62" cy="48.500" r="4.200" fill="'+s.eye+'"/><circle cx="39.500" cy="47" r="1.300" fill="#fff"/><circle cx="63.500" cy="47" r="1.300" fill="#fff"/>';
+    if(f.indexOf('mask')>-1) o+='<path d="M22 44 Q50 36 78 44 L76 54 Q50 48 24 54Z" fill="#111" opacity=".9"/><circle cx="38" cy="48.500" r="3.500" fill="'+s.eye+'"/><circle cx="62" cy="48.500" r="3.500" fill="'+s.eye+'"/>';
+    if(f.indexOf('fangs')>-1) o+='<path d="M43 74 L46 84 L49 74Z M51 74 L54 84 L57 74Z" fill="#fff" stroke="#999" stroke-width=".8"/>';
+    if(f.indexOf('scar')>-1) o+='<path d="M66 36 L74 62" stroke="#9b2c2c" stroke-width="3" stroke-linecap="round"/><path d="M68 44 L74 42 M70 52 L76 50" stroke="#9b2c2c" stroke-width="1.800" stroke-linecap="round"/>';
+    if(f.indexOf('helmet')>-1) o+='<path d="M20 44 Q20 12 50 10 Q80 12 80 44 Q50 34 20 44Z" fill="#8a97ad" stroke="#0f1520" stroke-width="2"/><path d="M50 10 L50 32" stroke="#d4a64a" stroke-width="4"/>';
+    if(f.indexOf('crown')>-1) o+='<path d="M28 26 L32 6 L42 18 L50 2 L58 18 L68 6 L72 26Z" fill="#f0c15a" stroke="#9a6f1c" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="12" r="2.500" fill="#c8323f"/>';
+    return o+'</svg>';
+  }
+  function register(){ var c=safe(function(){ return S3.customPet; }); if(!c) return; window.petArt.custom=svg(c); var ex=false; petList.forEach(function(p){ if(p.id==='custom'){ ex=true; p.name=c.name||'My pet'; } }); if(!ex) petList.push({id:'custom',name:c.name||'My pet',stages:['Hatchling','Young','Grown','Legend']}); }
+  function mk(){ var o=$('apxPetMk'); if(!o){ o=document.createElement('div'); o.id='apxPetMk'; document.body.appendChild(o); } return o; }
+  function render(){
+    var o=mk(), h='<div style="color:#e8c45f;font-weight:900;letter-spacing:.2em;text-transform:uppercase">Make your own pet</div><div class="pv">'+svg(st)+'</div>';
+    h+='<h3>Shape</h3><div class="row">'+SH.map(function(x){ return '<button type="button" class="chip'+(st.shape===x?' on':'')+'" data-k="shape" data-v="'+x+'">'+x+'</button>'; }).join('')+'</div>';
+    function sw(k,arr,title){ return '<h3>'+title+'</h3><div class="row">'+arr.map(function(c){ return '<button type="button" class="sw'+(st[k]===c?' on':'')+'" style="background:'+c+'" data-k="'+k+'" data-v="'+c+'"></button>'; }).join('')+'</div>'; }
+    h+=sw('c1',COL,'Fur colour')+sw('c2',ACC,'Face colour')+sw('eye',EYE,'Eyes');
+    h+='<h3>Extras</h3><div class="row">'+FT.map(function(x){ return '<button type="button" class="chip'+(st.feat.indexOf(x[0])>-1?' on':'')+'" data-f="'+x[0]+'">'+x[1]+'</button>'; }).join('')+'</div>';
+    h+='<h3>Name</h3><input id="apxPetNm" maxlength="14" value="'+(st.name||'')+'" placeholder="Name your pet"><button type="button" class="sv" id="apxPetSv">Save my pet</button><button type="button" class="cl" id="apxPetCl">Cancel</button>';
+    o.innerHTML=h; o.classList.add('show');
+    o.onclick=function(e){ var b=e.target.closest('button'); if(!b) return; if(b.id==='apxPetCl'){ o.classList.remove('show'); return; } if(b.id==='apxPetSv'){ save1(); return; } var nm=$('apxPetNm'); if(nm) st.name=nm.value; if(b.hasAttribute('data-f')){ var k=b.getAttribute('data-f'), i=st.feat.indexOf(k); if(i>-1) st.feat.splice(i,1); else st.feat.push(k); render(); } else if(b.hasAttribute('data-k')){ st[b.getAttribute('data-k')]=b.getAttribute('data-v'); render(); } };
+  }
+  function save1(){ var nm=$('apxPetNm'); st.name=(nm&&nm.value.trim())||'My pet'; S3.customPet=JSON.parse(JSON.stringify(st)); register(); S3.pet='custom'; S.pet='custom'; S.petName=st.name; S3.petName=st.name; safe(save); safe(save3); safe(renderBadge); safe(function(){ renderGallery('profGallery','custom',function(id){ S3.pet=id; S.pet=id; save(); save3(); renderBadge(); }); }); safe(function(){ renderGallery('s3gallery','custom',function(id){ S3.pet=id; }); }); safe(confetti); $('apxPetMk').classList.remove('show'); }
+  function inject(){ [['profGallery','prof'],['s3gallery','s3']].forEach(function(a){ var g=$(a[0]); if(!g||g.__mk) return; g.__mk=1; var b=document.createElement('button'); b.type='button'; b.className='apxMkBtn'; b.textContent='+ Make your own pet'; b.onclick=function(){ var c=safe(function(){ return S3.customPet; }); if(c) st=JSON.parse(JSON.stringify(c)); render(); }; g.parentNode.insertBefore(b,g); }); register(); }
+  setInterval(inject,700);
 })();
 
 /* ===== recolour: turn every navy blue in the app into charcoal, keep the gold ===== */
