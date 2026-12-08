@@ -4759,7 +4759,7 @@ html::after { content:''; position:fixed; inset:-20% 0 0 0; z-index:-1; pointer-
   safe(function(){ if(typeof S3!=='undefined' && S3 && S3.setupDone){ greetHold=true; setTimeout(function(){ greetHold=false; },12000); } });
   window.apxMusic={hold:hold,tracks:TR.filter(function(t){ return !t.hide; }),isOn:function(){ return want(); },track:function(){ return trackId; },
     toggle:function(){ unlocked=true; manual=!want(); safe(function(){ localStorage.setItem('apex_music_pref',manual?'on':'off'); }); if(manual) start(); else stop(); },
-    setTrack:function(id){ unlocked=true; trackId=id; playId=effId(); safe(function(){ localStorage.setItem('apex_track_v4','1'); }); step=0; if(ctx&&playing) killBus(true); safe(function(){ localStorage.setItem('apex_track',id); }); manual=true; safe(function(){ localStorage.setItem('apex_music_pref','on'); }); if(playing){ clearInterval(timer); bar(); timer=setInterval(bar,trk().period); } else start(); },
+    setTrack:function(id){ if(playing&&id===trackId&&manual===true) return; unlocked=true; trackId=id; playId=effId(); safe(function(){ localStorage.setItem('apex_track_v4','1'); }); step=0; if(ctx&&playing) killBus(true); safe(function(){ localStorage.setItem('apex_track',id); }); manual=true; safe(function(){ localStorage.setItem('apex_music_pref','on'); }); if(playing){ clearInterval(timer); bar(); timer=setInterval(bar,trk().period); } else start(); },
     vol:function(v){ if(v===undefined) return vol; vol=Math.max(0.15,Math.min(1,v)); safe(function(){ localStorage.setItem('apex_vol',vol); }); if(ctx&&playing){ master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(vol,ctx.currentTime+0.2); } }};
 })();
 
@@ -5067,7 +5067,7 @@ html::after { content:''; position:fixed; inset:-20% 0 0 0; z-index:-1; pointer-
   var p=document.createElement('div'); p.id='apxMus'; p.innerHTML='<div class="mh"><b>Music</b><button id="apxMusX" type="button">&times;</button></div><div class="mb"><button id="apxMusOn" type="button"></button><label class="mv">Volume <input id="apxMusVol" type="range" min="15" max="100" step="5"></label><div id="apxMusList"></div><p class="mn">All tracks are made inside the app and play while you use it. Music stops during quizzes.</p></div>';
   document.body.appendChild(p);
   function draw(){ var M=window.apxMusic; if(!M) return; var cur=M.track(), on=M.isOn(); $('apxMusOn').textContent='Music: '+(on?'On':'Off'); $('apxMusOn').className=on?'on':''; $('apxMusVol').value=Math.round(M.vol()*100);
-    var l=$('apxMusList'), h=''; M.tracks.forEach(function(t){ h+='<button class="mt'+(t.id===cur&&on?' now':'')+'" data-tr="'+t.id+'"><b>'+t.name+'</b><small>'+t.desc+'</small><span>'+(t.id===cur&&on?'Playing':'Play')+'</span></button>'; }); l.innerHTML=h; }
+    var l=$('apxMusList'), h=''; M.tracks.forEach(function(t){ h+='<button class="mt'+(t.id===cur&&on?' now':'')+'" data-tr="'+t.id+'"><b>'+t.name+'</b><small>'+t.desc+'</small><span>'+(t.id===cur&&on?'Playing':'Play')+'</span></button>'; }); if(l.__h!==h){ l.__h=h; l.innerHTML=h; } }
   db.onclick=function(){ p.classList.add('open'); document.body.classList.remove('apxDockOpen'); draw(); };
   $('apxMusX').onclick=function(){ p.classList.remove('open'); };
   $('apxMusOn').onclick=function(){ apxMusic.toggle(); draw(); place(); };
@@ -5244,7 +5244,7 @@ html::after { content:''; position:fixed; inset:-20% 0 0 0; z-index:-1; pointer-
   function safe(f){ try{ return f(); }catch(e){ return null; } }
   function $(i){ return document.getElementById(i); }
   function pet(id){ return safe(function(){ return petArt[id]; })||'<span style="font-size:44px">&#128293;</span>'; }
-  var NAME='Fares'; safe(function(){ NAME=(S&&S.name)||'Fares'; });
+  var NAME='Alex';
   var SC=[
    {m:1,t:'Welcome to Apex World',v:'Welcome to Apex World. Your daily world for habits, learning and growth. Let me show you around.',h:function(){ return '<div class="fLogo"><svg viewBox="0 0 64 64"><defs><linearGradient id="fLg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dd8a"/><stop offset=".55" stop-color="#d4a64a"/><stop offset="1" stop-color="#8f6b1f"/></linearGradient></defs><polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="none" stroke="url(#fLg)" stroke-width="3.5"/><path d="M20 44 L32 17 L44 44 M25 36 H39" fill="none" stroke="url(#fLg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="fBig">APEX WORLD</div>'; }},
    {m:1,t:'Tell us about you',v:'First, you enter your name and your age. It takes a few seconds.',h:function(){ return '<div class="fPh"><h4>What is your name?</h4><div class="fFld"><span class="fTy" style="--n:'+Math.max(1,Math.min(NAME.length,12))+';--d:.4s">'+NAME.slice(0,12)+'</span></div><h4>How old are you?</h4><div class="fFld"><span class="fTy" style="--n:2;--d:2.2s">21</span></div><div class="fGb fTap" style="--d:4s">Next</div></div>'; }},
@@ -5268,7 +5268,7 @@ html::after { content:''; position:fixed; inset:-20% 0 0 0; z-index:-1; pointer-
   function hi(k){ var n=$('navBar'); if(!n) return; [].forEach.call(n.querySelectorAll('button'),function(b){ b.classList.toggle('apxHi',b.id==='nav_'+k); }); }
   function cleanup(){ safe(function(){ var m=$('apxMus'); if(m) m.classList.remove('open'); }); document.body.classList.remove('apxDockOpen'); hi('none'); var f=$('apxFilmFing'); if(f) f.className='fFing'; }
   function tap(el){ var f=$('apxFilmFing'); if(!f||!el) return; var r=el.getBoundingClientRect(); f.style.left=(r.left+r.width/2-22)+'px'; f.style.top=(r.top+r.height/2-22)+'px'; f.className='fFing go'; }
-  function end(){ if(!active) return; active=false; token++; clearTimeout(timer); safe(function(){ speechSynthesis.cancel(); }); cleanup(); if(box) box.classList.remove('show','real'); safe(function(){ localStorage.setItem('apex_walk_done','1'); }); safe(function(){ show('home'); }); }
+  function end(){ if(!active) return; active=false; token++; clearTimeout(timer); safe(function(){ speechSynthesis.cancel(); }); cleanup(); if(box) box.classList.remove('show','real'); safe(function(){ localStorage.setItem('apex_walk_done','1'); }); safe(function(){ show('home'); }); window.scrollTo(0,0); safe(function(){ setTimeout(function(){ var n=(S&&S.name)||''; var u=new SpeechSynthesisUtterance('Hey '+(n||'there')+', this is your day one. If you keep going, you will earn XP, and you will get more XP to buy gold suits from the shop.'); u.lang='en-US'; speechSynthesis.cancel(); setTimeout(function(){ speechSynthesis.speak(u); },250); },700); }); }
   function step(){
     if(!active) return; if(idx>=SC.length){ end(); return; }
     var sc=SC[idx], my=++token; cleanup();
@@ -5283,6 +5283,8 @@ html::after { content:''; position:fixed; inset:-20% 0 0 0; z-index:-1; pointer-
       else if(sc.k==='end'){ safe(function(){ show('home'); }); box.classList.remove('real'); stage.innerHTML='<div class="fScene"><div class="fLogo"><svg viewBox="0 0 64 64"><polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="none" stroke="#d4a64a" stroke-width="3.5"/><path d="M20 44 L32 17 L44 44 M25 36 H39" fill="none" stroke="#d4a64a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="fBig">LET US GO</div></div>'; }
       else { safe(function(){ show(sc.k); }); setTimeout(function(){ if(my!==token) return; hi(sc.k); tap($('nav_'+sc.k)); },500); }
     }
+    safe(function(){ window.scrollTo(0,0); });
+    if(box.classList.contains('real')){ [[2200,300],[4200,620],[6200,0]].forEach(function(a){ setTimeout(function(){ if(my!==token) return; safe(function(){ window.scrollTo({top:a[1],behavior:'smooth'}); }); },a[0]); }); }
     var done=false;
     function next(){ if(done||my!==token||!active) return; done=true; clearTimeout(timer); idx++; timer=setTimeout(step,450); }
     var minT=Date.now()+4500;
