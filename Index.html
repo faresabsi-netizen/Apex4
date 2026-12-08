@@ -5670,6 +5670,23 @@ body #apxMusicBtn, body #apxMusicBtn2, body #musicBtn { display:none !important;
   setInterval(inject,700);
 })();
 
+(function(){
+  var NEWP=['samurai','inferno','phoenix'], busy=false;
+  function fix(){
+    if(busy) return; var sc=document.getElementById('apxTourScene'); if(!sc) return;
+    var h=sc.querySelector('h2'); if(!h) return; var t=h.textContent, art=sc.querySelector('.art'); if(!art) return;
+    busy=true;
+    try{
+      if(t==='Your own pet' && !art.__n){ art.__n=1; var ps=art.querySelectorAll('.pet'); for(var i=0;i<ps.length;i++){ var a=window.petArt&&petArt[NEWP[i]]; if(a) ps[i].innerHTML=a; }
+        var m=document.createElement('div'); m.className='pet pop'; m.style.cssText='animation-delay:1s;display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:900;color:#e8c45f;border:2px dashed #e8c45f;border-radius:20px'; m.textContent='+'; art.appendChild(m);
+        var p=sc.querySelector('p'); if(p) p.textContent='Pick a warrior pet, or tap + to design your own. It grows with your streak.'; }
+      if(t==='Build a streak that sticks' && !art.__n){ art.__n=1; var a2=window.petArt&&petArt.inferno; if(a2){ var d=document.createElement('div'); d.className='pet pop'; d.style.cssText='width:90px;height:90px;margin:8px auto 0;animation-delay:.6s'; d.innerHTML=a2; art.appendChild(d); } }
+    }catch(e){}
+    busy=false;
+  }
+  setInterval(fix,250);
+})();
+
 /* ===== recolour: turn every navy blue in the app into charcoal, keep the gold ===== */
 (function(){
   function h2r(h,s,l){ var c=(1-Math.abs(2*l-1))*s, x=c*(1-Math.abs((h/60)%2-1)), m=l-c/2, r=0,g=0,b=0; if(h<60){r=c;g=x;} else if(h<120){r=x;g=c;} else if(h<180){g=c;b=x;} else if(h<240){g=x;b=c;} else if(h<300){r=x;b=c;} else {r=c;b=x;} return [Math.round((r+m)*255),Math.round((g+m)*255),Math.round((b+m)*255)]; }
