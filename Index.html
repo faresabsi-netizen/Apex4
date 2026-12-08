@@ -4526,6 +4526,42 @@ body:not(.apxDockOpen) #apxWalkDock, body.apxSetup #apxWalkDock { display:none !
 #apxFilm .fFing { position:fixed; left:50%; top:90%; width:44px; height:44px; border-radius:50%; background:#e8c45f55; border:3px solid #e8c45f; opacity:0; pointer-events:none; z-index:5; transition:left .8s ease, top .8s ease, opacity .3s; }
 #apxFilm .fFing.go { opacity:1; animation:fRip 1.1s ease .8s 2; } @keyframes fRip { 0%{ box-shadow:0 0 0 0 #e8c45faa; } 100%{ box-shadow:0 0 0 30px #e8c45f00; } }
 #setup3 { z-index:100025 !important; min-height:100vh; } body.apxSetup { overflow:hidden !important; }
+#apxWel, #apxBrand { display:none !important; }
+#apxOpen { position:fixed; inset:0; z-index:100050; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; overflow:hidden; color:#fff; font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif; background:radial-gradient(700px 520px at 18% 8%, #6b1424 0%, #6b142400 62%), radial-gradient(760px 600px at 90% 95%, #7a5a12 0%, #7a5a1200 60%), linear-gradient(165deg,#0b0b0e,#18121a 55%,#0b0b0e); transition:opacity .7s ease; }
+#apxOpen.show { display:flex; } #apxOpen.out { opacity:0; pointer-events:none; }
+#apxOpen .pts { position:absolute; inset:0; pointer-events:none; } #apxOpen .pts i { position:absolute; bottom:-12px; width:5px; height:5px; border-radius:50%; background:#e8c45f; box-shadow:0 0 10px #e8c45f; opacity:0; animation:oRise linear infinite; }
+@keyframes oRise { 0%{ transform:translateY(0) scale(.6); opacity:0; } 12%{ opacity:.9; } 100%{ transform:translateY(-105vh) scale(1.2); opacity:0; } }
+#apxOpen .ring { position:absolute; width:300px; height:300px; border-radius:50%; border:2px solid #e8c45f55; animation:oRing 3.2s ease-out infinite; top:50%; left:50%; margin:-190px 0 0 -150px; } #apxOpen .ring.r2 { animation-delay:1.1s; } #apxOpen .ring.r3 { animation-delay:2.2s; }
+@keyframes oRing { 0%{ transform:scale(.3); opacity:.9; } 100%{ transform:scale(1.9); opacity:0; } }
+#apxOpen .lg { width:150px; height:150px; position:relative; z-index:2; animation:oLogo 1.3s cubic-bezier(.2,1.4,.4,1) both, oGlow 2.4s ease-in-out 1.3s infinite alternate; }
+#apxOpen .lg svg { width:100%; height:100%; overflow:visible; } #apxOpen .lg .hx { stroke-dasharray:260; stroke-dashoffset:260; animation:oDraw 1.5s ease .2s forwards; } #apxOpen .lg .aa { stroke-dasharray:120; stroke-dashoffset:120; animation:oDraw 1.1s ease 1s forwards; }
+@keyframes oDraw { to{ stroke-dashoffset:0; } } @keyframes oLogo { from{ transform:scale(.2) rotate(-90deg); opacity:0; } to{ transform:none; opacity:1; } } @keyframes oGlow { from{ filter:drop-shadow(0 0 10px #d4a64a88); } to{ filter:drop-shadow(0 0 34px #f6dd8acc); } }
+#apxOpen .nm { margin-top:24px; font-size:36px; font-weight:900; letter-spacing:.26em; background:linear-gradient(100deg,#8f6b1f,#f6dd8a 35%,#fff 50%,#f6dd8a 65%,#8f6b1f); background-size:250% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:oUp .9s ease 1.1s both, oShine 3s linear 1.8s infinite; position:relative; z-index:2; }
+@keyframes oShine { from{ background-position:200% 0; } to{ background-position:-100% 0; } } @keyframes oUp { from{ opacity:0; transform:translateY(18px); } to{ opacity:1; transform:none; } }
+#apxOpen .tg { margin-top:10px; font-size:14px; letter-spacing:.34em; text-transform:uppercase; color:#e8c45f; animation:oUp .9s ease 1.6s both; position:relative; z-index:2; }
+#apxOpen .hook { margin-top:34px; width:100%; max-width:420px; position:relative; z-index:2; opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease; } #apxOpen.hk .hook { opacity:1; transform:none; }
+#apxOpen.hk .lg { animation:oGlow 2.4s ease-in-out infinite alternate; width:92px; height:92px; transition:all .6s; } #apxOpen.hk .ring { display:none; }
+#apxOpen .hook h1 { margin:0 0 8px; font-size:30px; line-height:1.15; font-weight:900; text-transform:uppercase; letter-spacing:.03em; }
+#apxOpen .hook h1 b { background:linear-gradient(90deg,#f6dd8a,#d4a64a,#e0583f); -webkit-background-clip:text; background-clip:text; color:transparent; }
+#apxOpen .hook p { margin:0 0 20px; color:#c9c9d1; font-size:16px; line-height:1.45; font-weight:700; }
+#apxOpen .bul { display:flex; gap:8px; margin:0 0 22px; } #apxOpen .bul span { flex:1; background:#ffffff0d; border:1px solid #ffffff22; border-radius:14px; padding:11px 4px; font-size:12px; font-weight:800; letter-spacing:.04em; color:#eee; animation:oFloat 3s ease-in-out infinite alternate; } #apxOpen .bul span:nth-child(2){ animation-delay:.5s; } #apxOpen .bul span:nth-child(3){ animation-delay:1s; } #apxOpen .bul b { display:block; font-size:26px; margin-bottom:3px; }
+@keyframes oFloat { from{ transform:translateY(0); } to{ transform:translateY(-6px); } }
+#apxOpen .go { display:block; width:100%; border:0; border-radius:16px; padding:19px; font-size:19px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; color:#17120a; background:linear-gradient(110deg,#a97a1d,#f6dd8a 40%,#d4a64a 60%,#a97a1d); background-size:220% 100%; animation:oShine2 2.4s linear infinite, oPulse 1.7s ease-in-out infinite; box-shadow:0 8px 30px #d4a64a66, inset 0 -4px 0 #7a5410; }
+@keyframes oShine2 { from{ background-position:200% 0; } to{ background-position:-20% 0; } } @keyframes oPulse { 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.035); } }
+#apxOpen .sec { display:block; width:100%; margin-top:14px; border-radius:16px; padding:15px; font-size:15px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; color:#f6dd8a; background:#d4a64a14; border:2px solid #d4a64a88; box-shadow:0 0 20px #d4a64a33; }
+#apxOpen .eq { position:absolute; left:0; right:0; bottom:0; height:90px; display:flex; align-items:flex-end; justify-content:center; gap:5px; padding:0 14px; pointer-events:none; opacity:.8; } #apxOpen .eq i { flex:1; max-width:14px; height:100%; border-radius:4px 4px 0 0; background:linear-gradient(#e8c45f,#e0583f); transform-origin:bottom; animation:oEq .857s ease-in-out infinite alternate; }
+@keyframes oEq { from{ transform:scaleY(.12); } to{ transform:scaleY(1); } }
+#setup3 > div { animation:oCardPulse 3.43s ease-in-out infinite; } @keyframes oCardPulse { 0%,100%{ box-shadow:0 0 0 0 #d4a64a00, 0 10px 40px #000a; } 50%{ box-shadow:0 0 36px 2px #d4a64a44, 0 10px 40px #000a; } }
+.s3step { animation:oStep .55s ease both; } @keyframes oStep { from{ opacity:0; transform:translateX(26px); } to{ opacity:1; transform:none; } }
+#apxMicNote { margin:8px 0 0; font-size:13px; font-weight:800; color:#e8c45f; animation:oBl 1.4s ease-in-out infinite alternate; } @keyframes oBl { from{ opacity:.55; } to{ opacity:1; } }
+#homeSlides .slideGrid .big:not(.gold):nth-child(4n+1) { background:linear-gradient(160deg,#3a1420,#170a10) !important; }
+#homeSlides .slideGrid .big:not(.gold):nth-child(4n+2) { background:linear-gradient(160deg,#143a33,#09191a) !important; }
+#homeSlides .slideGrid .big:not(.gold):nth-child(4n+3) { background:linear-gradient(160deg,#3a2a12,#171007) !important; }
+#homeSlides .slideGrid .big:not(.gold):nth-child(4n+4) { background:linear-gradient(160deg,#2c1840,#120a1c) !important; }
+#setup3 { background:radial-gradient(640px 480px at 12% 6%, #6b1424 0%, #6b142400 62%), radial-gradient(700px 560px at 92% 96%, #7a5a12 0%, #7a5a1200 60%), linear-gradient(165deg,#0b0b0e,#18121a 55%,#0b0b0e) !important; }
+#setup3 > div { background:linear-gradient(180deg,#26222a,#17141a) !important; border:2px solid #d4a64a66 !important; }
+#setup3 h1 { background:linear-gradient(100deg,#8f6b1f,#f6dd8a 40%,#fff 50%,#f6dd8a 60%,#8f6b1f); background-size:250% 100%; -webkit-background-clip:text; background-clip:text; color:transparent !important; animation:oShine 3.4s linear infinite; }
+#setup3 #s3dots span.on { background:#e8c45f !important; box-shadow:0 0 12px #e8c45f; }
 </style>
 <script>
 
@@ -4634,7 +4670,7 @@ body:not(.apxDockOpen) #apxWalkDock, body.apxSetup #apxWalkDock { display:none !
   function vis(id){ var e=$(id); if(!e) return false; var s=getComputedStyle(e); return s.display!=='none' && s.visibility!=='hidden' && e.getClientRects().length>0; }
   function releaseCheck(){ if(greetHold && (vis('s3b') || (spoke && !vis('setup3') && !vis('setup')))) greetHold=false; }
   function quizOpen(){ var a=$('fbQ'), b=$('apxLn'); return !!((a&&a.classList.contains('open'))||(b&&b.classList.contains('open'))); }
-  function want(){ releaseCheck(); if(quizOpen()||greetHold||Date.now()<gapUntil) return false; return manual!==null ? manual : true; }
+  function want(){ releaseCheck(); if(vis('apxTour')||vis('apxFilm')){ return manual!==null ? manual : true; } if(quizOpen()||greetHold||Date.now()<gapUntil||document.body.classList.contains('apxSetup')||(window.apxOpening&&window.apxOpening())) return false; return manual!==null ? manual : true; }
   // no music in the intro video; music pauses while the app says your name
   safe(function(){
     var orig=SpeechSynthesis.prototype.speak;
@@ -5220,6 +5256,46 @@ body:not(.apxDockOpen) #apxWalkDock, body.apxSetup #apxWalkDock { display:none !
   function pick(){ safe(function(){ var p=gp(); if(p.voice) return; var vs=speechSynthesis.getVoices()||[]; var M=/Guy|Davis|Ryan|Christopher|Eric|Brian|George|David|Mark|Daniel|James|Alex|Fred|Male|Steffan|Roger|Thomas|Arthur/i; var en=vs.filter(function(v){ return /^en/i.test(v.lang)&&M.test(v.name); }); en.sort(function(a,b){ return (/Natural|Online/i.test(a.name)?0:1)-(/Natural|Online/i.test(b.name)?0:1); }); if(en[0]){ p.voice=en[0].name; if(!p.style) p.style='Deep'; sp(p); } }); }
   safe(function(){ speechSynthesis.addEventListener('voiceschanged',pick); });
   pick(); setTimeout(pick,800); setTimeout(pick,2500);
+})();
+
+(function(){
+  function safe(f){ try{ return f(); }catch(e){ return null; } }
+  function $(i){ return document.getElementById(i); }
+  // ---------- 1) opening: logo animation, then the hook screen ----------
+  var ov=document.createElement('div'); ov.id='apxOpen';
+  var pts=''; for(var i=0;i<26;i++){ pts+='<i style="left:'+Math.round(Math.random()*100)+'%;animation-duration:'+(5+Math.random()*6).toFixed(1)+'s;animation-delay:'+(Math.random()*6).toFixed(1)+'s"></i>'; }
+  var eq=''; for(var k=0;k<24;k++){ eq+='<i style="animation-delay:-'+(Math.random()*0.86).toFixed(2)+'s;animation-duration:'+(0.5+Math.random()*0.5).toFixed(2)+'s"></i>'; }
+  ov.innerHTML='<div class="pts">'+pts+'</div><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div>'
+   +'<div class="lg"><svg viewBox="0 0 64 64"><defs><linearGradient id="oLg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dd8a"/><stop offset=".55" stop-color="#d4a64a"/><stop offset="1" stop-color="#8f6b1f"/></linearGradient></defs><polygon class="hx" points="32,3 58,18 58,46 32,61 6,46 6,18" fill="none" stroke="url(#oLg)" stroke-width="3.5"/><path class="aa" d="M20 44 L32 17 L44 44 M25 36 H39" fill="none" stroke="url(#oLg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
+   +'<div class="nm">APEX WORLD</div><div class="tg">Rise. Build. Dominate.</div>'
+   +'<div class="hook"><h1>Your next level <b>starts now</b></h1><p>Build streaks that stick. Learn any language. Grow every single day.</p>'
+   +'<div class="bul"><span><b>&#128293;</b>Streaks</span><span><b>&#127757;</b>100+ languages</span><span><b>&#127942;</b>XP and rewards</span></div>'
+   +'<button type="button" class="go" id="apxOpenGo">Enter Apex</button><button type="button" class="sec" id="apxOpenWatch">&#9654; Watch the 20-second intro</button></div>'
+   +'<div class="eq">'+eq+'</div>';
+  document.body.appendChild(ov);
+  var gone=false;
+  function close(cb){ if(gone) return; gone=true; ov.classList.add('out'); setTimeout(function(){ ov.classList.remove('show'); if(cb) cb(); },700); }
+  function playIntro(){ var b=$('apxTourBtn')||$('apxTourBtn2'); if(b){ b.click(); } else if(window.apxWalk){ window.apxWalk.start(); } }
+  $('apxOpenGo').onclick=function(){ safe(function(){ var g=$('apxWelGo'); if(g) g.click(); }); close(); };
+  $('apxOpenWatch').onclick=function(){ close(function(){ playIntro(); }); };
+  var seen=false; safe(function(){ seen=sessionStorage.getItem('apxOpenSeen')==='1'; });
+  if(!seen){
+    safe(function(){ sessionStorage.setItem('apxOpenSeen','1'); });
+    ov.classList.add('show'); setTimeout(function(){ ov.classList.add('hk'); },3300);
+  }
+  window.apxOpening=function(){ return ov.classList.contains('show') && !gone; };
+
+  // ---------- 2) sign-up: one page at a time ----------
+  setInterval(function(){
+    var s=$('setup3'); if(!s || getComputedStyle(s).display==='none') return;
+    var dots=$('s3dots'); if(!dots) return; var act=0; [].forEach.call(dots.children,function(d,i){ if(d.classList.contains('on')) act=i; });
+    ['s3a','s3b','s3c','s3d'].forEach(function(id,i){ var e=$(id); if(!e) return; var want=(i===act)?'block':'none'; if(e.style.display!==want) e.style.display=want; });
+  },150);
+
+  // ---------- 3) microphone prompt when they pick the voice ----------
+  function askMic(){ safe(function(){ if(window.__apxMicAsked) return; window.__apxMicAsked=true; navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){ st.getTracks().forEach(function(t){ t.stop(); }); }).catch(function(){}); }); }
+  document.addEventListener('click',function(e){ var t=e.target; if(t && t.closest && t.closest('#apxVsChips,#apxAcChips')) askMic(); },true);
+  setInterval(function(){ var c=$('apxAcChips'); if(c && !$('apxMicNote')){ var n=document.createElement('div'); n.id='apxMicNote'; n.textContent='🎤 Tap Allow when your browser asks, so you can talk to your AI.'; c.parentNode.insertBefore(n,c.nextSibling); } },500);
 })();
 
 /* ===== recolour: turn every navy blue in the app into charcoal, keep the gold ===== */
