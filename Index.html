@@ -4633,6 +4633,37 @@ html::after { content:''; position:fixed; inset:-20% 0 0 0; z-index:-1; pointer-
 .apxSd { width:min(260px,80%); aspect-ratio:1; opacity:.5; animation:sdSpin 40s linear infinite, sdGlow 4s ease-in-out infinite alternate; } #apxSideR .apxSd { animation-direction:reverse,alternate; }
 .apxSd svg { width:100%; height:100%; filter:drop-shadow(0 0 24px #d4a64a88); } @keyframes sdSpin { to{ transform:rotate(360deg); } } @keyframes sdGlow { from{ opacity:.25; } to{ opacity:.65; } }
 .apxSd.r2 { position:absolute; width:min(420px,120%); opacity:.18; animation-duration:70s,6s; }
+#s3d.apx1 #apxAiNameBox, #s3d.apx1 #apxAiHead, #s3d.apx1 > button.main:not(#apxGoalsNext) { display:none !important; }
+#s3d.apx2 > p:first-child, #s3d.apx2 #apxGoalChips, #s3d.apx2 #s3goal, #s3d.apx2 #apxGoalsNext { display:none !important; }
+#apxAiHead { color:#e8c45f; font-weight:800; margin:0 0 12px; text-align:center; }
+body #apxDock, body #apxWalkDock, body #apxMusDock, body #guideBtn, body #apxSideL, body #apxSideR { display:none !important; }
+#apxHelpFab { position:fixed; right:14px; bottom:calc(var(--apxNavH,70px) + 16px); z-index:100000; width:52px; height:52px; border-radius:50%; border:0; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#f6dd8a,#b8842a); box-shadow:0 4px 16px #000a,0 0 18px #d4a64a77; } #apxHelpFab svg { width:26px; height:26px; fill:none; stroke:#17120a; stroke-width:2.2; stroke-linecap:round; }
+body.apxSetup #apxHelpFab, body.apxSetup #apxHelpSheet { display:none !important; }
+#apxHelpSheet { position:fixed; right:14px; bottom:calc(var(--apxNavH,70px) + 80px); z-index:100001; display:none; flex-direction:column; gap:8px; padding:12px; width:min(300px,86vw); border-radius:16px; background:linear-gradient(#2a2110,#14100a); border:1px solid #d4a64a88; box-shadow:0 10px 40px #000c; } #apxHelpSheet.open { display:flex; }
+#apxHelpSheet button { border:0; border-radius:12px; padding:14px; font-weight:800; font-size:15px; text-align:left; color:#fff; background:#ffffff14; } #apxHelpSheet button.g { color:#17120a; background:linear-gradient(135deg,#f6dd8a,#b8842a); }
+html::before { background:radial-gradient(38vw 90vh at 0% 100%,#ff7a1a66,#0000 70%),radial-gradient(38vw 90vh at 100% 100%,#ff7a1a66,#0000 70%),radial-gradient(35vw 60vh at 0% 25%,#d4a64a55,#0000 70%),radial-gradient(35vw 60vh at 100% 25%,#d4a64a55,#0000 70%),radial-gradient(40vw 40vh at 50% 0%,#5a1a2866,#0000 70%),linear-gradient(135deg,#120d06,#1c1308 50%,#120d06) !important; background-size:100% 100% !important; animation:fireGlow 5s ease-in-out infinite alternate !important; }
+@keyframes fireGlow { from{ filter:brightness(.85); } to{ filter:brightness(1.3); } }
+html::after { display:none !important; }
+.apxEmb { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; } .apxEmb.in { position:absolute; z-index:0; }
+.apxEmb i { position:absolute; bottom:-16px; left:var(--x); width:var(--s); height:var(--s); border-radius:50%; background:radial-gradient(circle,#fff3c2,#ffa530 50%,#0000 75%); box-shadow:0 0 10px 3px #ff8a1f99; opacity:0; animation:emUp var(--d) linear var(--dl) infinite; }
+@keyframes emUp { 0%{ transform:translate(0,0) scale(1); opacity:0; } 10%{ opacity:1; } 100%{ transform:translate(var(--dx),-108vh) scale(.3); opacity:0; } }
+#apxFilm > .fStage, #apxFilm > .fTop, #apxTour > * { position:relative; z-index:1; } #apxFilm:not(.real) .apxEmb.in, #apxTour .apxEmb.in { display:block; } #apxFilm.real .apxEmb.in { display:none; }
+#apxFilm:not(.real) { background:radial-gradient(40vw 90vh at 0% 100%,#ff7a1a77,#0000 70%),radial-gradient(40vw 90vh at 100% 100%,#ff7a1a77,#0000 70%),radial-gradient(800px 560px at 50% -5%,#5a4010 0%,#0000 62%),#0c0a07 !important; }
+#apxTour { background:radial-gradient(40vw 90vh at 0% 100%,#ff7a1a77,#0000 70%),radial-gradient(40vw 90vh at 100% 100%,#ff7a1a77,#0000 70%),radial-gradient(800px 560px at 50% -5%,#5a4010 0%,#0000 62%),#0c0a07 !important; }
+header { background:linear-gradient(180deg,#241a09,#0d0a06) !important; border-bottom:1px solid #d4a64a55 !important; } #navBar { background:linear-gradient(0deg,#241a09,#0d0a06) !important; border-top:1px solid #d4a64a55 !important; }
+#apxOpen::before { content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(40vw 90vh at 0% 100%,#ff7a1a55,#0000 70%),radial-gradient(40vw 90vh at 100% 100%,#ff7a1a55,#0000 70%); }
+#apxHelpFab { display:none !important; }
+#apxIntroBtn3 { width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg,#f6dd8a,#d4a64a 55%,#9a6f1c) !important; border:0 !important; display:inline-flex !important; align-items:center; justify-content:center; padding:0 !important; flex:none; box-shadow:0 0 12px #d4a64a66; } #apxIntroBtn3 svg { width:18px; height:18px; fill:#0f1520; stroke:none; margin-left:2px; }
+body.apxSetup #apxIntroBtn3 { display:none !important; }
+#apxHelpSheet { bottom:auto !important; top:62px; right:10px; }
+.big { transition:transform .15s, box-shadow .2s; cursor:pointer; position:relative; overflow:hidden; } .big:active { transform:scale(.95); }
+.big::after { content:'\203A'; position:absolute; right:14px; top:12px; font-size:26px; font-weight:900; color:#e8c45f; opacity:.85; }
+.big.gold { animation:bigPulse 2.4s ease-in-out infinite; } @keyframes bigPulse { 0%,100%{ box-shadow:0 0 0 0 #f0c15a00; } 50%{ box-shadow:0 0 26px 3px #f0c15a99; } }
+.big .apxBI svg { animation:bigBob 2.6s ease-in-out infinite; } @keyframes bigBob { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-4px); } }
+.big::before { content:''; position:absolute; top:0; bottom:0; width:40%; left:-60%; background:linear-gradient(100deg,#0000,#ffffff22,#0000); animation:bigShine 4.5s ease-in-out infinite; pointer-events:none; } @keyframes bigShine { 0%,60%{ left:-60%; } 100%{ left:130%; } }
+#apxExtras { margin:14px 0 6px; } #apxExtras h4 { margin:0 0 8px; color:#e8c45f; letter-spacing:.12em; text-transform:uppercase; font-size:13px; }
+#apxExtras .xr { display:flex; flex-wrap:wrap; gap:8px; } #apxExtras button { border:1px solid #d4a64a55; border-radius:20px; padding:9px 14px; background:#161616; color:#eee; font-weight:800; font-size:14px; } #apxExtras button.on { background:linear-gradient(135deg,#f6dd8a,#b8842a); color:#17120a; border-color:#e8c45f; } #apxExtras button small { opacity:.75; font-weight:700; margin-left:4px; }
+@media (max-width:520px) { header .brand h1 { font-size:12px !important; letter-spacing:1px !important; } #apxMusicBtn3, #apxIntroBtn3 { width:32px !important; height:32px !important; } header { gap:4px !important; } header select { max-width:70px !important; } }
 </style>
 <script>
 
@@ -5123,8 +5154,8 @@ html::after { content:''; position:fixed; inset:-20% 0 0 0; z-index:-1; pointer-
     SpeechSynthesis.prototype.speak=function(u){
       try{
         var t=(u&&u.text)||'', m=/^Welcome, ([^.]+)\. Let us build something great\.?/.exec(t);
-        if(m){ u.text='Welcome, '+m[1]+'. Let us start a new journey.'; var pe=u.onend; u.onend=function(){ if(pe) pe.apply(this,arguments); setTimeout(function(){ if(!vis('setup3')&&!vis('setup')) appTalk(); },900); }; }
-        else if(/^Hi [^.]+\. I am .*Let us build your streak together/.test(t)){ var p2=u.onend; u.onend=function(){ if(p2) p2.apply(this,arguments); setTimeout(appTalk,800); }; }
+        if(false){ u.text='x'; var pe=u.onend; u.onend=function(){ if(pe) pe.apply(this,arguments); setTimeout(function(){ if(!vis('setup3')&&!vis('setup')) appTalk(); },900); }; }
+        else if(/^Hi [^.]+\. I am .*Let us build your streak together/.test(t)){ u.text='Let us start this journey.'; var p2=u.onend; u.onend=function(){ if(p2) p2.apply(this,arguments); setTimeout(appTalk,800); }; }
       }catch(e){}
       return prev.call(this,u);
     };
@@ -5258,8 +5289,8 @@ html::after { content:''; position:fixed; inset:-20% 0 0 0; z-index:-1; pointer-
    {k:'ask',t:'Ask AI',v:'Ask AI. Ask the helper anything about the app, or talk to it hands free.'},
    {k:'shop',t:'Shop',v:'Shop. Spend your XP on gold looks for your avatar.'},
    {k:'profile',t:'Profile and avatar',v:'Profile. Design your avatar, see your pet, and track your progress.'},
-   {k:'music',t:'Music',v:'Music. Open the music tab, pick a track you like, and it plays for as long as you want.'},
-   {k:'dock',t:'Settings',v:'Settings. Tap the little arrow on the side for tools, language, voice and music.'},
+   {k:'music',t:'Music',v:'Music. Tap the gold music button at the top, and pick a track you like.'},
+   {k:'dock',t:'Help',v:'Help. Tap the play button at the top to watch this intro again.'},
    {k:'end',t:'You are ready',v:'That is it. You are ready. Let us go.'}];
   var box=null, idx=0, timer=null, active=false, token=0, fin=null;
   function build(){ if(box) return; box=document.createElement('div'); box.id='apxFilm';
@@ -5268,7 +5299,7 @@ html::after { content:''; position:fixed; inset:-20% 0 0 0; z-index:-1; pointer-
   function hi(k){ var n=$('navBar'); if(!n) return; [].forEach.call(n.querySelectorAll('button'),function(b){ b.classList.toggle('apxHi',b.id==='nav_'+k); }); }
   function cleanup(){ safe(function(){ var m=$('apxMus'); if(m) m.classList.remove('open'); }); document.body.classList.remove('apxDockOpen'); hi('none'); var f=$('apxFilmFing'); if(f) f.className='fFing'; }
   function tap(el){ var f=$('apxFilmFing'); if(!f||!el) return; var r=el.getBoundingClientRect(); f.style.left=(r.left+r.width/2-22)+'px'; f.style.top=(r.top+r.height/2-22)+'px'; f.className='fFing go'; }
-  function end(){ if(!active) return; active=false; token++; clearTimeout(timer); safe(function(){ speechSynthesis.cancel(); }); cleanup(); if(box) box.classList.remove('show','real'); safe(function(){ localStorage.setItem('apex_walk_done','1'); }); safe(function(){ show('home'); }); window.scrollTo(0,0); safe(function(){ setTimeout(function(){ var n=(S&&S.name)||''; var u=new SpeechSynthesisUtterance('Hey '+(n||'there')+', this is your day one. If you keep going, you will earn XP, and you will get more XP to buy gold suits from the shop.'); u.lang='en-US'; speechSynthesis.cancel(); setTimeout(function(){ speechSynthesis.speak(u); },250); },700); }); }
+  function end(){ if(!active) return; active=false; token++; clearTimeout(timer); safe(function(){ speechSynthesis.cancel(); }); cleanup(); if(box) box.classList.remove('show','real'); safe(function(){ localStorage.setItem('apex_walk_done','1'); }); safe(function(){ show('home'); }); window.scrollTo(0,0); safe(function(){ setTimeout(function(){ var n=(S&&S.name)||''; var u=new SpeechSynthesisUtterance('Welcome, '+(n||'champion')+'. This is your day one. If you keep going like that, you will earn XP, and you will get more XP to buy gold suits from the shop.'); u.lang='en-US'; speechSynthesis.cancel(); setTimeout(function(){ speechSynthesis.speak(u); },250); },700); }); }
   function step(){
     if(!active) return; if(idx>=SC.length){ end(); return; }
     var sc=SC[idx], my=++token; cleanup();
@@ -5279,7 +5310,7 @@ html::after { content:''; position:fixed; inset:-20% 0 0 0; z-index:-1; pointer-
     else {
       box.classList.add('real'); stage.innerHTML='';
       if(sc.k==='music'){ safe(function(){ show('home'); }); setTimeout(function(){ var b=$('apxMusDock'); document.body.classList.add('apxDockOpen'); setTimeout(function(){ if(my!==token) return; tap($('apxMusicBtn3')); setTimeout(function(){ if(my!==token) return; document.body.classList.remove('apxDockOpen'); var m=$('apxMus'); if(m){ m.classList.add('open'); } try{ if(window.apxMusic&&!apxMusic.isOn()) apxMusic.toggle(); }catch(e){} },900); },400); },100); }
-      else if(sc.k==='dock'){ safe(function(){ show('home'); }); setTimeout(function(){ if(my!==token) return; tap($('apxDock')); setTimeout(function(){ if(my!==token) return; document.body.classList.add('apxDockOpen'); },700); },200); }
+      else if(sc.k==='dock'){ safe(function(){ show('home'); }); setTimeout(function(){ if(my!==token) return; tap($('apxIntroBtn3')); setTimeout(function(){ if(my!==token) return; document.body.classList.add('apxDockOpen'); },700); },200); }
       else if(sc.k==='end'){ safe(function(){ show('home'); }); box.classList.remove('real'); stage.innerHTML='<div class="fScene"><div class="fLogo"><svg viewBox="0 0 64 64"><polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="none" stroke="#d4a64a" stroke-width="3.5"/><path d="M20 44 L32 17 L44 44 M25 36 H39" fill="none" stroke="#d4a64a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="fBig">LET US GO</div></div>'; }
       else { safe(function(){ show(sc.k); }); setTimeout(function(){ if(my!==token) return; hi(sc.k); tap($('nav_'+sc.k)); },500); }
     }
@@ -5307,7 +5338,7 @@ html::after { content:''; position:fixed; inset:-20% 0 0 0; z-index:-1; pointer-
   SpeechSynthesis.prototype.speak=function(u){
     try{
       if(u && u.text && !u.__apxChunk){
-        var now=Date.now(), k=u.text; if(seen[k] && now-seen[k]<2500) return; seen[k]=now;
+        var now=Date.now(), k=u.text; if(/^Streak \d+\. Well done/.test(k)){ safe(function(){ if(u.onend) setTimeout(u.onend,50); }); return; } if(seen[k] && now-seen[k]<2500) return; seen[k]=now;
         // 2) intro video: move on when the voice ends, close when the last line ends
         if(vis('apxTour')){ var h=safe(function(){ return $('apxTourScene').querySelector('h2').textContent; });
           if(h && k.indexOf(h)===0){ var pe=u.onend; u.onend=function(){ if(pe) pe.apply(this,arguments); setTimeout(function(){ var h2=safe(function(){ return $('apxTourScene').querySelector('h2').textContent; }); if(vis('apxTour') && h2===h){ var nb=$('apxTourNext'); if(nb) nb.click(); } },700); }; } }
@@ -5362,7 +5393,7 @@ html::after { content:''; position:fixed; inset:-20% 0 0 0; z-index:-1; pointer-
   setInterval(function(){
     var s=$('setup3'); if(!s || getComputedStyle(s).display==='none') return;
     var dots=$('s3dots'); if(!dots) return; var act=0; [].forEach.call(dots.children,function(d,i){ if(d.classList.contains('on')) act=i; });
-    ['s3a','s3b','s3c','s3d'].forEach(function(id,i){ var e=$(id); if(!e) return; var want=(i===act)?'block':'none'; if(e.style.display!==want) e.style.display=want; });
+    ['s3a','s3b','s3c','s3d','s3d'].forEach(function(id,i){ var e=$(id); if(!e) return; var want=(id===['s3a','s3b','s3c','s3d','s3d'][act])?'block':'none'; if(e.style.display!==want) e.style.display=want; });
   },150);
 
   // ---------- 3) microphone prompt when they pick the voice ----------
@@ -5401,7 +5432,7 @@ html::after { content:''; position:fixed; inset:-20% 0 0 0; z-index:-1; pointer-
    logo:'<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M8 16l4-9 4 9M9.6 13h4.8"/>'
   };
   function svg(k){ return '<svg viewBox="0 0 24 24">'+(P[k]||P.logo)+'</svg>'; }
-  var MAP=[[/check in/,'flame'],[/habit/,'check'],[/calendar/,'cal'],[/chest/,'gift'],[/language/,'globe'],[/career/,'brief'],[/skill/,'bolt'],[/planner|study/,'book'],[/training|workout/,'dumb'],[/nutrition|meal|food/,'leaf'],[/sleep/,'moon'],[/video/,'play'],[/explore|city|travel/,'map'],[/news/,'news'],[/focus|timer/,'timer'],[/goal/,'target'],[/profile|character/,'user'],[/review/,'review'],[/notes/,'notes'],[/streak/,'flame'],[/shop|store/,'trophy'],[/music/,'music']];
+  var MAP=[[/check(ed)? in/,'flame'],[/habit/,'check'],[/calendar/,'cal'],[/chest/,'gift'],[/language/,'globe'],[/career/,'brief'],[/skill/,'bolt'],[/planner|study/,'book'],[/training|workout/,'dumb'],[/nutrition|meal|food/,'leaf'],[/sleep/,'moon'],[/video/,'play'],[/explore|city|travel/,'map'],[/news/,'news'],[/focus|timer/,'timer'],[/goal/,'target'],[/profile|character/,'user'],[/review/,'review'],[/notes/,'notes'],[/streak/,'flame'],[/shop|store/,'trophy'],[/music/,'music']];
   function iconFor(t){ t=(t||'').toLowerCase(); for(var i=0;i<MAP.length;i++) if(MAP[i][0].test(t)) return MAP[i][1]; return 'logo'; }
   function decorate(){
     [].forEach.call(document.querySelectorAll('.big'),function(b){ if(b.querySelector('.apxBI')||b.querySelector('button,input')) return; var t=(b.textContent||'').trim(); if(!t || t.length>60) return; var i=document.createElement('i'); i.className='apxBI'; i.innerHTML=svg(iconFor(t)); b.insertBefore(i,b.firstChild); });
@@ -5526,6 +5557,57 @@ html::after { content:''; position:fixed; inset:-20% 0 0 0; z-index:-1; pointer-
   function mk(id){ var d=document.createElement('div'); d.id=id; d.innerHTML='<div class="apxSd r2">'+H+'</div><div class="apxSd">'+H+'</div>'; document.body.appendChild(d); }
   function go(){ if(!document.getElementById('apxSideL')){ mk('apxSideL'); mk('apxSideR'); } }
   if(document.body) go(); else document.addEventListener('DOMContentLoaded',go);
+})();
+
+(function(){
+  function safe(f){ try{ return f(); }catch(e){ return null; } }
+  function $(i){ return document.getElementById(i); }
+  // embers
+  function emb(cls){ var d=document.createElement('div'); d.className='apxEmb'+(cls?' '+cls:''); var h=''; for(var i=0;i<46;i++){ var side=Math.random(), x=side<.42?Math.random()*24:(side<.84?76+Math.random()*24:24+Math.random()*52), s=3+Math.random()*6; h+='<i style="--x:'+x.toFixed(1)+'%;--s:'+s.toFixed(1)+'px;--d:'+(5+Math.random()*7).toFixed(1)+'s;--dl:-'+(Math.random()*10).toFixed(1)+'s;--dx:'+((Math.random()-.5)*120).toFixed(0)+'px"></i>'; } d.innerHTML=h; return d; }
+  safe(function(){ if(!document.querySelector('html > body > .apxEmb') && !document.querySelector('body > .apxEmb')) document.body.insertBefore(emb(''),document.body.firstChild); });
+  setInterval(function(){ ['apxFilm','apxTour'].forEach(function(id){ var b=$(id); if(b && !b.querySelector('.apxEmb.in')) b.insertBefore(emb('in'),b.firstChild); }); },700);
+  // help button
+  var fab=document.createElement('button'); fab.id='apxHelpFab'; fab.type='button'; fab.setAttribute('aria-label','Help'); fab.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.4-1 .9-1 1.700M12 17h.01"/></svg>'; document.body.appendChild(fab);
+  var sh=document.createElement('div'); sh.id='apxHelpSheet'; sh.innerHTML='<button type="button" class="g" id="apxHpIntro">&#9654; Watch the intro again</button><button type="button" id="apxHpHelp">How does this app work?</button><button type="button" id="apxHpX">Close</button>'; document.body.appendChild(sh);
+  fab.onclick=function(){ sh.classList.toggle('open'); };
+  $('apxHpX').onclick=function(){ sh.classList.remove('open'); };
+  $('apxHpIntro').onclick=function(){ sh.classList.remove('open'); safe(function(){ window.apxWalk.start(); }); };
+  $('apxHpHelp').onclick=function(){ sh.classList.remove('open'); safe(function(){ window.guideSpeak(); }); };
+  setInterval(function(){ var f=$('apxFilm'),t=$('apxTour'),o=$('apxOpen'); var hide=(f&&f.classList.contains('show'))||(t&&t.classList.contains('show'))||(o&&getComputedStyle(o).display!=='none'); fab.style.visibility=hide?'hidden':'visible'; if(hide) sh.classList.remove('open'); },400);
+  // sign-up: goals and AI helper on separate pages
+  var sub=1;
+  function dotsSet(){ var s=$('setup3'), d=$('s3d'); if(!s||!d||d.style.display==='none') return; var dots=$('s3dots'); if(dots && dots.children.length<5) dots.appendChild(document.createElement('span')); var on=sub===2?4:3; [].forEach.call(dots.children,function(x,i){ var w=i===on?'on':''; if(x.className!==w) x.className=w; }); d.classList.toggle('apx1',sub===1); d.classList.toggle('apx2',sub===2); }
+  function setup(){ var d=$('s3d'); if(!d||d.__v7) return; var ai=$('apxAiNameBox'), st=d.querySelector('button.main'); if(!ai||!st) return; d.__v7=1; var nb=document.createElement('button'); nb.className='main'; nb.id='apxGoalsNext'; nb.type='button'; nb.textContent='Next'; nb.style.cssText=st.style.cssText; st.parentNode.insertBefore(nb,st); var h=document.createElement('p'); h.id='apxAiHead'; h.textContent='Last step: meet your AI helper.'; ai.parentNode.insertBefore(h,ai); nb.onclick=function(){ sub=2; dotsSet(); var s=$('setup3'); if(s) s.scrollTop=0; }; }
+  safe(function(){ var o=window.s3show; if(typeof o==='function'){ window.s3show=function(id){ if(id==='s3d') sub=1; var r=o.apply(this,arguments); safe(dotsSet); return r; }; } });
+  setInterval(function(){ setup(); dotsSet(); },150);
+  // keep speech running while the sign-up pages change
+  var C=SpeechSynthesis.prototype.cancel; SpeechSynthesis.prototype.cancel=function(){ if(document.body.classList.contains('apxSetup')) return; return C.apply(this,arguments); };
+})();
+
+(function(){
+  function safe(f){ try{ return f(); }catch(e){ return null; } }
+  function $(i){ return document.getElementById(i); }
+  // top bar: replay-intro button next to music
+  var PLAY='<svg viewBox="0 0 24 24"><path d="M7 4.500v15l13-7.500z"/></svg>';
+  var ib=document.createElement('button'); ib.id='apxIntroBtn3'; ib.type='button'; ib.setAttribute('aria-label','Watch the intro'); ib.innerHTML=PLAY; ib.onclick=function(e){ e.stopPropagation(); var s=$('apxHelpSheet'); if(s) s.classList.toggle('open'); };
+  setInterval(function(){ var m=$('apxMusicBtn3'); if(m && ib.previousElementSibling!==m) m.insertAdjacentElement('afterend',ib); var f=$('apxFilm'),t=$('apxTour'); var hide=(f&&f.classList.contains('show'))||(t&&t.classList.contains('show')); ib.style.visibility=hide?'hidden':'visible'; },500);
+  // extras for the avatar
+  var X=[['x_headband','Headband',0],['x_earring','Earring',0],['x_scar','Scar',0],['x_paint','War paint',0],['x_phones','Headphones',120],['x_grill','Gold grill',150],['x_patch','Eye patch',100],['x_tat','Neck tattoo',80],['x_crown','Gold crown',600]];
+  var D={
+   x_headband:'<path d="M64 68 Q100 58 136 68 L136 77 Q100 67 64 77Z" fill="#c8323f"/><path d="M64 72 Q100 62 136 72" stroke="#f0c15a" stroke-width="1.4" fill="none"/>',
+   x_earring:'<circle cx="64" cy="103" r="3.6" fill="#f0c15a" stroke="#9a6f1c" stroke-width="1.2"/>',
+   x_scar:'<path d="M110 70 L121 99" stroke="#9b4a3c" stroke-width="2.6" stroke-linecap="round"/><path d="M112 80 L119 78 M115 89 L122 86" stroke="#9b4a3c" stroke-width="1.6" stroke-linecap="round"/>',
+   x_paint:'<path d="M69 98 L84 104 M69 106 L84 112 M131 98 L116 104 M131 106 L116 112" stroke="#d4a64a" stroke-width="3.2" stroke-linecap="round"/>',
+   x_phones:'<path d="M61 90 Q60 36 100 36 Q140 36 139 90" fill="none" stroke="#1b1b1f" stroke-width="6" stroke-linecap="round"/><rect x="53" y="82" width="15" height="28" rx="6" fill="#d4a64a" stroke="#1b1b1f" stroke-width="2"/><rect x="132" y="82" width="15" height="28" rx="6" fill="#d4a64a" stroke="#1b1b1f" stroke-width="2"/>',
+   x_grill:'<rect x="90" y="117" width="20" height="6.500" rx="2.500" fill="#f0c15a" stroke="#9a6f1c" stroke-width="1"/><path d="M95 117v6.500M100 117v6.500M105 117v6.500" stroke="#9a6f1c" stroke-width=".8"/>',
+   x_patch:'<path d="M70 76 L128 102" stroke="#111" stroke-width="2.600"/><ellipse cx="115" cy="91" rx="11" ry="8.500" fill="#111" stroke="#333" stroke-width="1"/>',
+   x_tat:'<path d="M92 126 Q100 137 108 126 M92 136 Q100 147 108 136" stroke="#243553" stroke-width="2.200" fill="none" stroke-linecap="round"/>',
+   x_crown:'<path d="M66 54 L72 28 L88 44 L100 22 L112 44 L128 28 L134 54Z" fill="#f0c15a" stroke="#9a6f1c" stroke-width="2.200" stroke-linejoin="round"/><circle cx="100" cy="30" r="3" fill="#c8323f"/><circle cx="76" cy="38" r="2.500" fill="#2f8f5a"/><circle cx="124" cy="38" r="2.500" fill="#2f8f5a"/>'
+  };
+  var A3=window.apxAv;
+  if(typeof A3==='function'){ window.apxAv=function(s){ var o=A3(s); try{ var ex=(s&&s.extras)||[]; if(ex.length){ var add=''; ex.forEach(function(k){ if(D[k]) add+=D[k]; }); o=o.replace(/<\/svg>\s*$/,add+'</svg>'); } }catch(e){} return o; }; window.charSvg=function(){ return window.apxAv(S3); }; }
+  var RC=window.renderCharControls;
+  if(typeof RC==='function'){ window.renderCharControls=function(c,st){ var r=RC.apply(this,arguments); safe(function(){ var box=$(c); if(!box) return; var old=box.querySelector('#apxExtras'); if(old) old.remove(); var d=document.createElement('div'); d.id='apxExtras'; var h='<h4>Extras</h4><div class="xr">'; var ex=S3.extras||[]; X.forEach(function(x){ var own=!x[2]||(S3.owned&&S3.owned.indexOf(x[0])>-1); h+='<button type="button" data-x="'+x[0]+'" class="'+(ex.indexOf(x[0])>-1?'on':'')+'">'+x[1]+(own?'':'<small>'+x[2]+' XP</small>')+'</button>'; }); d.innerHTML=h+'</div>'; box.appendChild(d); d.onclick=function(e){ var b=e.target.closest('[data-x]'); if(!b) return; var k=b.getAttribute('data-x'), it=X.filter(function(x){ return x[0]===k; })[0]; S3.extras=S3.extras||[]; S3.owned=S3.owned||[]; var own=!it[2]||S3.owned.indexOf(k)>-1; if(!own){ if(S.xp<it[2]){ b.textContent='Need '+(it[2]-S.xp)+' more XP'; return; } S.xp-=it[2]; S3.owned.push(k); safe(save); } var i=S3.extras.indexOf(k); if(i>-1) S3.extras.splice(i,1); else S3.extras.push(k); safe(save3); safe(function(){ var e2=$(st); if(e2) e2.innerHTML=window.apxAv(S3); }); safe(renderBadge); window.renderCharControls(c,st); }; }); return r; }; }
 })();
 
 /* ===== recolour: turn every navy blue in the app into charcoal, keep the gold ===== */
