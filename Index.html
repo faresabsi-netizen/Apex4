@@ -4589,6 +4589,50 @@ body:not(.apxDockOpen) #apxMusDock, body:not(.apxDockOpen) #apxWalkDock, body:no
 .apxH2L svg { fill:none; stroke:url(#apxGoldG); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 .apxStreak { display:flex; align-items:center; gap:3px; } .apxStreak svg { width:20px; height:20px; filter:drop-shadow(0 0 5px #f0a03088); } .apxStreak b { font-size:20px; font-weight:900; color:#fff; } .apxStreak i { font-style:normal; font-size:10px; color:#e8c45f; letter-spacing:.08em; text-transform:uppercase; margin-top:6px; }
 .apxSep { width:1px; align-self:stretch; background:#d4a64a55; margin:4px 2px; }
+#apxOpen .eq { top:0 !important; bottom:0 !important; height:auto !important; display:block !important; padding:0 !important; opacity:.9; }
+#apxOpen .eqc { position:absolute; top:0; bottom:0; width:34px; display:flex; flex-direction:column; justify-content:center; gap:7px; pointer-events:none; } #apxOpen .eqc.l { left:0; } #apxOpen .eqc.r { right:0; align-items:flex-end; }
+#apxOpen .eqc i { display:block; flex:none; width:100%; max-width:none; height:7px; border-radius:0 4px 4px 0; background:linear-gradient(90deg,#e0583f,#e8c45f); transform-origin:left; animation:oEqX .8s ease-in-out infinite alternate; }
+#apxOpen .eqc.r i { border-radius:4px 0 0 4px; transform-origin:right; background:linear-gradient(270deg,#e0583f,#e8c45f); }
+@keyframes oEqX { from{ transform:scaleX(.15); } to{ transform:scaleX(1); } }
+svg[viewBox="0 0 200 240"] { animation:apxAvPop .55s cubic-bezier(.2,1.4,.4,1) both; filter:drop-shadow(0 0 14px #d4a64a44); } @keyframes apxAvPop { 0%{ transform:scale(.86) translateY(10px); opacity:.2; } 100%{ transform:scale(1) translateY(0); opacity:1; } }
+#apxTour { background:radial-gradient(800px 560px at 50% -5%,#4a360d 0%,#0000 62%),radial-gradient(700px 600px at 50% 105%,#3a0f18 0%,#0000 62%),#0a0a0a !important; overflow:hidden; }
+#apxTour::before, #apxTour::after { content:''; position:absolute; inset:-50% 0 0 0; pointer-events:none; background-image:radial-gradient(2px 2px at 10% 20%,#f6dd8a,#0000),radial-gradient(3px 3px at 30% 70%,#e8c45f,#0000),radial-gradient(2px 2px at 55% 40%,#f6dd8a,#0000),radial-gradient(3px 3px at 75% 85%,#e8c45f,#0000),radial-gradient(2px 2px at 90% 30%,#f6dd8a,#0000),radial-gradient(2px 2px at 20% 90%,#e8c45f,#0000); background-size:100% 50%; opacity:.55; animation:tSp 9s linear infinite; }
+#apxTour::after { animation-duration:14s; opacity:.3; transform:scale(1.4); } @keyframes tSp { from{ transform:translateY(0); } to{ transform:translateY(50%); } }
+#apxTour > * { position:relative; z-index:1; }
+#apxTour .scene { max-width:760px; width:100%; margin:0 auto; } #apxTour .art { max-width:560px !important; min-height:240px !important; transform:scale(1.12); }
+#apxTour h2 { font-size:clamp(32px,7vw,46px) !important; background:linear-gradient(90deg,#fff,#f6dd8a 60%,#d4a64a) !important; -webkit-background-clip:text !important; background-clip:text !important; } #apxTour p { max-width:520px !important; font-size:clamp(17px,3.4vw,21px) !important; }
+#apxTour .foot button, #apxTour .foot .go { background:linear-gradient(135deg,#f6dd8a,#b8842a) !important; color:#17120a !important; }
+#apxMusDock { right:auto !important; left:5px !important; top:calc(50% - 24px) !important; }
+#apxFilm { background:radial-gradient(800px 560px at 50% -5%,#4a360d 0%,#0000 62%),radial-gradient(700px 600px at 50% 105%,#3a0f18 0%,#0000 62%),#0a0a0a !important; overflow:hidden; } #apxFilm.real { background:transparent !important; }
+#apxFilm:not(.real)::before { content:''; position:absolute; inset:-50% 0 0 0; pointer-events:none; background-image:radial-gradient(2px 2px at 10% 20%,#f6dd8a,#0000),radial-gradient(3px 3px at 30% 70%,#e8c45f,#0000),radial-gradient(2px 2px at 55% 40%,#f6dd8a,#0000),radial-gradient(3px 3px at 75% 85%,#e8c45f,#0000),radial-gradient(2px 2px at 90% 30%,#f6dd8a,#0000); background-size:100% 50%; opacity:.5; animation:tSp 9s linear infinite; }
+#apxFilm .fPh { width:min(90vw,440px) !important; min-height:360px !important; padding:34px 26px !important; border:2px solid #d4a64a88 !important; background:linear-gradient(#2b2416,#14110a) !important; box-shadow:0 20px 60px #000c, 0 0 40px #d4a64a33 !important; }
+#apxFilm .fPh h4 { font-size:20px !important; color:#e8c45f !important; } #apxFilm .fFld { font-size:26px !important; height:34px !important; padding:16px !important; } #apxFilm .fGb { font-size:20px !important; padding:18px !important; } #apxFilm .fChip { font-size:18px !important; padding:11px 16px !important; }
+#apxFilm .fPet { width:96px !important; height:96px !important; } #apxFilm .fPet svg { width:76px !important; height:76px !important; } #apxFilm .fCap b { font-size:clamp(26px,6vw,38px) !important; }
+#apxFilm .fFld { display:flex !important; align-items:center; justify-content:center; } #apxFilm .fTy { line-height:34px !important; height:34px !important; font-size:26px; font-weight:800; }
+#apxFilm.real .fTop { background:linear-gradient(#000d,#0000) !important; } #apxFilm.real .fCap { background:linear-gradient(#000d 0%,#000a 60%,#0000 100%) !important; padding:10px 18px 34px !important; top:44px !important; pointer-events:none; }
+#apxFilm.real .fCap b { font-size:clamp(20px,5vw,28px) !important; text-shadow:0 2px 12px #000; }
+body #apxMusDock { display:none !important; }
+#apxFilm.real .fCap { top:auto !important; bottom:84px !important; background:linear-gradient(#0000,#000d 45%) !important; padding:34px 18px 12px !important; text-align:center !important; }
+#apxMus { background:radial-gradient(600px 400px at 50% -10%,#3b2c0c 0%,#0000 70%),#0c0c0c !important; }
+#apxMus .mh b { letter-spacing:.2em; text-transform:uppercase; color:#e8c45f; }
+#apxMusQ { width:100%; box-sizing:border-box; margin:0 0 12px; padding:13px 16px 13px 42px; border-radius:26px; border:1px solid #d4a64a66; background:#141414 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d4a64a' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M21 21l-5-5'/></svg>") no-repeat 14px center/20px; color:#fff; font-size:16px; outline:none; } #apxMusQ:focus { border-color:#e8c45f; box-shadow:0 0 16px #d4a64a44; }
+#apxMus .mt { border:1px solid #d4a64a44 !important; border-radius:14px !important; background:linear-gradient(#1c1810,#111) !important; } #apxMus .mt.now { border-color:#e8c45f !important; box-shadow:0 0 18px #d4a64a55; }
+#apxMusNo { display:none; color:#9aa0a8; text-align:center; padding:14px; font-size:14px; }
+html { background:#07060a !important; min-height:100%; }
+body { background:transparent !important; position:relative; }
+html::before { content:''; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:radial-gradient(60vw 60vh at 0% 20%,#6b4a0f55,#0000 70%),radial-gradient(60vw 60vh at 100% 80%,#6b4a0f55,#0000 70%),radial-gradient(40vw 40vh at 50% 0%,#3a0f1844,#0000 70%),linear-gradient(135deg,#0a0907,#14100a 50%,#0a0907); animation:gBg 14s ease-in-out infinite alternate; background-size:140% 140%,140% 140%,100% 100%,100% 100%; }
+@keyframes gBg { from{ background-position:0 0,100% 100%,50% 0,0 0; } to{ background-position:30% 20%,70% 80%,50% 0,0 0; } }
+html::after { content:''; position:fixed; inset:-20% 0 0 0; z-index:-1; pointer-events:none; opacity:.7;
+  background-image:radial-gradient(2px 2px at 6% 20%,#f6dd8a,#0000),radial-gradient(3px 3px at 12% 60%,#e8c45f,#0000),radial-gradient(2px 2px at 4% 85%,#f6dd8a,#0000),radial-gradient(2px 2px at 18% 40%,#e8c45f,#0000),radial-gradient(3px 3px at 94% 25%,#f6dd8a,#0000),radial-gradient(2px 2px at 88% 70%,#e8c45f,#0000),radial-gradient(2px 2px at 96% 90%,#f6dd8a,#0000),radial-gradient(3px 3px at 82% 45%,#e8c45f,#0000);
+  background-size:100% 60%; animation:gSp 12s linear infinite; }
+@keyframes gSp { from{ transform:translateY(0); } to{ transform:translateY(60%); } }
+#apxSideL, #apxSideR { position:fixed; top:0; bottom:0; width:calc((100vw - 460px)/2); min-width:0; z-index:-1; pointer-events:none; display:none; align-items:center; justify-content:center; overflow:hidden; }
+#apxSideL { left:0; } #apxSideR { right:0; }
+@media (min-width:640px) { #apxSideL, #apxSideR { display:flex; } }
+.apxSd { width:min(260px,80%); aspect-ratio:1; opacity:.5; animation:sdSpin 40s linear infinite, sdGlow 4s ease-in-out infinite alternate; } #apxSideR .apxSd { animation-direction:reverse,alternate; }
+.apxSd svg { width:100%; height:100%; filter:drop-shadow(0 0 24px #d4a64a88); } @keyframes sdSpin { to{ transform:rotate(360deg); } } @keyframes sdGlow { from{ opacity:.25; } to{ opacity:.65; } }
+.apxSd.r2 { position:absolute; width:min(420px,120%); opacity:.18; animation-duration:70s,6s; }
 </style>
 <script>
 
@@ -5075,7 +5119,7 @@ body:not(.apxDockOpen) #apxMusDock, body:not(.apxDockOpen) #apxWalkDock, body:no
     var prev=SpeechSynthesis.prototype.speak, talked=false;
     function vis(id){ var e=$(id); if(!e) return false; var c=getComputedStyle(e); return c.display!=='none' && c.visibility!=='hidden' && e.getClientRects().length>0; }
     var TALK='This is Apex World. Check in every day to keep your streak alive. Tick your tasks in Daily, learn languages, follow football, and ask the helper anything. Earn XP to unlock gold looks in the shop. Let us go.';
-    function appTalk(){ if(talked) return; talked=true; safe(function(){ var seen=false; try{ seen=localStorage.getItem('apex_walk_done')==='1'; }catch(e){} if(window.apxWalk && !seen) window.apxWalk.start(); else window.speak(TALK); }); }
+    function appTalk(){ if(talked) return; talked=true; safe(function(){ var seen=false; try{ seen=localStorage.getItem('apex_walk_done')==='1'; }catch(e){} if(window.apxWalk && (!seen || window.__apxNew)) window.apxWalk.start(); else window.speak(TALK); }); }
     SpeechSynthesis.prototype.speak=function(u){
       try{
         var t=(u&&u.text)||'', m=/^Welcome, ([^.]+)\. Let us build something great\.?/.exec(t);
@@ -5234,7 +5278,7 @@ body:not(.apxDockOpen) #apxMusDock, body:not(.apxDockOpen) #apxWalkDock, body:no
     if(sc.m){ box.classList.remove('real'); stage.innerHTML='<div class="fScene">'+sc.h()+'</div>'; }
     else {
       box.classList.add('real'); stage.innerHTML='';
-      if(sc.k==='music'){ safe(function(){ show('home'); }); setTimeout(function(){ var b=$('apxMusDock'); document.body.classList.add('apxDockOpen'); setTimeout(function(){ if(my!==token) return; tap($('apxMusDock')); setTimeout(function(){ if(my!==token) return; document.body.classList.remove('apxDockOpen'); var m=$('apxMus'); if(m){ m.classList.add('open'); } try{ if(window.apxMusic&&!apxMusic.isOn()) apxMusic.toggle(); }catch(e){} },900); },400); },100); }
+      if(sc.k==='music'){ safe(function(){ show('home'); }); setTimeout(function(){ var b=$('apxMusDock'); document.body.classList.add('apxDockOpen'); setTimeout(function(){ if(my!==token) return; tap($('apxMusicBtn3')); setTimeout(function(){ if(my!==token) return; document.body.classList.remove('apxDockOpen'); var m=$('apxMus'); if(m){ m.classList.add('open'); } try{ if(window.apxMusic&&!apxMusic.isOn()) apxMusic.toggle(); }catch(e){} },900); },400); },100); }
       else if(sc.k==='dock'){ safe(function(){ show('home'); }); setTimeout(function(){ if(my!==token) return; tap($('apxDock')); setTimeout(function(){ if(my!==token) return; document.body.classList.add('apxDockOpen'); },700); },200); }
       else if(sc.k==='end'){ safe(function(){ show('home'); }); box.classList.remove('real'); stage.innerHTML='<div class="fScene"><div class="fLogo"><svg viewBox="0 0 64 64"><polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="none" stroke="#d4a64a" stroke-width="3.5"/><path d="M20 44 L32 17 L44 44 M25 36 H39" fill="none" stroke="#d4a64a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="fBig">LET US GO</div></div>'; }
       else { safe(function(){ show(sc.k); }); setTimeout(function(){ if(my!==token) return; hi(sc.k); tap($('nav_'+sc.k)); },500); }
@@ -5244,7 +5288,7 @@ body:not(.apxDockOpen) #apxMusDock, body:not(.apxDockOpen) #apxWalkDock, body:no
     var minT=Date.now()+4500;
     function after(){ var w=Math.max(500,minT-Date.now()); setTimeout(next,w); }
     timer=setTimeout(next,16000);
-    safe(function(){ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(sc.v); u.lang='en-US'; u.rate=1; u.onend=function(){ after(); }; u.onerror=function(){ if(my===token) setTimeout(next,6500); }; speechSynthesis.speak(u); });
+    safe(function(){ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(sc.v); u.lang='en-US'; u.rate=1; u.onend=function(){ after(); }; u.onerror=function(){ if(my===token) setTimeout(next,6500); }; setTimeout(function(){ if(my===token&&active){ speechSynthesis.speak(u); try{ speechSynthesis.resume(); }catch(e){} } },280); });
   }
   function start(){ build(); if(active) return; active=true; idx=0; box.classList.add('show'); setTimeout(step,300); }
   window.apxWalk={start:start,end:end,active:function(){ return active; }};
@@ -5447,6 +5491,39 @@ body:not(.apxDockOpen) #apxMusDock, body:not(.apxDockOpen) #apxWalkDock, body:no
   }catch(e){} }
   var R=window.renderBadge; if(typeof R==='function'){ window.renderBadge=function(){ var r=R.apply(this,arguments); try{ var b=document.querySelector('.bnum')&&document.querySelector('.bnum').parentNode.parentNode; if(b) b.removeAttribute('data-apxb'); }catch(e){} fix(); return r; }; }
   setInterval(fix,1000); fix();
+})();
+
+(function(){
+  setInterval(function(){ try{
+    var e=document.querySelector('#apxOpen .eq'); if(e && !e.querySelector('.eqc')){ var it=[].slice.call(e.children), l=document.createElement('div'), r=document.createElement('div'); l.className='eqc l'; r.className='eqc r'; it.forEach(function(x,i){ (i%2?r:l).appendChild(x); }); e.appendChild(l); e.appendChild(r); }
+    // plain base look while no outfit is chosen (not bare)
+  }catch(x){} },400);
+  var A2=window.apxAv; if(typeof A2==='function'){
+    window.apxAv=function(s){ var o=A2(s); try{ if(!s||!s.outStyle||s.outStyle==='None'){ o=o.split('fill="#4a5266"').join('fill="#262a33"'); o=o.replace(/<path d="M82 146 Q100 178 118 146Z" fill="[^"]+"\/>/,'<path d="M82 146 Q100 178 118 146Z" fill="#262a33"/><path d="M80 146 Q100 172 120 146" fill="none" stroke="#d4a64a" stroke-width="2.6" stroke-linecap="round"/>'); } }catch(e){} return o; };
+    window.charSvg=function(){ return window.apxAv(S3); };
+  }
+})();
+
+(function(){
+  var ran=false;
+  try{ var W=window.apxWalk; if(W){ var st=W.start; W.start=function(){ ran=true; return st.apply(this,arguments); }; } }catch(e){}
+  try{ var o=window.s3finish; if(typeof o==='function'){ window.s3finish=function(){ window.__apxNew=true; var r=o.apply(this,arguments); setTimeout(function(){ try{ if(window.apxWalk && !ran && !window.apxWalk.active()) window.apxWalk.start(); }catch(e){} },9000); return r; }; } }catch(e){}
+})();
+
+(function(){
+  function $(i){ return document.getElementById(i); }
+  var TAG={entrance:'power gym workout strong deep masculine focus motivation apex theme heartbeat',flow:'calm relax soft pads chill sleep',calm:'calm morning guitar soft acoustic',dream:'dream pads bells float chill',night:'night lofi lo-fi mellow chill study late',ocean:'ocean sea waves nature water sleep',rain:'rain gentle nature sleep study',focus:'focus study deep work hum concentrate',piano:'piano soft gentle classical',bowls:'bowls meditation singing yoga zen',wind:'wind breeze nature quiet',sunrise:'sunrise warm bright happy morning',stars:'stars bells twinkle night space'};
+  var hb=$('apxMusicBtn3'), db=$('apxMusDock');
+  function wire(){ hb=$('apxMusicBtn3'); db=$('apxMusDock'); if(hb && !hb.__v5){ hb.__v5=1; hb.onclick=function(e){ e.stopPropagation(); if(db) db.click(); }; hb.setAttribute('aria-label','Music'); } var mb=document.querySelector('#apxMus .mb'), l=$('apxMusList'); if(mb && l && !$('apxMusQ')){ var q=document.createElement('input'); q.id='apxMusQ'; q.type='search'; q.placeholder='Search music: gym, sleep, study, rain...'; q.setAttribute('autocomplete','off'); mb.insertBefore(q,mb.firstChild); var n=document.createElement('div'); n.id='apxMusNo'; n.textContent='Nothing matches. Try gym, sleep, study, calm or rain. Apex plays its own built-in music.'; l.parentNode.insertBefore(n,l.nextSibling); q.oninput=filt; } }
+  function filt(){ var q=$('apxMusQ'); if(!q) return; var v=q.value.trim().toLowerCase(), c=0; [].forEach.call(document.querySelectorAll('#apxMusList .mt'),function(b){ var id=b.getAttribute('data-tr'), t=(b.textContent+' '+(TAG[id]||'')).toLowerCase(); var ok=!v||v.split(/\s+/).every(function(w){ return t.indexOf(w)>-1; }); b.style.display=ok?'':'none'; if(ok) c++; }); var n=$('apxMusNo'); if(n) n.style.display=(v&&!c)?'block':'none'; }
+  setInterval(function(){ wire(); filt(); },400);
+})();
+
+(function(){
+  var H='<svg viewBox="0 0 64 64" fill="none" stroke="#d4a64a" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><polygon points="32,3 58,18 58,46 32,61 6,46 6,18"/><polygon points="32,10 52,21.500 52,42.500 32,54 12,42.500 12,21.500" opacity=".5"/><path d="M20 44 L32 17 L44 44 M25 36 H39" stroke-width="2"/></svg>';
+  function mk(id){ var d=document.createElement('div'); d.id=id; d.innerHTML='<div class="apxSd r2">'+H+'</div><div class="apxSd">'+H+'</div>'; document.body.appendChild(d); }
+  function go(){ if(!document.getElementById('apxSideL')){ mk('apxSideL'); mk('apxSideR'); } }
+  if(document.body) go(); else document.addEventListener('DOMContentLoaded',go);
 })();
 
 /* ===== recolour: turn every navy blue in the app into charcoal, keep the gold ===== */
