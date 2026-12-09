@@ -4712,6 +4712,7 @@ body #apxMusicBtn, body #apxMusicBtn2, body #musicBtn { display:none !important;
 @keyframes apxShine { 0%{ box-shadow:0 0 6px #f6dd8a55; } 50%{ box-shadow:0 0 18px #f6dd8acc; } 100%{ box-shadow:0 0 6px #f6dd8a55; } }
 #apxExtras button, #apxStack .o button, .apxOpts button { position:relative; } #apxExtras button.on, .apxOpts button.on { animation:apxShine 2s ease-in-out infinite; } #apxExtras button:not(.on) small { color:#f6dd8a; text-shadow:0 0 8px #f6dd8a; }
 #apxQuests { margin:18px 0; background:#121212; border:1px solid #d4a64a55; border-radius:18px; padding:16px; } #apxQuests h3 { margin:0 0 10px; color:#e8c45f; font-size:14px; letter-spacing:.14em; text-transform:uppercase; } #apxQuests .q { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; border-top:1px solid #ffffff14; } #apxQuests .q b { display:block; color:#fff; font-size:15px; } #apxQuests .q small { color:#aaa; } #apxQuests button { border:0; border-radius:10px; padding:9px 14px; font-weight:900; background:linear-gradient(135deg,#f6dd8a,#b8842a); color:#17120a; white-space:nowrap; } #apxQuests button[disabled] { background:#222; color:#777; } #apxQuests .q.dn b { color:#777; text-decoration:line-through; }
+.apxAvRow #apxStack { grid-template-columns:1fr !important; gap:14px; margin-top:0; } .apxAvRow #apxStack .sec { padding:12px; } .apxAvRow #apxStack .o button { padding:8px 11px !important; font-size:13px !important; }
 </style>
 <script>
 
@@ -5198,7 +5199,7 @@ body #apxMusicBtn, body #apxMusicBtn2, body #musicBtn { display:none !important;
     var prev=SpeechSynthesis.prototype.speak, talked=false;
     function vis(id){ var e=$(id); if(!e) return false; var c=getComputedStyle(e); return c.display!=='none' && c.visibility!=='hidden' && e.getClientRects().length>0; }
     var TALK='This is Apex World. Check in every day to keep your streak alive. Tick your tasks in Daily, learn languages, follow football, and ask the helper anything. Earn XP to unlock gold looks in the shop. Let us go.';
-    function appTalk(){ if(talked) return; talked=true; safe(function(){ var seen=false; try{ seen=localStorage.getItem('apex_walk_done')==='1'; }catch(e){} if(vis('apxOpen')||vis('apxFilm')||vis('apxTour')) return; if(!window.apxWalk||!window.apxWalk.active()) window.speak(TALK); }); }
+    function appTalk(){ if(talked) return; talked=true; safe(function(){ var seen=false; try{ seen=localStorage.getItem('apex_walk_done')==='1'; }catch(e){} if(vis('apxOpen')||vis('apxFilm')||vis('apxTour')) return; if(window.apxWalk && window.__apxNew && !window.apxWalk.active()) window.apxWalk.start(); else if(!window.apxWalk||!window.apxWalk.active()) window.speak(TALK); }); }
     SpeechSynthesis.prototype.speak=function(u){
       try{
         var t=(u&&u.text)||'', m=/^Welcome, ([^.]+)\. Let us build something great\.?/.exec(t);
@@ -5332,7 +5333,7 @@ body #apxMusicBtn, body #apxMusicBtn2, body #musicBtn { display:none !important;
    {m:1,t:'Choose your warrior pet',v:'Choose your warrior pet. It lives in the corner and grows with your streak.',h:function(){ return '<div class="fPh"><h4>Pick your pet</h4><div class="fPets"><div class="fPet">'+pet('samurai')+'</div><div class="fPet fSel" style="--d:1.2s">'+pet('inferno')+'</div><div class="fPet">'+pet('phoenix')+'</div><div class="fPet" style="flex:none;font-size:34px;color:#e8c45f;font-weight:900">+</div></div><h4 style="margin-top:14px">or make your own</h4></div>'; }},
    {k:'home',t:'Home',v:'Home. Check in every day to keep your streak alive.'},
    {k:'daily',t:'Daily',v:'Daily. Tick your tasks, take the daily challenge, and climb the world league.'},
-   {k:'languages',t:'Learn',v:'Learn. More than a hundred languages, taught like a game.'},
+   {k:'languages',t:'Learn',v:'Learn. More than a hundred languages, taught like a game, with hearts and XP. And the language button at the top switches the whole app into another language.'},
    {k:'football',t:'Sports',v:'Sports. Football scores, tables and news.'},
    {k:'ask',t:'Ask AI',v:'Ask AI. Ask the helper anything about the app, or talk to it hands free.'},
    {k:'shop',t:'Shop',v:'Shop. Spend your XP on gold looks for your avatar.'},
@@ -5765,7 +5766,7 @@ body #apxMusicBtn, body #apxMusicBtn2, body #musicBtn { display:none !important;
 
 (function(){ function rm(){ try{ [].forEach.call(document.querySelectorAll('button,div,span,a'),function(e){ if(e.children.length===0 && /^\s*Music:\s*(On|Off|on|off)\s*$/.test(e.textContent||'') && !e.closest('#apxMus')){ e.style.setProperty('display','none','important'); } }); }catch(x){} } setInterval(rm,700); })();
 (function(){
-  return; var RC=window.renderCharControls, busy=false; if(typeof RC!=='function') return;
+  var RC=window.renderCharControls, busy=false; if(typeof RC!=='function') return;
   function $(i){ return document.getElementById(i); }
   window.renderCharControls=function(c,st,rf){
     var r=RC.apply(this,arguments); if(busy) return r;
@@ -5905,7 +5906,7 @@ body #apxMusicBtn, body #apxMusicBtn2, body #musicBtn { display:none !important;
     var c=scrape(); if(!c||!c.length) return; var t=mine(), me=c.filter(function(x){ return x.n===t; })[0]; var el=$('apxMyTeam'); if(!el){ el=document.createElement('div'); el.id='apxMyTeam'; q.insertAdjacentElement('afterend',el); }
     var sig=t||'none'; if(el.__s===sig) return; el.__s=sig;
     if(!me){ el.innerHTML='<h3>Your team</h3><div class="nm">Which team do you support?</div><div class="mt">Pick your team and see who they play against.</div><button class="btn" data-pick="1">Pick my team</button>'; }
-    else { el.innerHTML='<h3>Your team &middot; '+me.lg+'</h3><div class="nm">'+me.n+'</div><div class="mt">'+me.nk+'</div><h3 style="margin-top:8px">Big rivals</h3><div class="vs">'+(me.rv.length?me.rv.map(function(r){ return '<span>vs '+r+'</span>'; }).join(''):'<span>No rival listed</span>')+'</div>'+((me.dv&&me.dv.length)?'<h3>Big matches</h3><div class="mt">'+me.dv.join('<br>')+'</div>':'')+'<h3>Club facts</h3><div class="mt">'+me.info.replace(/\n/g,'<br>')+'</div><button class="btn" data-pick="1">Change team</button>'; }
+    else { el.innerHTML='<h3>Your team</h3><div class="nm">'+me.n+'</div><div class="mt">'+me.nk+'</div><h3 style="margin-top:8px">Plays in</h3><div class="vs"><span>'+me.lg+'</span></div><h3>Big rivals</h3><div class="vs">'+(me.rv.length?me.rv.map(function(r){ return '<span>vs '+r+'</span>'; }).join(''):'<span>No rival listed</span>')+'</div>'+((me.dv&&me.dv.length)?'<h3>Big matches</h3><div class="mt">'+me.dv.join('<br>')+'</div>':'')+'<h3>Other teams in '+me.lg+'</h3><div class="vs">'+c.filter(function(x){ return x.lg===me.lg&&x.n!==me.n; }).map(function(x){ return '<span>'+x.n+'</span>'; }).join('')+'</div><h3>Club facts</h3><div class="mt">'+me.info.replace(/\n/g,'<br>')+'</div><button class="btn" data-pick="1">Change team</button>'; }
     el.onclick=function(e){ if(e.target.closest('[data-pick]')) pick(); };
   }
   function pick(){ var c=scrape(), o=$('apxTeamPick'); if(!o){ o=document.createElement('div'); o.id='apxTeamPick'; document.body.appendChild(o); }
@@ -5943,6 +5944,15 @@ body #apxMusicBtn, body #apxMusicBtn2, body #musicBtn { display:none !important;
     var a=document.querySelector('#apxAsk .hd b'); if(a) put(a,SPARK);
     [].forEach.call(document.querySelectorAll('#apxQuests h3, #apxFits h3, #apxFitsP h3, #apxMyTeam > h3:first-child'),function(h){ if(!h.querySelector('.apxDeco')){ put(h,CARDS[i++%CARDS.length]); } });
   },900);
+})();
+
+(function(){
+  function $(i){ return document.getElementById(i); } function safe(f){ try{ return f(); }catch(e){ return null; } }
+  function say(t){ safe(function(){ if(typeof window.speak==='function') window.speak(t); else { var u=new SpeechSynthesisUtterance(t); speechSynthesis.cancel(); speechSynthesis.speak(u); } }); }
+  var m=$('fbQm'); if(!m) return;
+  new MutationObserver(function(){ var h=m.querySelector('h2'); if(!h) return; var t=h.textContent; if(m.__last===t) return; m.__last=t; if(/^Full time/.test(t)){ var b=m.querySelector('p b'); say('Full time. You scored '+(b?b.textContent.replace('/','out of'):'')+'.'); } else { var o=[].map.call(m.querySelectorAll('.o'),function(x){ return x.textContent; }); say(t); } }).observe(m,{childList:true});
+  m.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.o'); if(!b) return; setTimeout(function(){ var g=m.querySelector('.o.good'); if(!g) return; if(b.classList.contains('good')) say(['Correct!','Nice one!','Right!','Yes!'][Math.floor(Math.random()*4)]); else say('Not quite. The answer is '+g.textContent+'.'); },60); });
+  $('fbQx')&&$('fbQx').addEventListener('click',function(){ safe(function(){ speechSynthesis.cancel(); }); m.__last=''; });
 })();
 
 /* ===== recolour: turn every navy blue in the app into charcoal, keep the gold ===== */
