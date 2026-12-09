@@ -4698,6 +4698,7 @@ body #apxMusicBtn, body #apxMusicBtn2, body #musicBtn { display:none !important;
 #apxFits { margin-top:22px; } #apxFits h3 { color:#e8c45f; letter-spacing:.14em; text-transform:uppercase; font-size:14px; margin:0 0 6px; } #apxFits .sub { color:#aaa; margin:0 0 14px; }
 #apxFits .g { display:grid; grid-template-columns:1fr 1fr; gap:12px; } #apxFits .f { background:#141414; border:1px solid #d4a64a44; border-radius:16px; padding:10px; text-align:center; } #apxFits .f svg { width:100%; height:150px; } #apxFits .f b { display:block; color:#fff; font-size:15px; margin:4px 0 8px; } #apxFits .f button { width:100%; border:0; border-radius:10px; padding:10px; font-weight:900; background:linear-gradient(135deg,#f6dd8a,#b8842a); color:#17120a; } #apxFits .f.own button { background:#222; color:#e8c45f; border:1px solid #d4a64a66; }
 #apxFits .f .vw { height:150px; overflow:hidden; display:flex; justify-content:center; } 
+#profChar, #s3char { position:sticky; top:74px; z-index:30; background:#0d0b07; border-radius:16px; padding:6px 0; box-shadow:0 10px 18px -8px #000; } #profChar svg, #s3char svg { max-height:150px; width:auto; margin:0 auto; display:block; }
 </style>
 <script>
 
@@ -4806,7 +4807,7 @@ body #apxMusicBtn, body #apxMusicBtn2, body #musicBtn { display:none !important;
   function vis(id){ var e=$(id); if(!e) return false; var s=getComputedStyle(e); return s.display!=='none' && s.visibility!=='hidden' && e.getClientRects().length>0; }
   function releaseCheck(){ if(greetHold && (vis('s3b') || (spoke && !vis('setup3') && !vis('setup')))) greetHold=false; }
   function quizOpen(){ var a=$('fbQ'), b=$('apxLn'); return !!((a&&a.classList.contains('open'))||(b&&b.classList.contains('open'))); }
-  function want(){ releaseCheck(); if(vis('apxTour')||vis('apxFilm')){ return manual!==null ? manual : true; } if(quizOpen()||greetHold||Date.now()<gapUntil||document.body.classList.contains('apxSetup')||(window.apxOpening&&window.apxOpening())) return false; return manual!==null ? manual : true; }
+  function want(){ releaseCheck(); if(vis('apxTour')||vis('apxFilm')){ if(vis('apxTour')){ var sb0=document.getElementById('apxTourSnd'); if(sb0 && /Off/.test(sb0.textContent)) return false; } return manual!==null ? manual : true; } if(quizOpen()||greetHold||Date.now()<gapUntil||document.body.classList.contains('apxSetup')||(window.apxOpening&&window.apxOpening())) return false; return manual!==null ? manual : true; }
   // no music in the intro video; music pauses while the app says your name
   safe(function(){
     var orig=SpeechSynthesis.prototype.speak;
@@ -5415,7 +5416,7 @@ body #apxMusicBtn, body #apxMusicBtn2, body #musicBtn { display:none !important;
   function close(cb){ if(gone) return; gone=true; ov.classList.add('out'); setTimeout(function(){ ov.classList.remove('show'); if(cb) cb(); },700); }
   function playIntro(){ var b=$('apxTourBtn')||$('apxTourBtn2'); if(b){ b.click(); } else if(window.apxWalk){ window.apxWalk.start(); } }
   $('apxOpenGo').onclick=function(){ safe(function(){ var g=$('apxWelGo'); if(g) g.click(); }); close(); };
-  $('apxOpenWatch').onclick=function(){ close(function(){ playIntro(); }); };
+  $('apxOpenWatch').onclick=function(){ safe(function(){ speechSynthesis.cancel(); }); playIntro(); close(); };
   var seen=false; safe(function(){ seen=sessionStorage.getItem('apxOpenSeen')==='1'; });
   if(!seen){
     safe(function(){ sessionStorage.setItem('apxOpenSeen','1'); });
@@ -5722,7 +5723,7 @@ body #apxMusicBtn, body #apxMusicBtn2, body #musicBtn { display:none !important;
 (function(){
   function $(i){ return document.getElementById(i); }
   function vis(id){ var e=$(id); return !!(e&&e.classList.contains('show')); }
-  var ost=window.setTimeout; window.setTimeout=function(f,ms){ if(ms===4300){ var n=0; try{ var sc=$('apxTourScene'); n=(sc.querySelector('h2').textContent.length)+(sc.querySelector('p').textContent.length); if(sc.querySelector('h2').textContent==='Your own pet') n+=45; }catch(e){} arguments[1]=Math.max(5200,Math.round(n*78+1000)); } return ost.apply(this,arguments); };
+  var ost=window.setTimeout; window.setTimeout=function(f,ms){ if(ms===4300){ var n=0; try{ var sc=$('apxTourScene'); n=(sc.querySelector('h2').textContent.length)+(sc.querySelector('p').textContent.length); if(sc.querySelector('h2').textContent==='Your own pet') n+=45; }catch(e){} arguments[1]=Math.max(6500,Math.round(n*115+1800)); } return ost.apply(this,arguments); };
   var prev=SpeechSynthesis.prototype.speak, closedAt=0, tok=0;
   function hush(){ try{ speechSynthesis.cancel(); }catch(e){} }
   SpeechSynthesis.prototype.speak=function(u){
@@ -5732,22 +5733,26 @@ body #apxMusicBtn, body #apxMusicBtn2, body #musicBtn { display:none !important;
         var h=''; try{ h=$('apxTourScene').querySelector('h2').textContent; }catch(e){}
         var t=(u&&u.text)||'';
         if(!h || t.indexOf(h)!==0) return;            // only the tour's own lines while the tour is open
+        var sbx=$('apxTourSnd'); if(sbx && /Off/.test(sbx.textContent)) return;
         if(u.__one) return prev.call(self,u);
         u.__one=1; var my=++tok; hush();
-        ost(function(){ if(my===tok && vis('apxTour')){ try{ prev.call(self,u); }catch(e){} try{ speechSynthesis.resume(); }catch(e){} } },320);
+        ost(function(){ if(my===tok && vis('apxTour')){ try{ prev.call(self,u); }catch(e){} try{ speechSynthesis.resume(); }catch(e){} window.__apxVoice={tok:my,t:Date.now(),quiet:0,done:0}; } },140);
         return;
       }
       if(Date.now()-closedAt<2500 && !vis('apxFilm')) { var tx=(u&&u.text)||''; if(/Streak|Build a streak|Tick your|Learn any|Your own pet|Everything in one|Ready when|Welcome to Apex|Welcome\./.test(tx)) return; }
     }catch(e){}
     return prev.call(this,u);
   };
+
+  setInterval(function(){ try{ var v=window.__apxVoice; if(!v||v.done||!vis('apxTour')) return; if(Date.now()-v.t<1200) return; if(speechSynthesis.speaking||speechSynthesis.pending){ v.quiet=0; return; } v.quiet++; if(v.quiet>=3){ v.done=1; var nb=$('apxTourNext'); if(nb) nb.click(); } }catch(e){} },300);
+  document.addEventListener('click',function(e){ var b=e.target&&e.target.closest&&e.target.closest('#apxTourSnd'); if(b){ setTimeout(function(){ if(/Off/.test(b.textContent)){ try{ speechSynthesis.cancel(); }catch(x){} } },50); } },true);
   var tour=$('apxTour'), was=false;
   setInterval(function(){ var v=vis('apxTour'); if(was&&!v){ closedAt=Date.now(); tok++; hush(); ost(hush,300); ost(hush,900); } was=v; },200);
 })();
 
 (function(){ function rm(){ try{ [].forEach.call(document.querySelectorAll('button,div,span,a'),function(e){ if(e.children.length===0 && /^\s*Music:\s*(On|Off|on|off)\s*$/.test(e.textContent||'') && !e.closest('#apxMus')){ e.style.setProperty('display','none','important'); } }); }catch(x){} } setInterval(rm,700); })();
 (function(){
-  var RC=window.renderCharControls, busy=false; if(typeof RC!=='function') return;
+  return; var RC=window.renderCharControls, busy=false; if(typeof RC!=='function') return;
   function $(i){ return document.getElementById(i); }
   window.renderCharControls=function(c,st,rf){
     var r=RC.apply(this,arguments); if(busy) return r;
@@ -5830,6 +5835,45 @@ body #apxMusicBtn, body #apxMusicBtn2, body #musicBtn { display:none !important;
   setInterval(build,900);
 })();
 
+(function(){
+  function $(i){ return document.getElementById(i); } function safe(f){ try{ return f(); }catch(e){ return null; } }
+  var FB=/^I am the built-in Apex helper/;
+  // never leave the app: remove the google button
+  setInterval(function(){ var w=$('apxWebGo'); if(w&&w.parentNode) w.parentNode.removeChild(w); var i=$('apxAskIn'); if(i&&/search the web/.test(i.placeholder)) i.placeholder='Ask about the app, maths, or anything'; },700);
+  function math(q){
+    var s=q.toLowerCase().replace(/[?=]/g,' ').replace(/,/g,'');
+    var m=/(\d+(?:\.\d+)?)\s*%\s*of\s*(\d+(?:\.\d+)?)/.exec(s); if(m) return (+m[1])*(+m[2])/100;
+    s=s.replace(/what is|what's|whats|calculate|solve|how much is|equals|work out|compute/g,' ')
+       .replace(/multiplied by|times|\bx\b/g,'*').replace(/divided by|over/g,'/').replace(/plus/g,'+').replace(/minus/g,'-').replace(/to the power of|power/g,'**').replace(/\^/g,'**')
+       .replace(/squared/g,'**2').replace(/cubed/g,'**3');
+    var r=/square root of\s*(\d+(?:\.\d+)?)/.exec(s); if(r) return Math.sqrt(+r[1]);
+    s=s.trim(); if(!/\d/.test(s)||!/^[\d+\-*/().\s*]+$/.test(s)||!/[+\-*/]/.test(s.replace(/^-/,''))) return null;
+    try{ var v=Function('"use strict";return ('+s+')')(); return (typeof v==='number'&&isFinite(v))?v:null; }catch(e){ return null; }
+  }
+  function topic(q){ return q.replace(/[?]/g,'').replace(/^(please\s+)?(what('s| is| are| was| were)|who('s| is| was| were)|where is|when (is|was|did)|how (does|do|did)|tell me about|explain|define|search( the web)? for|look up|what does)\s+/i,'').replace(/^(a|an|the)\s+/i,'').trim()||q; }
+  function wiki(q,cb){
+    var t=topic(q);
+    fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(t)+'&srlimit=1&format=json&origin=*').then(function(r){ return r.json(); }).then(function(j){
+      var hit=j&&j.query&&j.query.search&&j.query.search[0]; if(!hit) throw 0;
+      return fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(hit.title.replace(/ /g,'_'))).then(function(r){ return r.json(); });
+    }).then(function(d){ var x=(d&&d.extract)||''; if(!x) throw 0; var sn=x.split(/(?<=[.!?])\s+/).slice(0,3).join(' '); cb(sn+'  (Source: Wikipedia, '+d.title+')'); }).catch(function(){ cb('I could not reach the lookup right now. Check your connection and try again, or ask me about the app.'); });
+  }
+  function last(role){ var l=$('apxAskLog'); if(!l) return null; var a=l.querySelectorAll('.m.'+role); return a.length?a[a.length-1]:null; }
+  function speakIt(t){ safe(function(){ if(typeof window.speak==='function') window.speak(t.replace(/\(Source.*$/,'')); }); }
+  var done=new WeakSet();
+  function scan(){
+    var b=last('bot'); if(!b||done.has(b)||!FB.test(b.textContent)) return; done.add(b);
+    var me=last('me'); var q=me?me.textContent:''; if(!q) return;
+    var v=math(q);
+    if(v!==null){ b.textContent=q.replace(/\?/g,'').trim()+' = '+(Math.round(v*1e9)/1e9); speakIt('The answer is '+(Math.round(v*1e9)/1e9)); return; }
+    b.textContent='Let me search for that...'; safe(function(){ speakIt('Let me search for that.'); });
+    wiki(q,function(t){ b.textContent=t; var l=$('apxAskLog'); if(l) l.scrollTop=1e6; speakIt(t); });
+  }
+  var o=SpeechSynthesis.prototype.speak; SpeechSynthesis.prototype.speak=function(u){ try{ if(u&&FB.test(u.text||'')) return; }catch(e){} return o.call(this,u); };
+  setInterval(scan,150);
+})();
+
+(function(){ try{ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=function(){ speechSynthesis.getVoices(); }; }catch(e){} var w=false; function warm(){ if(w) return; w=true; try{ var u=new SpeechSynthesisUtterance(' '); u.volume=0; u.__apxChunk=true; SpeechSynthesis.prototype.speak.call(speechSynthesis,u); }catch(e){} } document.addEventListener('pointerdown',warm,{once:true,capture:true}); document.addEventListener('keydown',warm,{once:true,capture:true}); })();
 /* ===== recolour: turn every navy blue in the app into charcoal, keep the gold ===== */
 (function(){
   function h2r(h,s,l){ var c=(1-Math.abs(2*l-1))*s, x=c*(1-Math.abs((h/60)%2-1)), m=l-c/2, r=0,g=0,b=0; if(h<60){r=c;g=x;} else if(h<120){r=x;g=c;} else if(h<180){g=c;b=x;} else if(h<240){g=x;b=c;} else if(h<300){r=x;b=c;} else {r=c;b=x;} return [Math.round((r+m)*255),Math.round((g+m)*255),Math.round((b+m)*255)]; }
