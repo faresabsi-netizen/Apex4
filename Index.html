@@ -5162,7 +5162,7 @@ body #apxMusicBtn, body #apxMusicBtn2, body #musicBtn { display:none !important;
     var prev=SpeechSynthesis.prototype.speak, talked=false;
     function vis(id){ var e=$(id); if(!e) return false; var c=getComputedStyle(e); return c.display!=='none' && c.visibility!=='hidden' && e.getClientRects().length>0; }
     var TALK='This is Apex World. Check in every day to keep your streak alive. Tick your tasks in Daily, learn languages, follow football, and ask the helper anything. Earn XP to unlock gold looks in the shop. Let us go.';
-    function appTalk(){ if(talked) return; talked=true; safe(function(){ var seen=false; try{ seen=localStorage.getItem('apex_walk_done')==='1'; }catch(e){} if(window.apxWalk && (!seen || window.__apxNew)) window.apxWalk.start(); else window.speak(TALK); }); }
+    function appTalk(){ if(talked) return; talked=true; safe(function(){ var seen=false; try{ seen=localStorage.getItem('apex_walk_done')==='1'; }catch(e){} if(vis('apxOpen')||vis('apxFilm')||vis('apxTour')) return; if(window.apxWalk && window.__apxNew && !window.apxWalk.active()) window.apxWalk.start(); else if(!window.apxWalk||!window.apxWalk.active()) window.speak(TALK); }); }
     SpeechSynthesis.prototype.speak=function(u){
       try{
         var t=(u&&u.text)||'', m=/^Welcome, ([^.]+)\. Let us build something great\.?/.exec(t);
