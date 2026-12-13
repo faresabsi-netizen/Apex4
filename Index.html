@@ -4724,6 +4724,17 @@ body #apxMusicBtn, body #apxMusicBtn2, body #musicBtn { display:none !important;
 @keyframes tRainbow { 0%{ transform:translate(-90px,40px) rotate(0);} 50%{ transform:translate(0,-170px) rotate(300deg);} 100%{ transform:translate(90px,40px) rotate(600deg);} }
 @keyframes tKick { 0%{ transform:translate(0,0) rotate(0) scale(1);} 55%{ transform:translate(0,0) scale(1);} 100%{ transform:translate(0,-250px) rotate(720deg) scale(.4);} }
 @keyframes tBike { 0%{ transform:translateY(0) rotate(0);} 50%{ transform:translateY(-60px) rotate(-180deg);} 100%{ transform:translateY(0) rotate(-360deg);} }
+.apxVLw { display:flex; align-items:center; justify-content:center; gap:8px; margin:0 0 12px; color:#d9c48a; font-size:13px; } .apxVLw.t { margin:10px 0 0; }
+select.apxVL { background:#141414; color:#f6dd8a; border:1px solid #d4a64a88; border-radius:10px; padding:9px 10px; font-size:14px; max-width:210px; }
+#apxSkillBtn, .apxSkillB { display:block; width:100%; margin:0 0 14px; border:0; border-radius:16px; padding:15px; font-size:17px; font-weight:900; letter-spacing:.04em; background:linear-gradient(135deg,#f6dd8a,#b8842a); color:#17120a; } #apxSkillBtn small { display:block; font-size:12px; font-weight:600; letter-spacing:0; opacity:.8; margin-top:2px; }
+#apxOpen .lg { width:170px; height:170px; filter:drop-shadow(0 0 26px #d4a64acc); } #apxOpen.hk .lg { width:120px; height:120px; }
+#apxOpen .nm { font-size:50px; font-weight:900; letter-spacing:.14em; -webkit-text-stroke:1.5px #8f6b1f; text-shadow:0 0 30px #d4a64a66; } #apxOpen .tg { font-size:16px; font-weight:900; letter-spacing:.3em; color:#f6dd8a; text-shadow:0 0 14px #d4a64a88; }
+#apxOpen .hook h1 { font-size:36px; font-weight:900; text-shadow:0 4px 24px #000a; } #apxOpen .bul span { font-size:13px; font-weight:900; border-color:#d4a64a66; box-shadow:0 0 14px #d4a64a33; } #apxOpen .bul span b { font-size:24px; display:block; }
+
+#apxAsk .hd b .apxDeco { display:none !important; } #apxAsk .hd b::before { content:''; display:inline-block; width:1em; height:1em; margin-right:.45em; vertical-align:-.12em; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z' fill='%23f6dd8a'/%3E%3C/svg%3E") center/contain no-repeat; }
+#apxSkills { position:fixed; inset:0; z-index:100070; display:none; overflow:auto; background:radial-gradient(520px 420px at 50% 0,#3a2c0c,#050403 75%); color:#fff; font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif; } #apxSkills.show { display:block; }
+#apxSkills .sk { max-width:520px; margin:0 auto; padding:22px 16px 40px; } #apxSkills .skh { display:flex; align-items:center; justify-content:space-between; } #apxSkills .skh b { font-size:24px; font-weight:900; letter-spacing:.12em; color:#f6dd8a; text-shadow:0 0 18px #d4a64a88; } #apxSkills .skh button { border:0; background:#1c1c1c; color:#f6dd8a; width:40px; height:40px; border-radius:50%; font-size:24px; } #apxSkills p { color:#bbb; margin:10px 0 18px; font-size:14px; }
+#apxSkills .skg { display:grid; grid-template-columns:1fr 1fr; gap:12px; } #apxSkills .skg button { border:1px solid #d4a64a66; border-radius:16px; background:linear-gradient(160deg,#1f1a10,#0e0e0e); color:#fff; padding:16px 10px; text-align:center; box-shadow:0 0 16px #d4a64a22; } #apxSkills .skg i { display:block; font-style:normal; font-size:34px; margin-bottom:6px; } #apxSkills .skg b { display:block; font-size:16px; font-weight:900; color:#f6dd8a; } #apxSkills .skg small { display:block; color:#aaa; font-size:12px; margin-top:4px; }
 </style>
 <script>
 
@@ -5348,7 +5359,7 @@ body #apxMusicBtn, body #apxMusicBtn2, body #musicBtn { display:none !important;
    {k:'football',t:'Sports',v:'Sports. Football scores, tables and news.'},
    {k:'ask',t:'Ask AI',v:'Ask AI. Ask the helper anything about the app, or talk to it hands free.'},
    {k:'shop',t:'Shop',v:'Shop. Spend your XP on gold looks for your avatar.'},
-   {k:'profile',t:'Profile and avatar',v:'Profile. Design your avatar, see your pet, and track your progress.'},
+   {k:'profile',t:'Profile and avatar',v:'Profile. Design your avatar, see your pet, and track your progress. Open the football skills hub to watch your pet do tricks.'},
    {k:'music',t:'Music',v:'Music. Tap the gold music button at the top, and pick a track you like.'},
    {k:'dock',t:'Help',v:'Help. Tap the play button at the top to watch this intro again.'},
    {k:'end',t:'You are ready',v:'That is it. You are ready. Let us go.'}];
@@ -5375,7 +5386,7 @@ body #apxMusicBtn, body #apxMusicBtn2, body #musicBtn { display:none !important;
       else { safe(function(){ show(sc.k); }); setTimeout(function(){ if(my!==token) return; hi(sc.k); tap($('nav_'+sc.k)); },500); }
     }
     safe(function(){ window.scrollTo(0,0); });
-    if(box.classList.contains('real')){ [[1200,.3],[2600,.6],[4200,1],[6200,1],[7600,.5],[9000,0]].forEach(function(a){ setTimeout(function(){ if(my!==token) return; safe(function(){ var mx=Math.max(0,document.documentElement.scrollHeight-window.innerHeight); window.scrollTo({top:Math.round(mx*a[1]),behavior:'smooth'}); }); },a[0]); }); }
+    if(box.classList.contains('real')){ (function(){ var t0=Date.now(); (function f(){ if(my!==token||!active) return; var el=Date.now()-t0, mx=Math.max(0,document.documentElement.scrollHeight-window.innerHeight), k=Math.min(1,Math.max(0,(el-800)/9000)); window.scrollTo(0,Math.round(mx*k)); if(el<10000) requestAnimationFrame(f); })(); })(); }
     var done=false;
     function next(){ if(done||my!==token||!active) return; done=true; clearTimeout(timer); idx++; timer=setTimeout(step,450); }
     var minT=Date.now()+4500;
@@ -5952,7 +5963,7 @@ body #apxMusicBtn, body #apxMusicBtn2, body #musicBtn { display:none !important;
   var i=0;
   setInterval(function(){
     [].forEach.call(document.querySelectorAll('.screen'),function(sc){ var h=sc.querySelector('h2'); if(!h) return; var k=MAP[sc.id]; if(!k) return; var l=h.querySelector('.apxH2L'); if(l) l.style.display='none'; var ic=h.querySelector('.apxIco'); if(ic) ic.style.display='none'; [].forEach.call(h.children,function(c){ if(!c.classList.contains('apxDeco')) c.style.setProperty('display','none','important'); }); put(h,k); });
-    var a=document.querySelector('#apxAsk .hd b'); if(a) put(a,SPARK);
+    
     [].forEach.call(document.querySelectorAll('#apxQuests h3, #apxFits h3, #apxFitsP h3, #apxMyTeam > h3:first-child'),function(h){ if(!h.querySelector('.apxDeco')){ put(h,CARDS[i++%CARDS.length]); } });
   },900);
 })();
@@ -5974,7 +5985,10 @@ try{ sessionStorage.setItem('apxIntroSaid','1'); }catch(e){}
    {n:'Rainbow flick',s:'Over the head, the classic',pet:'tHop .9s ease-in-out infinite',ball:'tRainbow 1.4s ease-in-out infinite'},
    {n:'360 spin',s:'A full turn with the ball',pet:'tSpin 1.2s ease-in-out infinite',ball:'tJug .6s ease-in-out infinite'},
    {n:'Bicycle kick',s:'Upside down and into the net',pet:'tBike 1.3s ease-in-out infinite',ball:'tKick 1.3s ease-in infinite'},
-   {n:'Goal!',s:'Celebration time',pet:'tHop .35s ease-in-out infinite',ball:'tKick 1.1s ease-in infinite'}
+   {n:'Goal!',s:'Celebration time',pet:'tHop .35s ease-in-out infinite',ball:'tKick 1.1s ease-in infinite'},
+   {n:'Volley',s:'Meet it clean in the air',pet:'tBike 1.1s ease-in-out infinite',ball:'tKick .9s ease-in infinite'},
+   {n:'Header',s:'Rise up and nod it in',pet:'tHop .6s ease-in-out infinite',ball:'tJug .8s ease-in-out infinite'},
+   {n:'Step-over',s:'Fake left, go right',pet:'tSpin 1.6s ease-in-out infinite',ball:'tJug .7s ease-in-out infinite'}
   ];
   var i=0;
   function open(){
@@ -5987,7 +6001,80 @@ try{ sessionStorage.setItem('apxIntroSaid','1'); }catch(e){}
   }
   document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#badgeBox'); if(!b) return; var r=b.getBoundingClientRect(); if(e.clientX>r.left+r.width*0.4) return; if(document.body.classList.contains('apxSetup')) return; open(); },true);
   var h=$('badgeBox'); if(h) h.style.cursor='pointer';
+  window.apxTrick={list:T,play:function(n){ i=n; open(); }};
 })();
+
+/* ===== v22: voice language for the intro + football skills button + slower scroll ===== */
+(function(){
+  function safe(f){ try{ return f(); }catch(e){ return null; } }
+  function $(i){ return document.getElementById(i); }
+  function vis(id){ var e=$(id); return !!(e&&e.classList.contains('show')); }
+  var LANGS=[['en','English','en-US'],['ar','العربية Arabic','ar-SA'],['es','Español Spanish','es-ES'],['fr','Français French','fr-FR'],['de','Deutsch German','de-DE'],['it','Italiano Italian','it-IT'],['pt','Português Portuguese','pt-BR'],['tr','Türkçe Turkish','tr-TR'],['ru','Русский Russian','ru-RU'],['hi','हिन्दी Hindi','hi-IN'],['ur','اردو Urdu','ur-PK'],['fa','فارسی Persian','fa-IR'],['bn','বাংলা Bengali','bn-BD'],['id','Indonesia Indonesian','id-ID'],['ms','Melayu Malay','ms-MY'],['tl','Filipino','fil-PH'],['vi','Tiếng Việt Vietnamese','vi-VN'],['th','ไทย Thai','th-TH'],['ja','日本語 Japanese','ja-JP'],['ko','한국어 Korean','ko-KR'],['zh','中文 Chinese','zh-CN'],['nl','Nederlands Dutch','nl-NL'],['pl','Polski Polish','pl-PL'],['uk','Українська Ukrainian','uk-UA'],['ro','Română Romanian','ro-RO'],['el','Ελληνικά Greek','el-GR'],['cs','Čeština Czech','cs-CZ'],['hu','Magyar Hungarian','hu-HU'],['sv','Svenska Swedish','sv-SE'],['da','Dansk Danish','da-DK'],['fi','Suomi Finnish','fi-FI'],['no','Norsk Norwegian','nb-NO'],['he','עברית Hebrew','he-IL'],['sw','Kiswahili Swahili','sw-KE'],['af','Afrikaans','af-ZA'],['ta','தமிழ் Tamil','ta-IN'],['te','తెలుగు Telugu','te-IN'],['ml','മലയാളം Malayalam','ml-IN'],['mr','मराठी Marathi','mr-IN'],['gu','ગુજરાતી Gujarati','gu-IN'],['bg','Български Bulgarian','bg-BG'],['hr','Hrvatski Croatian','hr-HR'],['sk','Slovenčina Slovak','sk-SK'],['ca','Català Catalan','ca-ES']];
+  function lang(){ return safe(function(){ return localStorage.getItem('apx_vlang'); })||'en'; }
+  function loc(c){ for(var i=0;i<LANGS.length;i++) if(LANGS[i][0]===c) return LANGS[i][2]; return c; }
+  var D={
+   ar:{'Welcome to Apex World. Your daily world for habits, learning and growth. Let me show you around.':'مرحباً بك في عالم أبكس. عالمك اليومي للعادات والتعلم والنمو. دعني أريك المكان.','First, you enter your name and your age. It takes a few seconds.':'أولاً، تكتب اسمك وعمرك. يستغرق ذلك بضع ثوانٍ.','Then pick your goals. Study more, get fit, football, or anything you want. No typing needed.':'ثم اختر أهدافك. الدراسة، اللياقة، كرة القدم، أو أي شيء تريده. بدون كتابة.','Next, name your own AI helper, and choose its voice. Then just say hey, and its name, and ask it anything.':'بعد ذلك، سمِّ مساعدك الذكي واختر صوته. ثم قل مرحباً واسمه واسأله أي شيء.','Choose your warrior pet. It lives in the corner and grows with your streak.':'اختر حيوانك المحارب. يعيش في الزاوية ويكبر مع سلسلة أيامك.','Home. Check in every day to keep your streak alive.':'الرئيسية. سجّل حضورك كل يوم لتبقي سلسلتك حية.','Daily. Tick your tasks, take the daily challenge, and climb the world league.':'اليومي. أنجز مهامك، وخذ التحدي اليومي، واصعد في الدوري العالمي.','Learn. More than a hundred languages, taught like a game, with hearts and XP. And the language button at the top switches the whole app into another language.':'تعلّم. أكثر من مئة لغة، تُدرَّس كأنها لعبة، مع القلوب ونقاط الخبرة. وزر اللغة في الأعلى يحوّل التطبيق كله إلى لغة أخرى.','Sports. Football scores, tables and news.':'الرياضة. نتائج كرة القدم والجداول والأخبار.','Ask AI. Ask the helper anything about the app, or talk to it hands free.':'اسأل الذكاء. اسأل المساعد أي شيء عن التطبيق، أو تحدّث معه دون استخدام يديك.','Shop. Spend your XP on gold looks for your avatar.':'المتجر. اصرف نقاطك على إطلالات ذهبية لشخصيتك.','Profile. Design your avatar, see your pet, and track your progress. Open the football skills hub to watch your pet do tricks.':'الملف الشخصي. صمّم شخصيتك، وشاهد حيوانك، وتابع تقدمك. افتح مركز مهارات كرة القدم لتشاهد حيوانك يؤدي الحركات.','Music. Tap the gold music button at the top, and pick a track you like.':'الموسيقى. اضغط زر الموسيقى الذهبي في الأعلى واختر مقطعاً يعجبك.','Help. Tap the play button at the top to watch this intro again.':'المساعدة. اضغط زر التشغيل في الأعلى لمشاهدة هذه المقدمة مرة أخرى.','That is it. You are ready. Let us go.':'هذا كل شيء. أنت جاهز. هيا بنا.',
+    'Build a streak that sticks':'ابنِ سلسلة لا تنقطع','Check in every day. Watch your streak, and your pet, grow.':'سجّل حضورك كل يوم. شاهد سلسلتك وحيوانك يكبران.','Tick your habits':'أنجز عاداتك','Water, workouts, reading. Every tick earns XP.':'الماء والتمارين والقراءة. كل إنجاز يمنحك نقاطاً.','Learn any language':'تعلّم أي لغة','More than 100 languages. The whole app switches, and you get a quick test.':'أكثر من مئة لغة. يتغير التطبيق كله، وتحصل على اختبار سريع.','Your own pet':'حيوانك الخاص','Pick a warrior pet, or tap + to design your own. It grows with your streak.':'اختر حيواناً محارباً، أو اضغط + لتصمم حيوانك. يكبر مع سلسلتك.','Everything in one place':'كل شيء في مكان واحد','Training, sleep, goals, careers, news and more.':'التدريب والنوم والأهداف والوظائف والأخبار والمزيد.','Ready when you are':'جاهز متى كنت جاهزاً','Earn XP, unlock rewards, and level up every single day.':'اكسب النقاط، وافتح المكافآت، وارتقِ كل يوم.'},
+   es:{'Welcome to Apex World. Your daily world for habits, learning and growth. Let me show you around.':'Bienvenido a Apex World. Tu mundo diario de hábitos, aprendizaje y crecimiento. Te lo muestro.','First, you enter your name and your age. It takes a few seconds.':'Primero, escribes tu nombre y tu edad. Solo toma unos segundos.','Then pick your goals. Study more, get fit, football, or anything you want. No typing needed.':'Luego elige tus metas. Estudiar más, ponerte en forma, fútbol o lo que quieras. Sin escribir.','Next, name your own AI helper, and choose its voice. Then just say hey, and its name, and ask it anything.':'Después, ponle nombre a tu asistente de IA y elige su voz. Luego di hola, su nombre, y pregúntale lo que quieras.','Choose your warrior pet. It lives in the corner and grows with your streak.':'Elige tu mascota guerrera. Vive en la esquina y crece con tu racha.','Home. Check in every day to keep your streak alive.':'Inicio. Entra cada día para mantener viva tu racha.','Daily. Tick your tasks, take the daily challenge, and climb the world league.':'Diario. Marca tus tareas, haz el reto diario y sube en la liga mundial.','Learn. More than a hundred languages, taught like a game, with hearts and XP. And the language button at the top switches the whole app into another language.':'Aprende. Más de cien idiomas, enseñados como un juego, con corazones y XP. Y el botón de idioma arriba cambia toda la app a otro idioma.','Sports. Football scores, tables and news.':'Deportes. Resultados de fútbol, tablas y noticias.','Ask AI. Ask the helper anything about the app, or talk to it hands free.':'Pregunta a la IA. Pregunta al asistente lo que quieras sobre la app, o habla con él sin usar las manos.','Shop. Spend your XP on gold looks for your avatar.':'Tienda. Gasta tu XP en looks dorados para tu avatar.','Profile. Design your avatar, see your pet, and track your progress. Open the football skills hub to watch your pet do tricks.':'Perfil. Diseña tu avatar, mira tu mascota y sigue tu progreso. Abre el centro de habilidades de fútbol para ver a tu mascota hacer trucos.','Music. Tap the gold music button at the top, and pick a track you like.':'Música. Toca el botón dorado de música arriba y elige una canción.','Help. Tap the play button at the top to watch this intro again.':'Ayuda. Toca el botón de play arriba para ver esta intro otra vez.','That is it. You are ready. Let us go.':'Eso es todo. Estás listo. Vamos.',
+    'Build a streak that sticks':'Crea una racha que dure','Check in every day. Watch your streak, and your pet, grow.':'Entra cada día. Mira crecer tu racha y a tu mascota.','Tick your habits':'Marca tus hábitos','Water, workouts, reading. Every tick earns XP.':'Agua, ejercicio, lectura. Cada marca da XP.','Learn any language':'Aprende cualquier idioma','More than 100 languages. The whole app switches, and you get a quick test.':'Más de 100 idiomas. Toda la app cambia y haces una prueba rápida.','Your own pet':'Tu propia mascota','Pick a warrior pet, or tap + to design your own. It grows with your streak.':'Elige una mascota guerrera, o toca + para diseñar la tuya. Crece con tu racha.','Everything in one place':'Todo en un solo lugar','Training, sleep, goals, careers, news and more.':'Entrenamiento, sueño, metas, carreras, noticias y más.','Ready when you are':'Listo cuando tú lo estés','Earn XP, unlock rewards, and level up every single day.':'Gana XP, desbloquea premios y sube de nivel cada día.'},
+   fr:{'Welcome to Apex World. Your daily world for habits, learning and growth. Let me show you around.':'Bienvenue dans Apex World. Ton monde quotidien pour les habitudes, l\'apprentissage et la progression. Je te fais visiter.','First, you enter your name and your age. It takes a few seconds.':'D\'abord, tu entres ton nom et ton âge. Ça prend quelques secondes.','Then pick your goals. Study more, get fit, football, or anything you want. No typing needed.':'Ensuite, choisis tes objectifs. Étudier plus, te mettre en forme, le football, ou ce que tu veux. Pas besoin d\'écrire.','Next, name your own AI helper, and choose its voice. Then just say hey, and its name, and ask it anything.':'Puis donne un nom à ton assistant IA et choisis sa voix. Ensuite dis salut, son nom, et demande-lui ce que tu veux.','Choose your warrior pet. It lives in the corner and grows with your streak.':'Choisis ton animal guerrier. Il vit dans le coin et grandit avec ta série.','Home. Check in every day to keep your streak alive.':'Accueil. Connecte-toi chaque jour pour garder ta série en vie.','Daily. Tick your tasks, take the daily challenge, and climb the world league.':'Quotidien. Coche tes tâches, relève le défi du jour et grimpe dans la ligue mondiale.','Learn. More than a hundred languages, taught like a game, with hearts and XP. And the language button at the top switches the whole app into another language.':'Apprendre. Plus de cent langues, enseignées comme un jeu, avec des cœurs et de l\'XP. Et le bouton de langue en haut change toute l\'appli dans une autre langue.','Sports. Football scores, tables and news.':'Sports. Scores de football, classements et actualités.','Ask AI. Ask the helper anything about the app, or talk to it hands free.':'Demande à l\'IA. Pose n\'importe quelle question à l\'assistant, ou parle-lui mains libres.','Shop. Spend your XP on gold looks for your avatar.':'Boutique. Dépense ton XP en tenues dorées pour ton avatar.','Profile. Design your avatar, see your pet, and track your progress. Open the football skills hub to watch your pet do tricks.':'Profil. Crée ton avatar, vois ton animal et suis tes progrès. Ouvre le hub des techniques de football pour voir ton animal faire des tours.','Music. Tap the gold music button at the top, and pick a track you like.':'Musique. Touche le bouton doré de musique en haut et choisis un morceau.','Help. Tap the play button at the top to watch this intro again.':'Aide. Touche le bouton lecture en haut pour revoir cette intro.','That is it. You are ready. Let us go.':'Voilà. Tu es prêt. Allons-y.',
+    'Build a streak that sticks':'Construis une série qui dure','Check in every day. Watch your streak, and your pet, grow.':'Connecte-toi chaque jour. Regarde ta série et ton animal grandir.','Tick your habits':'Coche tes habitudes','Water, workouts, reading. Every tick earns XP.':'Eau, sport, lecture. Chaque coche rapporte de l\'XP.','Learn any language':'Apprends n\'importe quelle langue','More than 100 languages. The whole app switches, and you get a quick test.':'Plus de 100 langues. Toute l\'appli change et tu fais un test rapide.','Your own pet':'Ton propre animal','Pick a warrior pet, or tap + to design your own. It grows with your streak.':'Choisis un animal guerrier, ou touche + pour créer le tien. Il grandit avec ta série.','Everything in one place':'Tout au même endroit','Training, sleep, goals, careers, news and more.':'Entraînement, sommeil, objectifs, carrières, actualités et plus.','Ready when you are':'Prêt quand tu l\'es','Earn XP, unlock rewards, and level up every single day.':'Gagne de l\'XP, débloque des récompenses et monte de niveau chaque jour.'}
+  };
+  function cache(){ return safe(function(){ return JSON.parse(localStorage.getItem('apx_trc')||'{}'); })||{}; }
+  function tr(text,code,cb){
+    if(!text||code==='en') return cb(text);
+    if(D[code]&&D[code][text]) return cb(D[code][text]);
+    var c=cache(), k=code+'|'+text; if(c[k]) return cb(c[k]);
+    var done=false; function fin(v){ if(done) return; done=true; cb(v||text); }
+    var tm=setTimeout(function(){ fin(null); },4500);
+    safe(function(){ var ac=window.AbortController?new AbortController():null; fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair=en|'+code,ac?{signal:ac.signal}:{}).then(function(r){ return r.json(); }).then(function(j){ var t=j&&j.responseData&&j.responseData.translatedText; if(!t||/MYMEMORY|QUERY LENGTH|INVALID/i.test(t)) return fin(null); clearTimeout(tm); safe(function(){ var cc=cache(); cc[k]=t; localStorage.setItem('apx_trc',JSON.stringify(cc)); }); fin(t); }).catch(function(){ fin(null); }); })||fin(null);
+  }
+  function mk(u,text){ var n=new SpeechSynthesisUtterance(text); var code=lang(); n.lang=loc(code); n.rate=u.rate||1; n.pitch=u.pitch||1; n.volume=u.volume==null?1:u.volume; n.onend=u.onend; n.onerror=u.onerror; n.onstart=u.onstart; n.__vl=1;
+    safe(function(){ var vs=speechSynthesis.getVoices()||[]; var pre=code.toLowerCase(); var v=vs.filter(function(x){ return (x.lang||'').toLowerCase().indexOf(pre)===0; })[0]; if(v) n.voice=v; }); return n; }
+  var prev=SpeechSynthesis.prototype.speak;
+  SpeechSynthesis.prototype.speak=function(u){
+    var self=this;
+    try{
+      var L=lang(); if(L==='en'||!u||u.__vl) return prev.call(this,u);
+      var tx=u.text||'';
+      if(vis('apxTour')){
+        var sc=$('apxTourScene'), h=sc&&sc.querySelector('h2'), p=sc&&sc.querySelector('p');
+        if(!h||tx.indexOf(h.textContent)!==0) return prev.call(this,u);
+        var ht=h.textContent, pt=p?p.textContent:'';
+        setTimeout(function(){
+          tr(ht,L,function(th){ tr(pt,L,function(tp){
+            var h2=safe(function(){ return $('apxTourScene').querySelector('h2'); }); if(!h2||h2.textContent!==ht||!vis('apxTour')) return;
+            h2.textContent=th; var pp=$('apxTourScene').querySelector('p'); if(pp) pp.textContent=tp;
+            prev.call(self,mk(u,th+'. '+tp));
+          }); });
+        },450);
+        return;
+      }
+      if(vis('apxFilm')){
+        tr(tx,L,function(t){ if(!vis('apxFilm')) return; prev.call(self,mk(u,t)); });
+        return;
+      }
+    }catch(e){}
+    return prev.call(this,u);
+  };
+  /* language picker: opener card, and inside the tour */
+  function sel(id){ var s=document.createElement('select'); s.id=id; s.className='apxVL'; LANGS.forEach(function(l){ var o=document.createElement('option'); o.value=l[0]; o.textContent=l[1]; s.appendChild(o); }); s.value=lang(); s.onchange=function(){ var v=s.value; safe(function(){ localStorage.setItem('apx_vlang',v); }); [].forEach.call(document.querySelectorAll('select.apxVL'),function(o){ o.value=v; }); }; s.onclick=function(e){ e.stopPropagation(); }; return s; }
+  function hub(){
+    var o=$('apxSkills'); if(!o){ o=document.createElement('div'); o.id='apxSkills'; document.body.appendChild(o); }
+    var T=(window.apxTrick&&apxTrick.list)||[], em=['&#129529;','&#127752;','&#128260;','&#128690;','&#127942;','&#9889;','&#128588;','&#128125;'];
+    o.innerHTML='<div class="sk"><div class="skh"><b>&#9917; FOOTBALL SKILLS</b><button type="button" data-x="1">&times;</button></div><p>Tap a skill and watch your pet pull it off. +2 XP for each of your first 3 a day.</p><div class="skg">'+T.map(function(t,k){ return '<button type="button" data-k="'+k+'"><i>'+(em[k%em.length])+'</i><b>'+t.n+'</b><small>'+t.s+'</small></button>'; }).join('')+'</div></div>';
+    o.classList.add('show'); o.scrollTop=0;
+    o.onclick=function(e){ if(e.target.closest('[data-x]')||e.target===o){ o.classList.remove('show'); return; } var c=e.target.closest('[data-k]'); if(c&&window.apxTrick) apxTrick.play(+c.getAttribute('data-k')); };
+  }
+  function place(){
+    var go=$('apxOpenGo'); if(go&&!$('apxVL1')){ var w=document.createElement('div'); w.className='apxVLw'; w.innerHTML='<span>&#128266; Voice language</span>'; w.appendChild(sel('apxVL1')); go.parentNode.insertBefore(w,go); }
+    var sk=$('apxTourSnd'); if(sk&&!$('apxVL2')){ var w2=document.createElement('div'); w2.className='apxVLw t'; w2.appendChild(sel('apxVL2')); sk.parentNode.insertBefore(w2,sk.nextSibling); }
+    var pr=$('profile'); if(pr&&!$('apxSkillBtn')){ var b=document.createElement('button'); b.type='button'; b.id='apxSkillBtn'; b.className='apxSkillB'; b.innerHTML='&#9917; Football skills <small>tap to watch your pet · +2 XP</small>'; b.onclick=hub; pr.insertBefore(b,pr.firstChild); }
+    var hm=$('home'); if(hm&&!$('apxSkillBtn2')){ var b2=document.createElement('button'); b2.type='button'; b2.id='apxSkillBtn2'; b2.className='apxSkillB'; b2.innerHTML='&#9917; Football skills hub <small>watch your pet do tricks</small>'; b2.onclick=hub; hm.insertBefore(b2,hm.firstChild); }
+  }
+  setInterval(place,800);
+})();
+
 
 /* ===== recolour: turn every navy blue in the app into charcoal, keep the gold ===== */
 (function(){
@@ -6009,4 +6096,4 @@ try{ sessionStorage.setItem('apxIntroSaid','1'); }catch(e){}
   try{ new MutationObserver(function(){ run(); }).observe(document.head,{childList:true}); }catch(e){}
 })();
 
-</script>
+</script>f
