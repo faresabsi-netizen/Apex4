@@ -4713,6 +4713,17 @@ body #apxMusicBtn, body #apxMusicBtn2, body #musicBtn { display:none !important;
 #apxExtras button, #apxStack .o button, .apxOpts button { position:relative; } #apxExtras button.on, .apxOpts button.on { animation:apxShine 2s ease-in-out infinite; } #apxExtras button:not(.on) small { color:#f6dd8a; text-shadow:0 0 8px #f6dd8a; }
 #apxQuests { margin:18px 0; background:#121212; border:1px solid #d4a64a55; border-radius:18px; padding:16px; } #apxQuests h3 { margin:0 0 10px; color:#e8c45f; font-size:14px; letter-spacing:.14em; text-transform:uppercase; } #apxQuests .q { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; border-top:1px solid #ffffff14; } #apxQuests .q b { display:block; color:#fff; font-size:15px; } #apxQuests .q small { color:#aaa; } #apxQuests button { border:0; border-radius:10px; padding:9px 14px; font-weight:900; background:linear-gradient(135deg,#f6dd8a,#b8842a); color:#17120a; white-space:nowrap; } #apxQuests button[disabled] { background:#222; color:#777; } #apxQuests .q.dn b { color:#777; text-decoration:line-through; }
 .apxAvRow #apxStack { grid-template-columns:1fr !important; gap:14px; margin-top:0; } .apxAvRow #apxStack .sec { padding:12px; } .apxAvRow #apxStack .o button { padding:8px 11px !important; font-size:13px !important; }
+#apxTrick { position:fixed; inset:0; z-index:100080; display:none; align-items:center; justify-content:center; flex-direction:column; background:radial-gradient(500px 420px at 50% 40%,#3a2c0c,#050403 80%); color:#fff; font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif; } #apxTrick.show { display:flex; }
+#apxTrick .st { position:relative; width:260px; height:300px; } #apxTrick .pt { position:absolute; left:50%; bottom:20px; width:150px; height:150px; margin-left:-75px; } #apxTrick .pt svg { width:100%; height:100%; filter:drop-shadow(0 0 14px #d4a64a88); }
+#apxTrick .bl { position:absolute; left:50%; bottom:150px; width:38px; height:38px; margin-left:-19px; font-size:34px; line-height:38px; text-align:center; }
+#apxTrick .sh { position:absolute; left:50%; bottom:6px; width:110px; height:14px; margin-left:-55px; border-radius:50%; background:#0009; filter:blur(4px); }
+#apxTrick .nm { font-size:30px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; color:#f6dd8a; text-shadow:0 0 18px #d4a64a; margin-top:8px; } #apxTrick .sb { color:#bbb; margin:6px 0 18px; } #apxTrick button { border:0; border-radius:14px; padding:13px 26px; font-weight:900; letter-spacing:.08em; background:linear-gradient(135deg,#f6dd8a,#b8842a); color:#17120a; margin:4px; } #apxTrick button.g { background:#1c1c1c; color:#ddd; border:1px solid #d4a64a55; }
+@keyframes tJug { 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-110px) rotate(360deg);} }
+@keyframes tHop { 0%,100%{ transform:translateY(0) rotate(0);} 40%{ transform:translateY(-26px) rotate(-8deg);} 70%{ transform:translateY(-10px) rotate(6deg);} }
+@keyframes tSpin { 0%{ transform:rotate(0) translateY(0);} 50%{ transform:rotate(180deg) translateY(-40px);} 100%{ transform:rotate(360deg) translateY(0);} }
+@keyframes tRainbow { 0%{ transform:translate(-90px,40px) rotate(0);} 50%{ transform:translate(0,-170px) rotate(300deg);} 100%{ transform:translate(90px,40px) rotate(600deg);} }
+@keyframes tKick { 0%{ transform:translate(0,0) rotate(0) scale(1);} 55%{ transform:translate(0,0) scale(1);} 100%{ transform:translate(0,-250px) rotate(720deg) scale(.4);} }
+@keyframes tBike { 0%{ transform:translateY(0) rotate(0);} 50%{ transform:translateY(-60px) rotate(-180deg);} 100%{ transform:translateY(0) rotate(-360deg);} }
 </style>
 <script>
 
@@ -5199,7 +5210,7 @@ body #apxMusicBtn, body #apxMusicBtn2, body #musicBtn { display:none !important;
     var prev=SpeechSynthesis.prototype.speak, talked=false;
     function vis(id){ var e=$(id); if(!e) return false; var c=getComputedStyle(e); return c.display!=='none' && c.visibility!=='hidden' && e.getClientRects().length>0; }
     var TALK='This is Apex World. Check in every day to keep your streak alive. Tick your tasks in Daily, learn languages, follow football, and ask the helper anything. Earn XP to unlock gold looks in the shop. Let us go.';
-    function appTalk(){ if(talked) return; talked=true; safe(function(){ var seen=false; try{ seen=localStorage.getItem('apex_walk_done')==='1'; }catch(e){} if(vis('apxOpen')||vis('apxFilm')||vis('apxTour')) return; if(window.apxWalk && window.__apxNew && !window.apxWalk.active()) window.apxWalk.start(); else if(!window.apxWalk||!window.apxWalk.active()) window.speak(TALK); }); }
+    function appTalk(){ if(talked) return; talked=true; safe(function(){ var seen=false; try{ seen=localStorage.getItem('apex_walk_done')==='1'; }catch(e){} if(vis('apxOpen')||vis('apxFilm')||vis('apxTour')) return; if(!window.apxWalk||!window.apxWalk.active()) window.speak(TALK); }); }
     SpeechSynthesis.prototype.speak=function(u){
       try{
         var t=(u&&u.text)||'', m=/^Welcome, ([^.]+)\. Let us build something great\.?/.exec(t);
@@ -5766,7 +5777,7 @@ body #apxMusicBtn, body #apxMusicBtn2, body #musicBtn { display:none !important;
 
 (function(){ function rm(){ try{ [].forEach.call(document.querySelectorAll('button,div,span,a'),function(e){ if(e.children.length===0 && /^\s*Music:\s*(On|Off|on|off)\s*$/.test(e.textContent||'') && !e.closest('#apxMus')){ e.style.setProperty('display','none','important'); } }); }catch(x){} } setInterval(rm,700); })();
 (function(){
-  var RC=window.renderCharControls, busy=false; if(typeof RC!=='function') return;
+  return; var RC=window.renderCharControls, busy=false; if(typeof RC!=='function') return;
   function $(i){ return document.getElementById(i); }
   window.renderCharControls=function(c,st,rf){
     var r=RC.apply(this,arguments); if(busy) return r;
@@ -5890,7 +5901,7 @@ body #apxMusicBtn, body #apxMusicBtn2, body #musicBtn { display:none !important;
 (function(){ try{ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=function(){ speechSynthesis.getVoices(); }; }catch(e){} var w=false; function warm(){ if(w) return; w=true; try{ var u=new SpeechSynthesisUtterance(' '); u.volume=0; u.__apxChunk=true; SpeechSynthesis.prototype.speak.call(speechSynthesis,u); }catch(e){} } document.addEventListener('pointerdown',warm,{once:true,capture:true}); document.addEventListener('keydown',warm,{once:true,capture:true}); })();
 (function(){
   function $(i){ return document.getElementById(i); }
-  function wrap(st,ct){ var a=$(st), b=$(ct); if(!a||!b||a.parentNode.classList.contains('apxAvRow')) return; var f=$('apxFitsP'); if(f&&f.parentNode===b.parentNode) b.parentNode.insertBefore(f,a); if(a.parentNode!==b.parentNode||a.nextElementSibling!==b) return; var r=document.createElement('div'); r.className='apxAvRow'; a.parentNode.insertBefore(r,a); r.appendChild(a); r.appendChild(b); }
+  function wrap(st,ct){ return; var a=$(st), b=$(ct); if(!a||!b||a.parentNode.classList.contains('apxAvRow')) return; var f=$('apxFitsP'); if(f&&f.parentNode===b.parentNode) b.parentNode.insertBefore(f,a); if(a.parentNode!==b.parentNode||a.nextElementSibling!==b) return; var r=document.createElement('div'); r.className='apxAvRow'; a.parentNode.insertBefore(r,a); r.appendChild(a); r.appendChild(b); }
   setInterval(function(){ var f=$('apxFitsP'); if(f&&f.parentNode.classList.contains('apxAvRow')){ f.parentNode.parentNode.insertBefore(f,f.parentNode); } wrap('profChar','profCharControls'); wrap('s3char','s3charControls'); },600);
 })();
 
@@ -5953,6 +5964,29 @@ body #apxMusicBtn, body #apxMusicBtn2, body #musicBtn { display:none !important;
   new MutationObserver(function(){ var h=m.querySelector('h2'); if(!h) return; var t=h.textContent; if(m.__last===t) return; m.__last=t; if(/^Full time/.test(t)){ var b=m.querySelector('p b'); say('Full time. You scored '+(b?b.textContent.replace('/','out of'):'')+'.'); } else { var o=[].map.call(m.querySelectorAll('.o'),function(x){ return x.textContent; }); say(t); } }).observe(m,{childList:true});
   m.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.o'); if(!b) return; setTimeout(function(){ var g=m.querySelector('.o.good'); if(!g) return; if(b.classList.contains('good')) say(['Correct!','Nice one!','Right!','Yes!'][Math.floor(Math.random()*4)]); else say('Not quite. The answer is '+g.textContent+'.'); },60); });
   $('fbQx')&&$('fbQx').addEventListener('click',function(){ safe(function(){ speechSynthesis.cancel(); }); m.__last=''; });
+})();
+
+try{ sessionStorage.setItem('apxIntroSaid','1'); }catch(e){}
+(function(){
+  function $(i){ return document.getElementById(i); } function safe(f){ try{ return f(); }catch(e){ return null; } }
+  var T=[
+   {n:'Keepy-ups',s:'Juggling with the head and feet',pet:'tHop .5s ease-in-out infinite',ball:'tJug 1s ease-in-out infinite'},
+   {n:'Rainbow flick',s:'Over the head, the classic',pet:'tHop .9s ease-in-out infinite',ball:'tRainbow 1.4s ease-in-out infinite'},
+   {n:'360 spin',s:'A full turn with the ball',pet:'tSpin 1.2s ease-in-out infinite',ball:'tJug .6s ease-in-out infinite'},
+   {n:'Bicycle kick',s:'Upside down and into the net',pet:'tBike 1.3s ease-in-out infinite',ball:'tKick 1.3s ease-in infinite'},
+   {n:'Goal!',s:'Celebration time',pet:'tHop .35s ease-in-out infinite',ball:'tKick 1.1s ease-in infinite'}
+  ];
+  var i=0;
+  function open(){
+    var o=$('apxTrick'); if(!o){ o=document.createElement('div'); o.id='apxTrick'; document.body.appendChild(o); }
+    var t=T[i%T.length]; i++; var art=safe(function(){ return petArt[S3.pet||S.pet]; })||'<span style="font-size:90px">&#128293;</span>';
+    o.innerHTML='<div class="st"><div class="sh"></div><div class="pt" style="animation:'+t.pet+'">'+art+'</div><div class="bl" style="animation:'+t.ball+'">&#9917;</div></div><div class="nm">'+t.n+'</div><div class="sb">'+t.s+'</div><div><button type="button" id="apxTrNext">Next trick</button><button type="button" class="g" id="apxTrX">Close</button></div>';
+    o.classList.add('show'); safe(function(){ beep(660,0.1,'triangle',0.15); });
+    o.onclick=function(e){ if(e.target.id==='apxTrNext'){ open(); } else if(e.target.id==='apxTrX'||e.target===o){ o.classList.remove('show'); } };
+    safe(function(){ var k=todayKey(); S3.trickDay=S3.trickDay||{}; if(S3.trickDay.d!==k){ S3.trickDay={d:k,n:0}; } if(S3.trickDay.n<3){ S3.trickDay.n++; S.xp+=2; save(); save3(); renderLevel(); } });
+  }
+  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#badgeBox'); if(!b) return; var r=b.getBoundingClientRect(); if(e.clientX>r.left+r.width*0.4) return; if(document.body.classList.contains('apxSetup')) return; open(); },true);
+  var h=$('badgeBox'); if(h) h.style.cursor='pointer';
 })();
 
 /* ===== recolour: turn every navy blue in the app into charcoal, keep the gold ===== */
