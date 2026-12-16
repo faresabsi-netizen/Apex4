@@ -4735,6 +4735,9 @@ select.apxVL { background:#141414; color:#f6dd8a; border:1px solid #d4a64a88; bo
 #apxSkills { position:fixed; inset:0; z-index:100070; display:none; overflow:auto; background:radial-gradient(520px 420px at 50% 0,#3a2c0c,#050403 75%); color:#fff; font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif; } #apxSkills.show { display:block; }
 #apxSkills .sk { max-width:520px; margin:0 auto; padding:22px 16px 40px; } #apxSkills .skh { display:flex; align-items:center; justify-content:space-between; } #apxSkills .skh b { font-size:24px; font-weight:900; letter-spacing:.12em; color:#f6dd8a; text-shadow:0 0 18px #d4a64a88; } #apxSkills .skh button { border:0; background:#1c1c1c; color:#f6dd8a; width:40px; height:40px; border-radius:50%; font-size:24px; } #apxSkills p { color:#bbb; margin:10px 0 18px; font-size:14px; }
 #apxSkills .skg { display:grid; grid-template-columns:1fr 1fr; gap:12px; } #apxSkills .skg button { border:1px solid #d4a64a66; border-radius:16px; background:linear-gradient(160deg,#1f1a10,#0e0e0e); color:#fff; padding:16px 10px; text-align:center; box-shadow:0 0 16px #d4a64a22; } #apxSkills .skg i { display:block; font-style:normal; font-size:34px; margin-bottom:6px; } #apxSkills .skg b { display:block; font-size:16px; font-weight:900; color:#f6dd8a; } #apxSkills .skg small { display:block; color:#aaa; font-size:12px; margin-top:4px; }
+#apxOpen { overflow-y:auto !important; overflow-x:hidden !important; justify-content:flex-start !important; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding-bottom:40px !important; touch-action:pan-y; } #apxOpen > .lg { margin-top:auto; flex:none; } #apxOpen > .hook { margin-bottom:auto; flex:none; }
+#apxOpen .lg { width:140px; height:140px; } #apxOpen.hk .lg { width:100px; height:100px; } #apxOpen .nm { font-size:44px; margin-top:16px; } #apxOpen .hook { margin-top:22px; } #apxOpen .hook h1 { font-size:32px; }
+@media (max-height:700px) { #apxOpen .lg, #apxOpen.hk .lg { width:84px; height:84px; } #apxOpen .nm { font-size:34px; margin-top:10px; } #apxOpen .hook { margin-top:14px; } #apxOpen .hook h1 { font-size:26px; } #apxOpen .hook p { margin-bottom:12px; } #apxOpen .bul { margin-bottom:14px; } }
 </style>
 <script>
 
@@ -6075,6 +6078,12 @@ try{ sessionStorage.setItem('apxIntroSaid','1'); }catch(e){}
   setInterval(place,800);
 })();
 
+
+/* ===== v23: opener hook lines ===== */
+(function(){
+  var L=['Build streaks that stick. Learn any language. Grow every single day.','Your pet grows when you do. Keep the streak alive.','Football skills, daily quests and gold looks to earn.','Day one starts now. Who will you be on day 100?','Earn XP. Unlock looks. Climb the world league.'], n=0;
+  setInterval(function(){ try{ var o=document.getElementById('apxOpen'); if(!o||!o.classList.contains('show')) return; var p=o.querySelector('.hook p'); if(!p) return; n=(n+1)%L.length; p.style.transition='opacity .35s'; p.style.opacity=0; setTimeout(function(){ p.textContent=L[n]; p.style.opacity=1; },360); }catch(e){} },3200);
+})();
 
 /* ===== recolour: turn every navy blue in the app into charcoal, keep the gold ===== */
 (function(){
